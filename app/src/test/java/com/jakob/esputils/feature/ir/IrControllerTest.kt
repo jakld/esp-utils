@@ -64,7 +64,7 @@ class IrControllerTest {
         plugIn(setup.transport)
         assertEquals("Mute", setup.controller.selection.value?.button)
         assertEquals("ir.arm", setup.transport.types.last())
-        setup.transport.state.value = LinkState.ABSENT
+        setup.transport.state.value = LinkState.SEARCHING
         runCurrent()
         setup.transport.sent.clear()
         plugIn(setup.transport)
@@ -122,7 +122,7 @@ class IrControllerTest {
         setup.controller.select(Selection("Power", "TV", buttons[0].code))
         runCurrent()
         setup.transport.sent.clear()
-        setup.transport.lines.tryEmit("""{"t":"info","proto":1,"fw":"1.0.0","board":"atoms3-lite","caps":[],"boot":77}""")
+        setup.transport.lines.tryEmit("""{"t":"info","proto":2,"fw":"1.0.0","board":"atoms3-lite","caps":[],"boot":77}""")
         runCurrent()
         assertEquals(listOf("ir.arm"), setup.transport.types)
     }
@@ -134,7 +134,7 @@ class IrControllerTest {
         plugIn(setup.transport)
         val result = async { setup.controller.learn(1, 60_000) }
         advanceTimeBy(100)
-        setup.transport.state.value = LinkState.ABSENT
+        setup.transport.state.value = LinkState.SEARCHING
         advanceTimeBy(100)
         assertTrue(result.isCompleted)
         assertNull(result.await())
@@ -148,7 +148,7 @@ class IrControllerTest {
         setup.transport.lines.tryEmit("""{"t":"ir.sent","src":"button","phase":"start"}""")
         runCurrent()
         assertEquals(SendSource.BUTTON, setup.controller.sending.value)
-        setup.transport.state.value = LinkState.ABSENT
+        setup.transport.state.value = LinkState.SEARCHING
         runCurrent()
         assertNull(setup.controller.sending.value)
     }
@@ -167,7 +167,7 @@ class IrControllerTest {
         advanceTimeBy(100)
         setup.transport.lines.tryEmit("""{"t":"ir.learn_timeout"}""")
         assertNull(nothing.await())
-        setup.transport.rejected += "ir.learn"
+        setup.transport.rejected["ir.learn"] = "busy"
         assertNull(setup.controller.learn(1, 5_000))
         assertTrue(setup.transport.types.contains("ir.learn"))
     }

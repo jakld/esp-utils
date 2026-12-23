@@ -10,6 +10,9 @@ enum class LedMode(val wire: String) { ON("on"), DIP("dip"), FLASH("flash") }
 /** [color] is 0xRRGGBB, [brightness] 0..255. */
 data class LedConfig(val mode: LedMode = LedMode.ON, val color: Int = 0x2BE8C8, val brightness: Int = 90)
 
+/** The device as keyboard and mouse. [host]: a computer has recognised it. [capsLock] is what that computer reports. */
+data class HidState(val on: Boolean = false, val host: Boolean = false, val capsLock: Boolean = false)
+
 data class DeviceInfo(
     val protocol: Int,
     val firmware: String,
@@ -18,6 +21,7 @@ data class DeviceInfo(
     val led: LedConfig,
     /** Differs after every start of the chip, which forgets the armed signal. */
     val boot: Long = 0,
+    val hid: HidState = HidState(),
 )
 
 enum class SendSource { APP, BUTTON }
@@ -30,10 +34,14 @@ sealed interface DeviceMessage {
     data class SendEnded(val source: SendSource, val frames: Int) : DeviceMessage
     data class Learned(val timings: List<Int>) : DeviceMessage
     data object LearnTimeout : DeviceMessage
+    data class Hid(val state: HidState) : DeviceMessage
+
+    /** Everything that was waiting to be typed is out, or was dropped. */
+    data object Typed : DeviceMessage
 }
 
 object Wire {
-    const val PROTOCOL = 1
+    const val PROTOCOL = 2
 
     /** Null for anything that is not a known message, such as boot output of the chip. */
     fun parse(line: String): DeviceMessage? {
@@ -52,6 +60,8 @@ object Wire {
                 }
                 "ir.learned" -> json.getJSONArray("raw").let { raw -> DeviceMessage.Learned(List(raw.length()) { raw.getInt(it) }) }
                 "ir.learn_timeout" -> DeviceMessage.LearnTimeout
+                "hid.state" -> DeviceMessage.Hid(hid(json))
+                "hid.typed" -> DeviceMessage.Typed
                 else -> null
             }
         } catch (_: JSONException) {
@@ -73,8 +83,11 @@ object Wire {
                 brightness = led.optInt("bri", LedConfig().brightness).coerceIn(0, 255),
             ),
             boot = json.optLong("boot"),
+            hid = json.optJSONObject("hid")?.let(::hid) ?: HidState(),
         )
     }
+
+    private fun hid(json: JSONObject) = HidState(json.optBoolean("on"), json.optBoolean("host"), json.optBoolean("caps"))
 
     fun message(type: String, build: JSONObject.() -> Unit = {}): JSONObject = JSONObject().put("t", type).apply(build)
 

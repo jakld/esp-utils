@@ -19,7 +19,9 @@ object LedFeature : Feature {
     override val title = R.string.led_title
     override val icon get() = Icons.Led
     override val capability = "led"
-    override val scene = Scene.LED
+
+    @Composable
+    override fun scene(app: AppContainer) = Scene.LED
 
     @Composable
     override fun status(app: AppContainer): String {

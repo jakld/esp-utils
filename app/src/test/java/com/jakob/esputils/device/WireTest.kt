@@ -36,6 +36,25 @@ class WireTest {
     }
 
     @Test
+    fun `reads the state of keyboard and mouse`() {
+        val info = Wire.parse("""{"t":"info","proto":2,"hid":{"on":true,"host":true,"caps":false}}""") as DeviceMessage.Info
+        assertEquals(HidState(on = true, host = true), info.info.hid)
+        assertEquals(DeviceMessage.Hid(HidState(on = true, host = false, capsLock = true)), Wire.parse("""{"t":"hid.state","on":true,"host":false,"caps":true}"""))
+        assertEquals(DeviceMessage.Typed, Wire.parse("""{"t":"hid.typed","ok":true}"""))
+    }
+
+    @Test
+    fun `puts lines back together`() {
+        val lines = mutableListOf<String>()
+        val buffer = LineBuffer(10, lines::add)
+        val umlaut = "ä\n".toByteArray()
+        buffer.add("{\"a\"".toByteArray())
+        buffer.add("}\nxy".toByteArray() + umlaut.copyOf(1))
+        buffer.add(umlaut.copyOfRange(1, 3) + "0123456789ABC\n".toByteArray())
+        assertEquals(listOf("{\"a\"}", "xyä", "0123456789"), lines)
+    }
+
+    @Test
     fun `writes signals within the limits of the firmware`() {
         val nec = JSONObject(Wire.wave(IrCode.Parsed(IrProtocol.NEC, 0x5A, 0xC3).toWave()).toString())
         assertEquals(38000, nec.getInt("hz"))

@@ -17,9 +17,14 @@ class MainActivity : ComponentActivity() {
         setContent { AppRoot(app) }
     }
 
-    override fun onResume() {
-        super.onResume()
-        // Access may have been granted by starting this activity.
-        app.session.checkDevice()
+    override fun onStart() {
+        super.onStart()
+        app.session.setVisible(true)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        app.input.releaseAll()
+        app.session.setVisible(false)
     }
 }

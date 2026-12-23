@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import com.jakob.esputils.AppContainer
+import com.jakob.esputils.feature.input.InputFeature
 import com.jakob.esputils.feature.ir.IrFeature
 import com.jakob.esputils.feature.led.LedFeature
 import com.jakob.esputils.ui.stage.Scene
@@ -26,13 +27,19 @@ interface Feature {
     val capability: String
 
     /** Where the device model is while this feature is open. */
-    val scene: Scene get() = Scene.HIDDEN
+    @Composable
+    fun scene(app: AppContainer): Scene = Scene.HIDDEN
 
     /** One line for the start screen. */
     @Composable
     fun status(app: AppContainer): String
 
+    /** Runs on after its screen is closed. The start screen then shows it, with a button for [turnOff]. */
+    @Composable
+    fun isActive(app: AppContainer): Boolean = false
+    fun turnOff(app: AppContainer) = Unit
+
     fun NavGraphBuilder.screens(nav: NavController, app: AppContainer)
 }
 
-val features: List<Feature> = listOf(IrFeature, LedFeature)
+val features: List<Feature> = listOf(IrFeature, LedFeature, InputFeature)

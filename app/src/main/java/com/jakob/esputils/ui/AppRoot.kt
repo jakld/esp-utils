@@ -35,13 +35,16 @@ import androidx.navigation.compose.rememberNavController
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.device.DeviceMessage
 import com.jakob.esputils.device.DeviceState
+import com.jakob.esputils.device.LinkState
 import com.jakob.esputils.device.SendSource
 import com.jakob.esputils.feature.features
+import com.jakob.esputils.feature.input.InputDome
+import com.jakob.esputils.feature.input.InputFeature
 import com.jakob.esputils.ui.home.HomeScreen
 import com.jakob.esputils.ui.stage.Backdrop
 import com.jakob.esputils.ui.stage.DeviceStage
 import com.jakob.esputils.ui.stage.DomeSpace
-import com.jakob.esputils.ui.stage.PlugHint
+import com.jakob.esputils.ui.stage.SearchHint
 import com.jakob.esputils.ui.stage.Scene
 import com.jakob.esputils.ui.stage.SendDome
 import com.jakob.esputils.ui.stage.Waves
@@ -67,11 +70,15 @@ fun AppRoot(app: AppContainer) {
         val selection by app.ir.selection.collectAsStateWithLifecycle()
         val sending by app.ir.sending.collectAsStateWithLifecycle()
         var buttonDown by remember { mutableStateOf(false) }
+        val atPhone by app.usb.atPhone.collectAsStateWithLifecycle()
+        val switching by app.input.switching.collectAsStateWithLifecycle()
         val ready = device is DeviceState.Ready
+        // The device restarts to change its role. That is expected and no reason to put the lights out.
+        val connected = ready || switching != null
+        val reason = (device as? DeviceState.Offline)?.reason.takeIf { !connected }
 
-        LaunchedEffect(ready) {
-            if (ready) stage.plugIn(motion) { haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-            else stage.unplug(motion)
+        LaunchedEffect(connected, atPhone) {
+            stage.show(connected, atPhone, motion) { haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
         }
         LaunchedEffect(Unit) {
             app.session.events.collect { event ->
@@ -88,6 +95,12 @@ fun AppRoot(app: AppContainer) {
         LaunchedEffect(Unit) {
             app.library.failures.collect { Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show() }
         }
+        LaunchedEffect(Unit) {
+            app.snippets.failures.collect { Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show() }
+        }
+        LaunchedEffect(Unit) {
+            app.input.switchFailed.collect { Toast.makeText(context, R.string.input_failed, Toast.LENGTH_LONG).show() }
+        }
         LaunchedEffect(sending != null) {
             if (sending == null || !motion) return@LaunchedEffect
             while (true) {
@@ -99,13 +112,14 @@ fun AppRoot(app: AppContainer) {
         val nav = rememberNavController()
         val entry by nav.currentBackStackEntryAsState()
         val route = entry?.destination?.route ?: HOME
-        val scene = features.firstOrNull { route.startsWith(it.route) }?.scene ?: Scene.HOME
+        val open = features.firstOrNull { route.startsWith(it.route) }
+        val scene = open?.scene(app) ?: Scene.HOME
         LaunchedEffect(scene) { stage.scene = scene }
 
         Box(Modifier.fillMaxSize().background(Ink.background)) {
             Backdrop(stage)
             Box(Modifier.fillMaxSize().rippled(stage)) {
-                DeviceStage(stage, led, sending != null, buttonDown)
+                DeviceStage(stage, led, sending != null, buttonDown, askForPress = reason == LinkState.PRESS_BUTTON || reason == LinkState.HOLD_BUTTON)
                 NavHost(
                     nav, HOME, Modifier.fillMaxSize(),
                     // Screens grow out of the port and sink back into it.
@@ -125,8 +139,10 @@ fun AppRoot(app: AppContainer) {
                     .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Ink.background.copy(alpha = 0.92f), 1f to Ink.background)),
             )
             Waves(stage)
-            PlugHint(stage)
-            if (ready) {
+            SearchHint(stage, searching = reason == LinkState.SEARCHING || reason == LinkState.CONNECTING || reason == LinkState.PAIRING)
+            if (open == InputFeature && connected) {
+                InputDome(app, stage, Modifier.align(Alignment.BottomCenter))
+            } else if (connected) {
                 SendDome(
                     stage, selection, active = sending == SendSource.BUTTON || buttonDown,
                     onPress = { app.ir.press() }, onRelease = app.ir::release, onTap = { app.ir.tap() },

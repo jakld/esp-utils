@@ -214,3 +214,20 @@ fun TextInput(
         },
     )
 }
+
+/** For longer texts, line breaks included. */
+@Composable
+fun TextArea(value: String, onValueChange: (String) -> Unit, hint: String, modifier: Modifier = Modifier) {
+    BasicTextField(
+        value, onValueChange, modifier.fillMaxWidth().semantics { contentDescription = hint },
+        textStyle = Type.body.copy(color = Ink.text),
+        cursorBrush = SolidColor(LocalAccent.current),
+        minLines = 3, maxLines = 8,
+        decorationBox = { field ->
+            Box(Modifier.background(Ink.surface, CardShape).border(1.dp, Ink.line, CardShape).padding(18.dp)) {
+                if (value.isEmpty()) Text(hint, style = Type.body, color = Ink.faint)
+                field()
+            }
+        },
+    )
+}

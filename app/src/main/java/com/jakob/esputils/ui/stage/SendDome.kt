@@ -15,6 +15,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,10 +38,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -92,8 +95,6 @@ fun SendDome(
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accent = LocalAccent.current
-    val motion = LocalMotion.current
     val haptics = LocalHapticFeedback.current
     var touched by remember { mutableStateOf(false) }
     val down = touched || active
@@ -104,52 +105,10 @@ fun SendDome(
     val release by rememberUpdatedState(onRelease)
     val label = selection?.let { stringResource(R.string.dome_send, labelFor(it.button), it.source) } ?: stringResource(R.string.dome_empty)
 
-    Box(
-        modifier
-            .size(DomeRadius * 2, DomeRadius)
-            .graphicsLayer {
-                val shown = stage.docked.value
-                alpha = shown.coerceIn(0f, 1f)
-                translationY = size.height * 0.5f * (1f - shown)
-                scaleX = scale
-                scaleY = scale
-                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
-            },
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        Canvas(Modifier.fillMaxSize()) {
-            val r = size.width / 2
-            val port = Offset(r, size.height)
-            fun arc(radius: Float) = Offset(port.x - radius, port.y - radius) to Size(radius * 2, radius * 2)
-            // Glass body with light from the port.
-            drawCircle(
-                Brush.radialGradient(
-                    0f to lerp(Ink.raised, accent, 0.30f * ready + 0.55f * fill), 1f to lerp(Ink.surface, accent, 0.05f + 0.45f * fill),
-                    center = port, radius = r,
-                ),
-                r - 10.dp.toPx(), port,
-            )
-            val breath = if (motion && ready > 0f && !down) 0.5f + 0.5f * sin(stage.time * 2f * PI.toFloat() / 3.2f) else 1f
-            val (edgeAt, edgeSize) = arc(r - 10.dp.toPx())
-            drawArc(accent.copy(alpha = 0.25f + ready * (0.35f + 0.35f * breath)), 180f, 180f, false, edgeAt, edgeSize, style = Stroke(1.75.dp.toPx()))
-            // Fine ticks outside, lit from the middle outwards while sending.
-            val ticks = 41
-            for (i in 0 until ticks) {
-                val angle = PI.toFloat() * (1f + i / (ticks - 1f))
-                val fromTop = kotlin.math.abs(i - ticks / 2) / (ticks / 2f)
-                val glow = if (down) 0.5f + 0.5f * sin(stage.time * 14f - fromTop * 7f) else 0f
-                val direction = Offset(cos(angle), sin(angle))
-                drawLine(
-                    accent.copy(alpha = (0.16f + 0.14f * ready * breath + 0.6f * glow * fill) * (1f - 0.4f * fromTop)),
-                    port + direction * (r - 6.dp.toPx()), port + direction * (r - (1.5f + if (i % 5 == 0) 0f else 2f).dp.toPx()),
-                    1.5.dp.toPx(), StrokeCap.Round,
-                )
-            }
-        }
+    DomeFrame(stage, ready, fill, modifier, scale, running = down) {
         Box(
             Modifier
-                .size((DomeRadius - 10.dp) * 2, DomeRadius - 10.dp)
-                .clip(DomeShape)
+                .domeArea()
                 .semantics(mergeDescendants = true) {
                     role = Role.Button
                     contentDescription = label
@@ -176,11 +135,8 @@ fun SendDome(
                 },
             contentAlignment = Alignment.TopCenter,
         ) {
-            // The half circle cannot grow with the text, so very large font settings stop here. TalkBack reads all of it.
-            val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) { AnimatedContent(
+            AnimatedContent(
                 selection,
-                Modifier.padding(top = 18.dp),
                 transitionSpec = {
                     (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { -it / 3 })
                 },
@@ -188,20 +144,104 @@ fun SendDome(
                 contentAlignment = Alignment.Center,
                 label = "signal",
             ) { current ->
-                Column(
-                    Modifier.widthIn(max = 138.dp),
-                    verticalArrangement = Arrangement.spacedBy(1.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Icon(iconFor(current?.button), null, Modifier.size(24.dp), if (current == null) Ink.faint else lerp(accent, Ink.text, fill))
-                    if (current == null) {
-                        Text(stringResource(R.string.dome_empty), style = Type.small, color = Ink.muted, textAlign = TextAlign.Center)
-                    } else {
-                        Text(labelFor(current.button), style = Type.item, color = Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(current.source, Modifier.widthIn(max = 124.dp), style = Type.small, color = lerp(Ink.muted, Ink.text, fill), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-            } }
+                if (current == null) DomeLabel(iconFor(null), null, stringResource(R.string.dome_empty), fill, tint = Ink.faint)
+                else DomeLabel(iconFor(current.button), labelFor(current.button), current.source, fill)
+            }
         }
+    }
+}
+
+/** The part of the half circle that can be touched and written on. */
+fun Modifier.domeArea(): Modifier = size((DomeRadius - 10.dp) * 2, DomeRadius - 10.dp).clip(DomeShape)
+
+/** What the half circle does right now. */
+@Composable
+fun DomeLabel(icon: ImageVector, title: String?, detail: String?, fill: Float, modifier: Modifier = Modifier, tint: Color = LocalAccent.current) {
+    // The half circle cannot grow with the text, so very large font settings stop here. TalkBack reads all of it.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) {
+        Column(
+            modifier.padding(top = 18.dp).widthIn(max = 138.dp),
+            verticalArrangement = Arrangement.spacedBy(1.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(icon, null, Modifier.size(24.dp), lerp(tint, Ink.text, fill))
+            if (title != null) Text(title, style = Type.item, color = Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (detail != null) Text(
+                detail, Modifier.widthIn(max = 124.dp), style = Type.small, color = lerp(Ink.muted, Ink.text, fill), textAlign = TextAlign.Center,
+                maxLines = if (title == null) 2 else 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/**
+ * The glass half circle around the port that every feature uses for its main action.
+ * [ready] 0..1: usable, [fill] 0..1: pressed, [progress] 0..1: a ring that closes while it is held.
+ */
+@Composable
+fun DomeFrame(
+    stage: StageState,
+    ready: Float,
+    fill: Float,
+    modifier: Modifier = Modifier,
+    scale: Float = 1f,
+    running: Boolean = false,
+    progress: () -> Float = { 0f },
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val accent = LocalAccent.current
+    val motion = LocalMotion.current
+    Box(
+        modifier
+            .size(DomeRadius * 2, DomeRadius)
+            .graphicsLayer {
+                val shown = stage.linked.value
+                alpha = shown.coerceIn(0f, 1f)
+                translationY = size.height * 0.5f * (1f - shown)
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
+            },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val r = size.width / 2
+            val port = Offset(r, size.height)
+            fun arc(radius: Float) = Offset(port.x - radius, port.y - radius) to Size(radius * 2, radius * 2)
+            // Glass body with light from the port.
+            drawCircle(
+                Brush.radialGradient(
+                    0f to lerp(Ink.raised, accent, 0.30f * ready + 0.55f * fill), 1f to lerp(Ink.surface, accent, 0.05f + 0.45f * fill),
+                    center = port, radius = r,
+                ),
+                r - 10.dp.toPx(), port,
+            )
+            val breath = if (motion && ready > 0f && !running) 0.5f + 0.5f * sin(stage.time * 2f * PI.toFloat() / 3.2f) else 1f
+            val (edgeAt, edgeSize) = arc(r - 10.dp.toPx())
+            drawArc(accent.copy(alpha = 0.25f + ready * (0.35f + 0.35f * breath)), 180f, 180f, false, edgeAt, edgeSize, style = Stroke(1.75.dp.toPx()))
+            val held = progress()
+            if (held > 0f) {
+                // Closes from both ends at the bottom towards the top.
+                val sweep = 90f * held
+                val ring = Stroke(5.dp.toPx(), cap = StrokeCap.Round)
+                drawArc(accent, 180f, sweep, false, edgeAt, edgeSize, style = ring)
+                drawArc(accent, 360f - sweep, sweep, false, edgeAt, edgeSize, style = ring)
+            }
+            // Fine ticks outside, lit from the middle outwards while sending.
+            val ticks = 41
+            for (i in 0 until ticks) {
+                val angle = PI.toFloat() * (1f + i / (ticks - 1f))
+                val fromTop = kotlin.math.abs(i - ticks / 2) / (ticks / 2f)
+                val glow = if (running) 0.5f + 0.5f * sin(stage.time * 14f - fromTop * 7f) else 0f
+                val direction = Offset(cos(angle), sin(angle))
+                drawLine(
+                    accent.copy(alpha = (0.16f + 0.14f * ready * breath + 0.6f * glow * fill) * (1f - 0.4f * fromTop)),
+                    port + direction * (r - 6.dp.toPx()), port + direction * (r - (1.5f + if (i % 5 == 0) 0f else 2f).dp.toPx()),
+                    1.5.dp.toPx(), StrokeCap.Round,
+                )
+            }
+        }
+        content()
     }
 }

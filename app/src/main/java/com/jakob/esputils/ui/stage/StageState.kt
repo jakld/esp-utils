@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 /** Where the device model is while a screen is open. */
 enum class Scene { HOME, LED, HIDDEN }
 
-/** The animated world behind the screens: clock, waves, plugging in, phone tilt. */
+/** The animated world behind the screens: clock, waves, connecting, phone tilt. */
 @Stable
 class StageState {
     class Wave(val bornAt: Float, val strength: Float)
@@ -42,8 +42,11 @@ class StageState {
         internal set
     var scene by mutableStateOf(Scene.HOME)
 
-    /** 0 floating, 1 connected. */
+    /** 0 floating, 1 at the phone's port. */
     val docked = Animatable(0f)
+
+    /** 0 no connection, 1 connected. */
+    val linked = Animatable(0f)
 
     /** 1 while the model dives onto the port. */
     val dive = Animatable(0f)
@@ -70,35 +73,32 @@ class StageState {
         }
     }
 
-    /** The model dives to the port, snaps in, light runs up through the app, then it settles. */
-    suspend fun plugIn(motion: Boolean, onSnap: () -> Unit) {
+    /**
+     * Plugged into the phone, the model dives to the port and snaps in. Anywhere else it stays in the air and only
+     * lights up. Either way a wave runs through the app with a new connection.
+     */
+    suspend fun show(connected: Boolean, atPhone: Boolean, motion: Boolean, onConnected: () -> Unit) {
+        val dock = if (atPhone) 1f else 0f
+        val link = if (connected) 1f else 0f
+        val isNew = connected && linked.value < 0.5f
         if (!motion) {
-            docked.snapTo(1f)
-            power.snapTo(1f)
-            onSnap()
-            return
-        }
-        dive.animateTo(1f, tween(360, easing = FastOutLinearInEasing))
-        onSnap()
-        wave(2.4f)
-        coroutineScope {
-            launch { docked.animateTo(1f, spring(0.7f, 260f)) }
-            launch { dive.animateTo(0f, spring(0.62f, 190f)) }
-            launch { power.animateTo(1f, tween(700)) }
-        }
-    }
-
-    suspend fun unplug(motion: Boolean) {
-        if (!motion) {
-            docked.snapTo(0f)
-            power.snapTo(0f)
+            docked.snapTo(dock)
             dive.snapTo(0f)
+            linked.snapTo(link)
+            power.snapTo(link)
+            if (isNew) onConnected()
             return
         }
+        if (atPhone && docked.value < 0.5f) dive.animateTo(1f, tween(360, easing = FastOutLinearInEasing))
+        if (isNew) {
+            onConnected()
+            wave(2.4f)
+        }
         coroutineScope {
-            launch { power.animateTo(0f, tween(260)) }
-            launch { dive.animateTo(0f, spring(0.8f, 200f)) }
-            launch { docked.animateTo(0f, spring(0.75f, 120f)) }
+            launch { docked.animateTo(dock, if (atPhone) spring(0.7f, 260f) else spring(0.75f, 120f)) }
+            launch { dive.animateTo(0f, spring(0.62f, 190f)) }
+            launch { linked.animateTo(link, if (connected) spring(0.7f, 260f) else tween(260)) }
+            launch { power.animateTo(link, tween(if (connected) 700 else 260)) }
         }
     }
 

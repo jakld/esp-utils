@@ -21,7 +21,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // CI passes -PappVersion=<tag> and -PappVersionCode=<run number>.
         versionCode = providers.gradleProperty("appVersionCode").map(String::toInt).getOrElse(1)
-        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("1.0.0")
+        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("2.0.0")
     }
 
     signingConfigs {
@@ -61,7 +61,7 @@ android {
 
 dependencies {
     implementation(project(":ir"))
-    implementation(libs.usb.serial)
+    implementation(project(":hid"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

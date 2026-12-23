@@ -21,6 +21,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -29,6 +30,7 @@ import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.LocalMotion
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.pow
 import kotlin.math.sin
@@ -88,10 +90,21 @@ fun ledLevel(led: LedConfig, sending: Boolean): Float {
 
 /** Moves the device model between the places the screens want it at. */
 @Composable
-fun DeviceStage(stage: StageState, led: LedConfig, sending: Boolean, buttonDown: Boolean, modifier: Modifier = Modifier) {
+fun DeviceStage(
+    stage: StageState, led: LedConfig, sending: Boolean, buttonDown: Boolean, modifier: Modifier = Modifier,
+    /** Shows on the model that its button has to be pressed. */
+    askForPress: Boolean = false,
+) {
     val level by rememberUpdatedState(ledLevel(led, sending))
     val color by rememberUpdatedState(Color(0xFF000000 or led.color.toLong()))
-    LaunchedEffect(buttonDown) { stage.press.animateTo(if (buttonDown) 1f else 0f, spring(0.5f, 1400f)) }
+    LaunchedEffect(buttonDown, askForPress) {
+        while (askForPress && !buttonDown) {
+            stage.press.animateTo(1f, tween(260))
+            stage.press.animateTo(0f, spring(0.5f, 500f))
+            delay(900)
+        }
+        stage.press.animateTo(if (buttonDown) 1f else 0f, spring(0.5f, 1400f))
+    }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val height = maxHeight
@@ -147,13 +160,14 @@ fun DeviceStage(stage: StageState, led: LedConfig, sending: Boolean, buttonDown:
                         this.alpha = alpha
                     },
             ) { DeviceModel(pose, Modifier.fillMaxSize()) }
+            if (askForPress && scene == Scene.HOME) PressRings(stage, centre)
         }
     }
 }
 
 const val LED_CENTRE = 0.335f
 
-/** The connection made visible: light running between the device's port and the phone's. */
+/** The connection made visible: light in a cable at the phone's port, radio waves anywhere else. */
 @Composable
 private fun LightLink(stage: StageState, visible: Boolean) {
     val accent = LocalAccent.current
@@ -161,44 +175,67 @@ private fun LightLink(stage: StageState, visible: Boolean) {
     val shown by animateFloatAsState(if (visible) 1f else 0f, tween(200), label = "link")
     Canvas(Modifier.fillMaxSize()) {
         val strength = shown * stage.power.value * (1f - stage.dive.value.coerceIn(0f, 1f))
-        if (strength <= 0.01f) return@Canvas
+        radio(stage, accent, strength * (1f - stage.docked.value), motion)
+        val cable = strength * stage.docked.value.coerceIn(0f, 1f)
+        if (cable <= 0.01f) return@Canvas
         val top = size.height * 0.74f
         val bottom = size.height - (DomeRadius - 10.dp).toPx()
         val x = size.width / 2
-        fun line(width: Float, alpha: Float) = drawLine(accent.copy(alpha = alpha * strength), Offset(x, top), Offset(x, bottom), width, StrokeCap.Round)
+        fun line(width: Float, alpha: Float) = drawLine(accent.copy(alpha = alpha * cable), Offset(x, top), Offset(x, bottom), width, StrokeCap.Round)
         line(14.dp.toPx(), 0.10f)
         line(6.dp.toPx(), 0.22f)
         line(2.dp.toPx(), 0.9f)
         if (motion) repeat(2) { i ->
             val phase = (stage.time * 0.55f + i / 2f) % 1f
             val y = bottom + (top - bottom) * phase
-            drawCircle(Color.White.copy(alpha = sin(phase * PI.toFloat()) * strength), 2.5.dp.toPx(), Offset(x, y))
+            drawCircle(Color.White.copy(alpha = sin(phase * PI.toFloat()) * cable), 2.5.dp.toPx(), Offset(x, y))
         }
     }
 }
 
-/** Shown around the port while nothing is connected: this is where the device goes. */
+private fun DrawScope.radio(stage: StageState, accent: Color, strength: Float, motion: Boolean) {
+    if (strength <= 0.01f) return
+    val from = Offset(size.width / 2, size.height * 0.665f)
+    val reach = size.height - (DomeRadius - 14.dp).toPx() - from.y
+    arcs(from, 62f, 56f, reach * 0.34f, reach, accent, strength, if (motion) stage.time * 0.42f else 0.2f)
+}
+
+/** Three arcs that travel outwards from [centre], each fading in and out on its way. */
+private fun DrawScope.arcs(centre: Offset, start: Float, sweep: Float, near: Float, far: Float, color: Color, strength: Float, time: Float) {
+    repeat(3) { i ->
+        val phase = (time + i / 3f) % 1f
+        val radius = near + (far - near) * phase
+        val alpha = sin(phase * PI.toFloat()) * strength
+        val corner = Offset(centre.x - radius, centre.y - radius)
+        val box = Size(radius * 2, radius * 2)
+        drawArc(color.copy(alpha = 0.16f * alpha), start, sweep, false, corner, box, style = Stroke(9.dp.toPx(), cap = StrokeCap.Round))
+        drawArc(color.copy(alpha = 0.95f * alpha), start, sweep, false, corner, box, style = Stroke(2.25.dp.toPx(), cap = StrokeCap.Round))
+    }
+}
+
 @Composable
-fun PlugHint(stage: StageState, modifier: Modifier = Modifier) {
+private fun PressRings(stage: StageState, centre: Float) {
     val accent = LocalAccent.current
     val motion = LocalMotion.current
-    Canvas(modifier.fillMaxSize()) {
-        val visible = 1f - stage.docked.value
-        if (visible <= 0.01f) return@Canvas
-        val port = Size(58.dp.toPx(), 9.dp.toPx())
-        val x = size.width / 2
-        val y = size.height - 40.dp.toPx()
-        drawRoundRect(
-            accent.copy(alpha = 0.9f * visible), Offset(x - port.width / 2, y), port,
-            androidx.compose.ui.geometry.CornerRadius(port.height / 2), style = Stroke(1.75.dp.toPx()),
-        )
-        repeat(3) { i ->
-            val phase = if (motion) ((stage.time * 0.7f + i / 3f) % 1f) else (i + 1) / 4f
-            val cy = y - 58.dp.toPx() + phase * 44.dp.toPx()
-            val a = sin(phase * PI.toFloat()) * 0.8f * visible
-            val w = 9.dp.toPx()
-            drawLine(accent.copy(alpha = a), Offset(x - w, cy - w * 0.55f), Offset(x, cy), 2.dp.toPx(), StrokeCap.Round)
-            drawLine(accent.copy(alpha = a), Offset(x + w, cy - w * 0.55f), Offset(x, cy), 2.dp.toPx(), StrokeCap.Round)
+    Canvas(Modifier.fillMaxSize()) {
+        val at = Offset(size.width / 2, size.height * (centre - 0.098f))
+        repeat(2) { i ->
+            val phase = if (motion) (stage.time * 0.55f + i / 2f) % 1f else 0.3f + 0.3f * i
+            drawCircle(accent.copy(alpha = 0.9f * (1f - phase)), size.width * (0.07f + 0.24f * phase), at, style = Stroke(2.dp.toPx()))
         }
+    }
+}
+
+/** The phone looking around: arcs that rise from its lower edge while nothing is connected. */
+@Composable
+fun SearchHint(stage: StageState, searching: Boolean, modifier: Modifier = Modifier) {
+    val accent = LocalAccent.current
+    val motion = LocalMotion.current
+    val shown by animateFloatAsState(if (searching) 1f else 0f, tween(300), label = "search")
+    Canvas(modifier.fillMaxSize()) {
+        val strength = shown * (1f - stage.linked.value.coerceIn(0f, 1f))
+        if (strength <= 0.01f) return@Canvas
+        val from = Offset(size.width / 2, size.height + 10.dp.toPx())
+        arcs(from, 232f, 76f, 34.dp.toPx(), 150.dp.toPx(), accent, strength, if (motion) stage.time * 0.42f else 0.2f)
     }
 }
