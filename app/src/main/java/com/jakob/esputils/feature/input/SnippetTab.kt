@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -89,15 +90,19 @@ private fun SnippetSheet(store: SnippetStore, snippet: Snippet, onDismiss: () ->
     val scope = rememberCoroutineScope()
     var name by rememberSaveable { mutableStateOf(snippet.name) }
     var text by rememberSaveable { mutableStateOf(snippet.text) }
-    ModalBottomSheet(onDismiss, containerColor = Ink.sheet, contentColor = Ink.text) {
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(if (snippet.id.isEmpty()) R.string.text_new else R.string.text_edit), style = Type.title)
-            TextInput(name, { name = it }, stringResource(R.string.text_name))
-            TextArea(text, { text = it.take(SnippetStore.MAX_TEXT) }, stringResource(R.string.text_content))
-            Text(stringResource(R.string.text_storage), style = Type.small, color = Ink.faint)
+    ModalBottomSheet(
+        onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Ink.sheet, contentColor = Ink.text,
+    ) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Only the fields scroll, so "Save" stays above the phone's keyboard.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(if (snippet.id.isEmpty()) R.string.text_new else R.string.text_edit), style = Type.title)
+                TextInput(name, { name = it }, stringResource(R.string.text_name))
+                TextArea(text, { text = it.take(SnippetStore.MAX_TEXT) }, stringResource(R.string.text_content))
+                Text(stringResource(R.string.text_storage), style = Type.small, color = Ink.faint)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (snippet.id.isNotEmpty()) QuietButton(stringResource(R.string.delete), {
                     scope.launch {
