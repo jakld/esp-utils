@@ -1,0 +1,116 @@
+# remote: UNKOWN
+name: ON
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: OFF
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: FLASH
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: STROBE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: FADE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: SMOOTH
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 13 00 00 00
+name: BRIGHTNES-
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: BRIGHTNES+
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: WHITE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: RED
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: GREEN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: BLUE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: LIGHT_RED
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: LIGHT_GREEN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: ORANGE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: LIGHT_CYAN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: DARK_PURPLE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: LIGHT_ORANGE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: CYAN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: PURPLE
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: YELLOW
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 11 00 00 00
+name: DARK_CYAN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 10 00 00 00
+name: PINK
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00

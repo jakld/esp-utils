@@ -1,0 +1,3854 @@
+# remote: LEDStrip
+name: 1
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: 10
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: 11
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: 12
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: 13
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0C F3 00 00
+name: 14
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: 15
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: 16
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: 17
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: 18
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: 19
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: 20
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: 21
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: 22
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 15 EA 00 00
+name: 23
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 16 E9 00 00
+name: 24
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+name: 25
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 18 E7 00 00
+name: 26
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 19 E6 00 00
+name: 27
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1A E5 00 00
+name: 28
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1B E4 00 00
+name: 29
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1C E3 00 00
+name: 30
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1D E2 00 00
+name: 31
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1E E1 00 00
+name: 32
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1F E0 00 00
+name: 33
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 20 DF 00 00
+name: 34
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 21 DE 00 00
+name: 35
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 22 DD 00 00
+name: 36
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 23 DC 00 00
+name: 37
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 24 DB 00 00
+name: 38
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 25 DA 00 00
+name: 39
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 26 D9 00 00
+name: 40
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 27 D8 00 00
+name: 41
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 28 D7 00 00
+name: 42
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 29 D6 00 00
+name: 43
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2A D5 00 00
+name: 44
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2B D4 00 00
+name: 45
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2C D3 00 00
+name: 46
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2D D2 00 00
+name: 47
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2E D1 00 00
+name: 48
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 2F D0 00 00
+name: 49
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 30 CF 00 00
+name: 50
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 31 CE 00 00
+name: 51
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 32 CD 00 00
+name: 52
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 33 CC 00 00
+name: 53
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 34 CB 00 00
+name: 54
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 35 CA 00 00
+name: 55
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 36 C9 00 00
+name: 56
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 37 C8 00 00
+name: 57
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 38 C7 00 00
+name: 58
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 39 C6 00 00
+name: 59
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3A C5 00 00
+name: 60
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3B C4 00 00
+name: 61
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3C C3 00 00
+name: 62
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3D C2 00 00
+name: 63
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3E C1 00 00
+name: 64
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 3F C0 00 00
+name: 65
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 40 BF 00 00
+name: 66
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 41 BE 00 00
+name: 67
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 42 BD 00 00
+name: 68
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 43 BC 00 00
+name: 69
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 44 BB 00 00
+name: 70
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 45 BA 00 00
+name: 71
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 46 B9 00 00
+name: 72
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 47 B8 00 00
+name: 73
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 48 B7 00 00
+name: 74
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 49 B6 00 00
+name: 75
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4A B5 00 00
+name: 76
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4B B4 00 00
+name: 77
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4C B3 00 00
+name: 78
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4D B2 00 00
+name: 79
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4E B1 00 00
+name: 80
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 4F B0 00 00
+name: 81
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 50 AF 00 00
+name: 82
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 51 AE 00 00
+name: 83
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 52 AD 00 00
+name: 84
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 53 AC 00 00
+name: 85
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 54 AB 00 00
+name: 86
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 55 AA 00 00
+name: 87
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 56 A9 00 00
+name: 88
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 57 A8 00 00
+name: 89
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 58 A7 00 00
+name: 90
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 59 A6 00 00
+name: 91
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5A A5 00 00
+name: 92
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5B A4 00 00
+name: 93
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5C A3 00 00
+name: 94
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5D A2 00 00
+name: 95
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5E A1 00 00
+name: 96
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 5F A0 00 00
+name: 97
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 60 9F 00 00
+name: 98
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 61 9E 00 00
+name: 99
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 62 9D 00 00
+name: 100
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 63 9C 00 00
+name: 101
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 64 9B 00 00
+name: 102
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 65 9A 00 00
+name: 103
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 66 99 00 00
+name: 104
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 67 98 00 00
+name: 105
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 68 97 00 00
+name: 106
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 69 96 00 00
+name: 107
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6A 95 00 00
+name: 108
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6B 94 00 00
+name: 109
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6C 93 00 00
+name: 110
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6D 92 00 00
+name: 111
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6E 91 00 00
+name: 112
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 6F 90 00 00
+name: 113
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 70 8F 00 00
+name: 114
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 71 8E 00 00
+name: 115
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 72 8D 00 00
+name: 116
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 73 8C 00 00
+name: 117
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 74 8B 00 00
+name: 118
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 75 8A 00 00
+name: 119
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 76 89 00 00
+name: 120
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 77 88 00 00
+name: 121
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 78 87 00 00
+name: 122
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 79 86 00 00
+name: 123
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7A 85 00 00
+name: 124
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7B 84 00 00
+name: 125
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7C 83 00 00
+name: 126
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7D 82 00 00
+name: 127
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7E 81 00 00
+name: 128
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 7F 80 00 00
+name: 129
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 80 7F 00 00
+name: 130
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 81 7E 00 00
+name: 131
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 82 7D 00 00
+name: 132
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 83 7C 00 00
+name: 133
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 84 7B 00 00
+name: 134
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 85 7A 00 00
+name: 135
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 86 79 00 00
+name: 136
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 87 78 00 00
+name: 137
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 88 77 00 00
+name: 138
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 89 76 00 00
+name: 139
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8A 75 00 00
+name: 140
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8B 74 00 00
+name: 141
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8C 73 00 00
+name: 142
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8D 72 00 00
+name: 143
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8E 71 00 00
+name: 144
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 8F 70 00 00
+name: 145
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 90 6F 00 00
+name: 146
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 91 6E 00 00
+name: 147
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 92 6D 00 00
+name: 148
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 93 6C 00 00
+name: 149
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 94 6B 00 00
+name: 150
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 95 6A 00 00
+name: 151
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 96 69 00 00
+name: 152
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 97 68 00 00
+name: 153
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 98 67 00 00
+name: 154
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 99 66 00 00
+name: 155
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9A 65 00 00
+name: 156
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9B 64 00 00
+name: 157
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9C 63 00 00
+name: 158
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9D 62 00 00
+name: 159
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9E 61 00 00
+name: 160
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 9F 60 00 00
+name: 161
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A0 5F 00 00
+name: 162
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A1 5E 00 00
+name: 163
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A2 5D 00 00
+name: 164
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A3 5C 00 00
+name: 165
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A4 5B 00 00
+name: 166
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A5 5A 00 00
+name: 167
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A6 59 00 00
+name: 168
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A7 58 00 00
+name: 169
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A8 57 00 00
+name: 170
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: A9 56 00 00
+name: 171
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AA 55 00 00
+name: 172
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AB 54 00 00
+name: 173
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AC 53 00 00
+name: 174
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AD 52 00 00
+name: 175
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AE 51 00 00
+name: 176
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: AF 50 00 00
+name: 177
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B0 4F 00 00
+name: 178
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B1 4E 00 00
+name: 179
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B2 4D 00 00
+name: 180
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B3 4C 00 00
+name: 181
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B4 4B 00 00
+name: 182
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B5 4A 00 00
+name: 183
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B6 49 00 00
+name: 184
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B7 48 00 00
+name: 185
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B8 47 00 00
+name: 186
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: B9 46 00 00
+name: 187
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BA 45 00 00
+name: 188
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BB 44 00 00
+name: 189
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BC 43 00 00
+name: 190
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BD 42 00 00
+name: 191
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BE 41 00 00
+name: 192
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: BF 40 00 00
+name: 193
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C0 3F 00 00
+name: 194
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C1 3E 00 00
+name: 195
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C2 3D 00 00
+name: 196
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C3 3C 00 00
+name: 197
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C4 3B 00 00
+name: 198
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C5 3A 00 00
+name: 199
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C6 39 00 00
+name: 200
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C7 38 00 00
+name: 201
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C8 37 00 00
+name: 202
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: C9 36 00 00
+name: 203
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CA 35 00 00
+name: 204
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CB 34 00 00
+name: 205
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CC 33 00 00
+name: 206
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CD 32 00 00
+name: 207
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CE 31 00 00
+name: 208
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: CF 30 00 00
+name: 209
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D0 2F 00 00
+name: 210
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D1 2E 00 00
+name: 211
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D2 2D 00 00
+name: 212
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D3 2C 00 00
+name: 213
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D4 2B 00 00
+name: 214
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D5 2A 00 00
+name: 215
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D6 29 00 00
+name: 216
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D7 28 00 00
+name: 217
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D8 27 00 00
+name: 218
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: D9 26 00 00
+name: 219
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DA 25 00 00
+name: 220
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DB 24 00 00
+name: 221
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DC 23 00 00
+name: 222
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DD 22 00 00
+name: 223
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DE 21 00 00
+name: 224
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: DF 20 00 00
+name: 225
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E0 1F 00 00
+name: 226
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E1 1E 00 00
+name: 227
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E2 1D 00 00
+name: 228
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E3 1C 00 00
+name: 229
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E4 1B 00 00
+name: 230
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E5 1A 00 00
+name: 231
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E6 19 00 00
+name: 232
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E7 18 00 00
+name: 233
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E8 17 00 00
+name: 234
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: E9 16 00 00
+name: 235
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: EA 15 00 00
+name: 236
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: EB 14 00 00
+name: 237
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: EC 13 00 00
+name: 238
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: ED 12 00 00
+name: 239
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: EE 11 00 00
+name: 240
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: EF 10 00 00
+name: 241
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F0 0F 00 00
+name: 242
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F1 0E 00 00
+name: 243
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F2 0D 00 00
+name: 244
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F3 0C 00 00
+name: 245
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F4 0B 00 00
+name: 246
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F5 0A 00 00
+name: 247
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F6 09 00 00
+name: 248
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F7 08 00 00
+name: 249
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F8 07 00 00
+name: 250
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: F9 06 00 00
+name: 251
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FA 05 00 00
+name: 252
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FB 04 00 00
+name: 253
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FC 03 00 00
+name: 254
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FD 02 00 00
+name: 255
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FE 01 00 00
+name: 256
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: FF 00 00 00
+# remote: 44 LED Strip
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 40 00 00 00
+name: Step
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 41 00 00 00
+name: Brighter
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5C 00 00 00
+name: Dimmer
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5D 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 58 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 59 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Red_1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 54 00 00 00
+name: Red_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 50 00 00 00
+name: Red_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: Green_1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 55 00 00 00
+name: Green_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 51 00 00 00
+name: Green_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1D 00 00 00
+name: Blue_1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 49 00 00 00
+name: Blue_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4D 00 00 00
+name: Blue_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1E 00 00 00
+name: Blue_4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 48 00 00 00
+name: Blue_5
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4C 00 00 00
+name: Blue_6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1F 00 00 00
+name: Red_Up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Red_Dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: Green_Up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Green_Dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Blue_Up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: Blue_Dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: DIY_1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: DIY_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: Flash
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Jump
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: Meteor
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: Roll
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: Auto
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: A
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 10 00 00 00
+name: B
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 11 00 00 00
+name: C
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+name: D
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 13 00 00 00
+name: E
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: F
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: G
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0E 00 00 00
+name: H
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: I
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: J
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: K
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+# remote: LED 44Key
+name: Light UP
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5C 00 00 00
+name: Light DOWN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5D 00 00 00
+name: Play / Pause
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 41 00 00 00
+name: POWER
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 40 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 58 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 59 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Orange
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 54 00 00 00
+name: Lime
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 55 00 00 00
+name: Violet
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 49 00 00 00
+name: Carnation
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 48 00 00 00
+name: Tangerine
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 50 00 00 00
+name: Aquamarine
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 51 00 00 00
+name: Purple
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4D 00 00 00
+name: Apricot
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: Olympic
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1D 00 00 00
+name: Lavender
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1E 00 00 00
+name: Sea Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1F 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Teal
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Pink
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: Baby Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: Red UP
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: Green UP
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Blue UP
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: Quick
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: Red DOWN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 10 00 00 00
+name: Green DOWN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 11 00 00 00
+name: Blue DOWN
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+name: SLOW
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 13 00 00 00
+name: DIY 1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: DIY 2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: DIY 3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0E 00 00 00
+name: AUTO
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: DIY 4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: DIY 5
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: DIY 6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: FLASH
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: JUMP 3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: JUMP 7
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: FADE 3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: FADE 7
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+# remote: 44 Button LED
+name: POWER
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 41 00 00 00
+name: Off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 40 00 00 00
+name: R
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 58 00 00 00
+name: G
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 59 00 00 00
+name: B
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: W
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 54 00 00 00
+name: Light_blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 55 00 00 00
+name: Turqouise
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 49 00 00 00
+name: Pink
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 48 00 00 00
+name: Orange
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 50 00 00 00
+name: Teal
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 51 00 00 00
+name: Purple
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4D 00 00 00
+name: Other_Pink
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4C 00 00 00
+name: Song_1
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 175 893 380 1378 197 366 298 765 431 314 627 1024 177 330 196 5880 277 1893 224 890 178 1226 175 779 197 995 201 910 179 1960 177 4321 194 18031 196 4303 197 13402 176 42880 353 737 306 386 227 916 199 757 178 247 197 2941 199
+name: Song_2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 3924 313 331 308 4120 4604 520 673 441 567 547 591 544 596 518 647 518 620 464 650 516 596 518 1755 515 1734 516 1705 545 1729 521 1754 516 1731 519 1729 521 1752 488 1736 544 673 482 1684 545 1781 520 1676 523 564 571 673 462 625 540 572 512 1761 519 620 494 644 491 594 520 1756 514 1758 492 1758 543 40082 5117 252 883 257 2433 2387 405
+name: Song_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1E 00 00 00
+name: Song_4
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 600 333 301 365 780 69 171 363 178 302 178 834 3926 229 353 2368 464
+name: 1H
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 224 256 377 337 179 247 514 67 280 464 200 411 621 892 519 92 178 246 198 10727 179 1252 179 587 430 894 251 674 179 1277 175 1780 413 1859 431 1788 461 1838 411 1754 516 1758 461 1838 462 1915 304 703 432 732 249 783 515 1756 514 1810 179 1041 201 778 490 992 178 1696 334 1965 458 1894 355 703 432 652 513 1707 512 1760 489 1784 435 40115 4677 260 1713 92 178 429 199 278 1153 2443 359
+name: 2H
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: 3H
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 279 5274 197 4429 177 76285 177 566 226 676 177 1678 280 409 179 775 252 2877 272
+name: 4H
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 305 3787 252 623 246 1374 200
+name: Up_Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: Down_Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 330 469 226 1028 173 11424 197 1897 414 940 225 727 177 2022 176 1097 196 3351 171 1784 179 4587 178 76935 201 1419 171 105637 9017 2286 515 96289 9096 2258 513
+name: Up_Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Down_Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 196 419 179 462 197 579 198 575 222 393 302 1031 277 470 675 419 179 487 177 7232 196 2192 200 4468 169 23361 176
+name: Up_Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2583 223 3345 599 198 11164 410 911 223 780 334 776 225 777 460 1892 377 1974 306 4130 379 1893 305 1861 178 2277 222 1812 355 754 196 2258 195 2024 225 910 255 1858 278 858 379 862 175 987 224 1889 329 860 356 700 199 2124 299 759 437 1859 380 1894 304 1807 514 40011 1706 277 4671 225 991 303 198 278 223 2628 326
+name: DIY1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: DIY2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: DIY3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0E 00 00 00
+name: DIY4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: DIY5
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: DIY6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Quick
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: Slow
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 13 00 00 00
+name: Auto
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: Flash
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: Jump3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: Jump7
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: Fade3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 196 68 172 22157 176 11027 226 74363 378 311 772 339 305 303 218 311 251 305 247 283 381 305 196 439 179 615 514 413 333 619 173 2786 307
+name: Fade7
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 175 111506 172
+# remote: 44 Button Generic LED
+name: Led_UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9200 4490 615 534 610 535 609 536 608 537 607 538 606 539 605 539 605 540 615 1662 617 1663 616 1663 616 1664 615 1665 614 1665 614 1666 613 1667 612 537 607 541 614 1663 616 1664 615 1666 613 536 608 1670 609 540 615 1665 614 1667 612 539 616 531 614 535 609 1668 611 540 615 1663 616 39753 9198 2242 615 96361 9194 2248 609 96367 9198 2243 614 96356 9199 2244 613 96361 9205 2237 620 96353 9203 2243 614 96356 9199 2243 614 96357 9200 2243 614 96358 9199 2245 612 96361 9195 2251 606
+name: Led_DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9207 4489 616 531 613 532 613 534 611 535 609 535 609 536 608 537 607 538 617 1661 618 1661 618 1662 617 1662 617 1663 616 1664 615 1664 615 1665 614 1667 612 536 608 1671 618 1662 617 1663 616 533 611 1669 610 567 588 533 612 1668 611 566 589 532 612 535 609 1671 618 559 585 1667 612 39757 9205 2250 607 96504 9197 2246 611 96551 9202 2242 615 96318 9199 2243 614 96305 9171 2245 612 96307 9189 2244 613 96329 9188 2249 608 96627 9199 2248 609
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9222 4483 612 564 580 566 578 567 577 568 576 569 586 560 584 561 583 562 582 1666 613 1666 613 1667 612 1668 611 1669 610 1670 609 1671 608 1672 617 561 583 563 581 565 579 1670 609 1671 618 560 584 1665 614 564 580 1669 610 1671 618 1663 616 563 581 567 577 1672 617 561 583 1666 613 39760 9190 2248 609 96373 9190 2248 609 96376 9198 2242 615 96367 9198 2245 612 96366 9199 2241 616 96360 9194 2246 611 96367 9197 2244 613 96366 9190 2251 616 96362 9194 2248 609 96369 9197 2244 613 96365 9192 2249 608 96370 9199 2242 615
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: L_Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 54 00 00 00
+name: L_Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9208 4483 612 567 588 558 586 559 585 560 585 533 612 562 582 563 582 564 580 1667 612 1667 612 1668 622 1657 622 1659 620 1659 620 1662 617 1663 616 1665 614 534 611 1669 610 566 589 1663 616 532 613 1666 613 535 609 538 617 1663 616 533 612 1668 611 538 617 1664 615 534 610 1669 610 39749 9195 2250 607 96409 9214 2249 608 96355 9196 2250 617 96339 9212 2241 667 96286 9215 2239 618 96344 9218 2240 617 96353 9199 2256 611
+name: L_Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 49 00 00 00
+name: Pink
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9219 4481 614 563 582 565 579 566 578 567 577 568 576 569 586 559 585 560 585 1664 615 1663 616 1664 615 1664 615 1663 616 1664 615 1664 615 1666 613 565 580 568 587 560 584 1665 614 565 580 568 587 1664 615 566 589 1663 616 1667 612 1671 618 563 582 1670 619 1664 615 566 589 1661 618 39770 9204 2244 613 96717 9206 2246 621 96360 9202 2251 616 96366 9206 2244 613 96372 9201 2251 616 96366 9208 2247 610 96375 9208 2245 612 96379 9214 2246 611 96388 9213 2248 609 96363 9196 2251 606
+name: Ocean
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9202 4493 612 534 610 535 609 537 607 538 607 538 606 539 605 540 604 541 604 1676 614 1666 613 1667 612 1669 610 1670 609 1672 607 1674 615 1665 614 1669 610 567 577 570 585 563 582 1669 610 568 587 1664 615 564 581 568 587 1665 614 1670 619 1665 614 563 582 1672 618 562 583 1668 611 39857 9211 2250 617 96450 9206 2249 608 96438 9207 2242 615 96434 9201 2248 609 96442 9193 2242 615 96450 9195 2248 609 96435 9199 2246 611 96433 9202 2245 612 96426 9198 2247 610
+name: Brown
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9223 4492 614 564 581 567 577 569 586 562 583 564 581 567 577 569 586 562 583 1669 610 1672 618 1665 614 1669 610 1672 618 1665 614 1668 611 1672 618 1666 613 567 588 1664 615 1669 610 570 585 564 581 1672 618 562 583 567 588 1666 613 567 588 562 583 1671 618 1666 613 567 588 1665 614 39805 9213 2251 606 96484 9205 2251 616 96461 9206 2249 618 96456 9211 2242 615 96452 9205 2249 618 96446 9212 2240 617 96450 9207 2242 615 96454 9203 2246 611 96454 9203 2247 610 96458 9209 2241 616 96437 9200 2248 609
+name: Pink2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9228 4490 605 542 665 481 664 483 661 484 609 537 607 540 605 543 612 535 609 1672 607 1674 605 1677 613 1669 610 1672 607 1675 615 1667 612 1669 610 539 606 544 611 1670 640 1644 635 515 640 510 614 1669 641 508 636 1646 644 1640 639 511 634 515 640 1642 637 1646 644 506 639 1644 635 39842 9218 2254 603 96539 9214 2251 606 96481 9201 2256 611 96378 9191 2244 613 96383 9206 2251 616 96497 9205 2242 615 96415 9216 2241 606 96395 9215 2242 615
+name: L_Orange
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9208 4482 613 562 583 563 582 563 582 536 609 536 609 536 609 564 581 565 580 1670 609 1668 611 1671 608 1671 608 1671 608 1671 608 1671 608 1671 619 557 588 532 613 1666 613 1667 612 1667 612 536 609 538 617 530 615 1664 615 1666 613 536 608 538 617 530 615 1665 614 1666 613 1667 612 39753 9194 2243 614 96354 9192 2245 612 96361 9195 2244 613 96362 9195 2241 616 96350 9188 2247 610 96343 9183 2249 608 96343 9183 2248 609 96344 9192 2240 658 96294 9190 2242 615 96339 9185 2249 608 96347 9187 2246 611
+name: Tropic
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9212 4494 611 536 608 538 606 541 604 543 612 534 611 536 608 538 607 540 605 1676 614 1667 612 1669 610 1671 608 1674 605 1676 614 1668 611 1670 609 1672 607 541 614 1667 612 1669 610 1671 608 540 615 533 612 536 609 540 615 1666 613 536 609 540 615 533 612 1669 610 1672 607 1673 606 39770 9197 2245 612 96367 9191 2245 612 96338 9190 2246 611 96333 9196 2238 619 96335 9193 2243 614 96355 9194 2241 606 96348 9191 2242 615 96329 9189 2244 613 96335 9193 2243 614
+name: Purple
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9204 4482 613 565 580 566 579 566 589 556 589 556 588 557 587 557 588 529 616 1660 619 1658 611 1668 611 1667 612 1668 611 1668 611 1667 612 1670 609 566 589 1663 616 1664 615 1664 615 1665 614 533 612 535 610 537 618 1661 618 529 616 531 614 534 611 535 610 1667 623 1658 621 1659 620 39782 9196 2247 610 96371 9187 2246 611 96350 9198 2246 611 96394 9196 2246 611 96359 9200 2244 613 96389 9209 2251 606 96381 9206 2245 612 96370 9196 2251 606
+name: Ice
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9204 4483 612 563 582 564 581 565 580 565 579 566 578 566 579 567 577 568 587 1662 617 1662 617 1665 614 1668 611 1670 620 1663 616 1666 613 1669 610 1672 617 1666 613 1671 619 1663 616 1666 613 567 588 561 584 565 580 569 586 564 581 568 587 561 584 564 581 1672 617 1665 614 1667 612 39766 9210 2246 611 96387 9209 2249 608 96383 9203 2249 608 96375 9202 2244 613 96374 9201 2242 615 96378 9198 2250 607 96381 9206 2241 616 96375 9202 2247 610
+name: Sand
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Lake
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9202 4497 598 547 608 537 607 537 607 537 607 537 607 537 608 538 606 538 606 1672 607 1673 606 1672 607 1672 607 1673 606 1672 607 1669 610 1673 606 1670 609 537 638 508 605 1673 637 1642 637 510 635 512 612 535 610 537 608 1672 607 1672 607 539 605 540 605 1674 605 1673 606 1672 607 39740 9175 2246 611 96367 9177 2243 614 96320 9173 2247 610 96323 9171 2248 609 96319 9175 2246 611 96320 9173 2251 606
+name: Exotic
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9212 4486 609 565 580 567 588 558 587 559 585 559 586 560 585 561 584 562 583 1666 613 1667 612 1667 612 1667 612 1668 611 1668 611 1669 610 1667 622 557 588 1663 616 562 583 1668 611 1669 610 567 588 560 585 562 583 1668 611 567 588 1664 615 563 582 566 589 1662 617 1664 615 1663 616 39743 9213 2244 613 96375 9199 2251 616 96405 9211 2242 615 96340 9204 2243 614 96336 9197 2246 611 96336 9197 2244 613 96339 9195 2249 608
+name: Ice2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9225 4480 615 534 611 538 617 530 615 533 612 537 607 539 616 532 613 535 610 1671 619 1662 617 1664 615 1666 613 1668 611 1670 620 1662 617 1664 615 1666 613 1668 611 541 614 1665 614 1667 612 539 616 533 612 536 609 540 615 534 611 1667 612 540 615 533 612 1666 614 1668 611 1670 609 39754 9203 2244 613 96378 9221 2241 616 96341 9196 2245 612 96337 9191 2242 615 96333 9193 2243 604 96328 9179 2246 611 96314 9182 2246 611 96316 9189 2241 616
+name: Red_UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9275 4435 609 539 606 541 614 562 583 564 581 567 578 568 587 560 584 563 582 1669 610 1672 618 1665 614 1668 611 1671 619 1663 616 1665 614 1668 611 568 587 562 583 1668 621 559 586 1664 615 566 589 559 586 564 591 1659 620 1663 616 566 589 1662 617 565 590 1662 617 1670 619 1662 617 39757 9221 2251 616 96380 9218 2244 613 96355 9234 2246 611 96365 9214 2245 612 96358 9231 2242 615 96358 9220 2247 610 96360 9219 2247 610
+name: Red_DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9208 4484 612 538 607 540 605 541 604 543 612 535 610 537 607 540 605 542 613 1690 589 1662 617 1663 616 1663 616 1663 616 1664 615 1665 614 1666 613 539 605 542 613 534 611 537 608 1669 610 542 613 539 606 537 608 1671 608 1673 616 1667 612 1671 608 543 612 1666 613 1669 621 1662 607 39774 9203 2247 610 96364 9182 2253 604 96381 9207 2237 620 96352 9194 2249 608 96350 9186 2249 608 96346 9189 2246 611 96349 9196 2235 612 96348 9197 2242 615 96343 9190 2247 610 96477 9210 2250 607
+name: Green_UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9227 4482 613 563 582 564 581 565 590 556 589 529 615 558 587 559 585 560 585 1663 616 1664 615 1665 614 1665 614 1666 613 1667 612 1667 612 1668 622 1660 619 560 585 1664 615 565 590 1662 617 561 584 565 590 558 587 562 583 1670 620 562 583 1670 620 562 583 1669 620 1663 616 1667 612 39758 9210 2252 615 96351 9209 2252 605 96365 9215 2250 607 96364 9268 2196 661 96312 9215 2248 609 96360 9211 2250 617 96355 9226 2242 615
+name: Green_DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9209 4488 618 561 584 562 583 565 590 558 586 559 586 560 585 535 610 565 590 1662 617 1664 615 1664 615 1664 615 1666 613 1664 615 1666 613 1670 620 1666 613 567 588 562 583 566 589 1662 617 563 582 567 588 561 584 565 590 1661 618 1666 624 1659 620 533 612 1668 622 1667 612 1669 610 39862 9200 2248 609 96521 9203 2241 616 96346 9203 2241 616 96343 9196 2248 609 96354 9197 2250 617 96348 9203 2239 618 96344 9205 2239 618
+name: Blue_UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9239 4486 609 568 587 558 587 560 585 561 584 561 584 562 583 563 582 564 581 1668 611 1667 612 1668 611 1670 609 1672 618 1663 616 1664 615 1666 613 566 579 1672 618 1664 615 564 581 1670 620 560 585 564 581 568 587 1665 614 566 589 560 585 1667 612 568 587 1665 614 1668 611 1672 618 39802 9229 2242 615 96355 9216 2251 606 96362 9219 2249 608 96378 9224 2253 604 96369 9212 2261 606 96354 9245 2226 641 96326 9222 2253 604 96363 9226 2253 604 96363 9217 2247 610 96448 9235 2224 612
+name: Blue_DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9212 4491 604 542 603 544 611 535 610 537 608 539 606 540 605 541 604 543 612 1667 612 1668 611 1669 610 1670 609 1671 608 1673 658 1622 657 1623 667 482 663 1618 610 538 606 541 614 1667 612 536 609 539 605 542 613 1668 611 537 608 1674 605 1676 614 535 610 1672 607 1674 616 1666 603 39924 9188 2251 606 96373 9207 2248 609 96363 9196 2254 603 96361 9198 2249 608 96359 9199 2248 609 96359 9198 2251 606 96361 9207 2247 610 96370 9217 2248 609 96393 9216 2249 608
+name: Quick
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9276 4443 663 486 638 507 638 507 637 507 637 507 658 486 658 486 638 506 638 1638 641 1636 633 1644 666 1610 638 1642 637 1644 635 1647 663 1617 642 1639 609 1669 641 1641 669 478 636 1646 602 546 629 518 668 480 644 504 609 539 636 511 603 1678 663 484 609 1670 609 1671 608 1669 600 39756 9171 2260 597 96348 9212 2219 638 96325 9193 2254 603 96367 9192 2250 607 96449 9202 2250 607 96626 9221 2243 614 96589 9227 2243 614 96354 9216 2239 618 96343 9217 2239 618
+name: Slow
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9204 4486 610 536 609 537 608 537 608 537 608 537 608 537 608 537 608 537 608 1670 609 1669 610 1668 611 1667 612 1667 612 1666 613 1665 614 1665 614 1665 615 1665 615 533 612 535 610 1669 610 538 607 540 605 543 612 536 609 539 606 1674 616 1665 614 535 610 1671 608 1672 607 1674 606 39759 9190 2245 612 96347 9184 2249 608 96353 9187 2245 612 96348 9182 2250 607 96463 9190 2248 609 96417 9186 2253 604 96360 9201 2250 607
+name: Auto
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9214 4498 608 540 615 533 612 535 610 537 608 540 615 533 612 534 611 536 609 1674 605 1675 615 1666 613 1667 612 1668 611 1669 610 1670 609 1670 609 1672 607 1675 615 1666 613 1670 609 540 615 533 612 535 610 537 608 540 615 533 612 536 609 539 606 1674 616 1667 612 1668 611 1668 611 39738 9169 2252 605 96347 9183 2242 615 96352 9189 2246 611 96388 9195 2250 607 96353 9178 2254 603 96348 9193 2249 608 96358 9194 2248 609 96359 9172 2245 612
+name: Flash
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: Fade3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9226 4499 617 564 581 567 588 560 584 562 583 565 580 568 587 560 585 564 581 1673 617 1664 615 1667 612 1671 619 1666 613 1671 619 1668 611 1673 616 565 580 1674 615 1669 621 558 587 538 617 562 583 564 591 558 587 1666 613 567 588 563 582 1668 622 1664 615 1669 610 1669 621 1665 614 39982 9213 2248 609 96382 9209 2249 608 96366 9225 2246 611 96384 9239 2241 616 96425 9229 2245 612 96422 9202 2250 607
+name: Fade7
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9223 4478 618 562 583 536 609 566 589 557 588 559 586 560 585 562 583 564 581 1667 623 1659 620 1661 618 1662 617 1663 616 1664 615 1666 613 1667 623 1659 620 1660 619 1663 616 564 591 557 588 561 584 564 591 557 588 561 584 565 590 559 586 1663 616 1666 624 1658 621 1661 618 1664 615 39756 9213 2242 605 96781 9212 2247 610 96354 9216 2241 616 96359 9209 2249 608 96363 9216 2242 615 96349 9220 2237 620 96351 9209 2247 610
+name: Jump3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9247 4485 610 539 605 543 612 536 608 539 616 532 613 536 609 539 605 543 612 1669 610 1672 618 1665 614 1668 611 1672 607 1674 616 1666 613 1669 610 569 586 563 582 1671 619 561 584 565 580 569 586 563 582 568 587 1665 614 1669 610 570 585 1667 612 1671 619 1665 614 1669 621 1662 617 39755 9223 2243 614 96368 9232 2244 613 96375 9225 2248 609 96375 9224 2247 610 96375 9227 2246 611 96375 9218 2254 613 96369 9253 2221 636 96355 9214 2260 607 96377 9204 2259 608
+name: Jump7
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9241 4479 616 532 613 533 612 531 614 531 614 529 616 531 614 532 613 563 582 1668 622 1661 618 1664 615 1663 616 1669 610 1666 613 1669 620 1659 620 1662 617 536 619 1660 619 561 584 565 590 559 586 562 583 565 590 558 587 1664 615 563 582 1668 622 1661 618 1662 617 1664 615 1668 622 39842 9219 2241 616 96663 9215 2249 618 96445 9257 2243 614 96446 9244 2246 611 96711 9215 2248 619 96359 9231 2249 618 96426 9205 2243 614 96495 9229 2243 614 96380 9230 2250 617 96378 9241 2243 614
+name: DIY1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: DIY2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9221 4487 609 540 615 531 614 535 610 536 609 537 608 538 607 540 605 541 614 1662 617 1662 617 1663 616 1664 615 1665 614 1668 611 1670 620 1663 616 1667 612 539 616 1669 621 1663 616 534 611 539 616 534 611 538 617 534 611 1670 620 531 614 538 617 1665 614 1671 619 1666 613 1670 609 39846 9227 2247 610 96910 9229 2245 612 96624 9257 2246 621 96525 9221 2241 616 96344 9206 2239 618 96328 9202 2243 614
+name: DIY3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9224 4491 615 559 586 560 585 561 584 561 584 561 584 561 584 562 583 563 582 1669 610 1669 610 1671 608 1673 617 1664 615 1664 615 1667 612 1668 611 567 578 1673 617 1664 615 1666 613 563 582 565 580 567 578 569 586 1665 614 563 582 565 580 568 587 1663 616 1665 614 1666 613 1667 612 39756 9183 2254 603 96363 9190 2244 613 96356 9196 2241 606 96363 9210 2246 611 96593 9207 2252 615 96394 9220 2237 620
+name: DIY4
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9221 4487 608 538 607 539 606 540 605 541 635 511 634 511 634 512 633 513 632 1646 633 1646 633 1646 633 1646 613 1667 612 1667 602 1677 602 1676 614 534 611 536 609 537 608 1671 608 539 606 540 605 542 603 543 612 1667 613 1667 612 1668 611 536 609 1671 608 1671 608 1672 607 1673 606 39754 9205 2250 607 96530 9196 2248 609 96358 9204 2241 616 96370 9193 2251 606 96375 9198 2243 614 96364 9208 2249 608 96379 9203 2241 616 96372 9192 2241 606
+name: DIY6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+# remote: mlambert rope light
+name: Off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1F E0 00 00
+name: POWER
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1E E1 00 00
+name: Brighter
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1C E3 00 00
+name: Dimmer
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 1D E2 00 00
+name: Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: White
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Light_red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: Orange
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: Light_yellow
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0C F3 00 00
+name: Yellow
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: Light_green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: Light_blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: Aqua
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: Turquoise
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: Mid_blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: Dark_purple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: Purple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: Light_purple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: Fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: Jump
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Asyn_fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: Asyn_jump
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Speed
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+name: 6h
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: 12h
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 15 EA 00 00
+name: Timer_off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 16 E9 00 00
+# remote: Generic LED light strip
+name: on
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9377 4500 621 532 617 532 640 508 639 509 636 537 608 538 608 538 608 539 607 1653 606 1653 606 1653 606 1653 606 539 605 1653 605 1653 606 1652 606 1653 605 1653 605 539 605 538 605 539 604 539 604 539 604 539 604 539 604 539 604 1653 604 1653 604 1653 604 1653 604 1654 603 1653 604 41183 9206 2231 603 96569 9188 2231 603 96577 9226 2229 607 97867 9287 4514 608 540 607 540 607 540 607 540 607 540 607 540 607 540 607 540 607 1654 608 1654 608 1655 607 1655 608 540 609 1655 608 1655 607 1654 608 1655 607 1655 607 540 608 540 608 541 608 540 609 540 608 540 608 540 608 540 607 1655 606 1655 606 1655 608 1655 607 1655 606 1655 606 41158 9313 2236 608
+name: off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9224 4482 661 507 635 507 634 507 633 509 631 511 629 513 628 513 628 513 629 1628 628 1628 628 1628 629 1628 628 513 629 1628 628 1628 628 1628 628 514 628 1628 628 514 627 514 627 514 627 514 627 514 627 514 627 1628 628 514 627 1628 628 1629 627 1629 627 1629 627 1629 628 1629 628 41033 9173 2209 627
+name: up
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: down
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: orange
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: turquoise
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: violet
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: yellow
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0C F3 00 00
+name: aquamarine
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: magenta
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: pink
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: baby_blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: darker_blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: 5min
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: 30min
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 15 EA 00 00
+name: 60min
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 16 E9 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+# remote: LED RGB
+name: On
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9068 4355 700 451 647 477 647 478 646 478 646 478 645 479 644 480 643 482 642 1612 641 1612 642 1613 641 1613 641 484 641 1613 641 1613 641 1613 641 484 641 1613 641 484 641 484 641 484 641 484 641 484 641 484 641 1613 640 484 641 1613 640 1613 641 1613 640 1613 641 1613 641 1613 640 40687 9010 2181 641
+name: More_light
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Less_light
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: Blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: White
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: Orange
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: Green_2
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: Purple_blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: Yellow
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9106 4333 725 400 725 400 725 400 725 400 724 402 723 401 724 402 722 402 722 1532 721 1532 721 1533 616 1637 617 508 617 1637 616 1637 617 1637 617 508 616 508 617 1637 617 1636 617 508 616 508 616 508 616 508 617 1637 616 1637 616 508 617 507 617 1636 617 1637 617 1636 617 1636 617 40720 8989 2209 617
+name: Ocean
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: Purple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: Yellow_2
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: Ocean_2
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: Purple_pink
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: Yellow_3
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: Azure
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 15 EA 00 00
+name: Pink
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9050 4388 725 400 726 399 726 400 725 400 725 401 724 400 725 401 724 402 723 1531 669 1585 669 1586 668 1586 617 508 617 1636 618 1637 618 1636 618 507 618 1636 618 1635 619 506 619 1635 619 506 620 505 620 505 620 1634 646 480 645 481 643 1611 643 483 642 1613 641 1613 641 1614 640
+name: Flash
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Strobe
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: Fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Smooth
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+# remote: RGB Lightbulb NoName
+name: On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: Brighter
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: Darker
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: R
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9054 4465 597 566 571 537 600 535 602 532 595 567 570 538 599 535 602 533 594 1649 595 1649 595 1649 595 1649 678 1566 594 1650 594 1650 594 1650 594 1651 603 559 568 541 596 1646 598 564 573 536 601 534 593 568 569 539 598 1644 600 1643 601 561 576 1640 604 1640 604 1641 603 1640 604
+name: G
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9046 4474 599 564 573 535 602 533 594 541 596 539 598 537 600 535 602 532 595 1649 595 1649 678 1567 604 1641 603 1642 602 1643 601 1644 600 1645 599 564 573 536 601 534 593 1651 603 559 568 541 596 539 598 537 600 1643 601 1645 599 1645 599 564 573 1644 600 1645 599 1647 597 1648 596 39826 9048 2232 596
+name: B
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: W
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: R1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: R2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: R3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: R4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 11 00 00 00
+name: G1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: G2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: G3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: G4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 10 00 00 00
+name: B1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0E 00 00 00
+name: B2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: B3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: B4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+name: Flash
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: Strobe
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: Fade
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: Smooth
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 13 00 00 00
+# remote: Submersible LED Light
+name: Power_on
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Power_off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: Brightness_up
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Brightness_dn
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Flash
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Strobe
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: Fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Smooth
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+name: Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: Blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: White
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: OrangeRed
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: LimeGreen
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: RoyalBlue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: DarkOrange
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0C F3 00 00
+name: Turquoise
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: Purple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: Bisque
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: SeaGreen
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: RebeccaPurple
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: Yellow
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: Teal
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 15 EA 00 00
+name: Pink
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 16 E9 00 00
+# remote: Moon Lamp
+name: On
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9469 4505 682 478 682 478 682 478 683 477 683 477 683 478 682 479 681 478 682 1591 682 1592 681 1592 682 1590 683 479 682 1591 682 1592 682 1589 684 1591 685 1592 682 477 683 479 681 478 682 478 683 479 682 478 683 478 683 479 682 1592 681 1590 684 1591 683 1593 680 1594 680 1592 681 40987 9539 2225 685 96197 9542 2174 679 96149 9504 2224 681
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9447 4469 683 478 684 480 683 477 683 479 681 480 678 479 680 478 680 479 681 1592 681 1592 680 1590 682 1591 680 478 680 1591 680 1592 682 1591 681 477 683 1589 680 479 679 479 680 477 680 478 678 479 678 479 680 1592 680 478 682 1592 680 1593 680 1592 681 1593 682 1592 682 1592 681 41135 9407 2225 678
+name: Brighten
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9393 4563 593 565 594 565 594 564 595 564 595 565 594 564 594 564 594 565 593 1679 592 1678 593 1679 592 1678 593 564 593 1678 592 1679 592 1679 591 564 592 564 592 565 591 565 591 564 592 566 590 565 591 565 591 1680 590 1680 590 1680 590 1680 589 1679 568 1703 567 1703 567 1703 567 41265 9322 2280 566 96780 9323 2280 590
+name: Dim
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9403 4509 677 478 678 479 678 480 677 479 677 479 677 478 678 479 677 479 677 1593 676 1594 676 1592 677 1593 676 479 676 1592 677 1593 676 1593 675 480 674 478 676 480 674 479 675 478 676 478 676 479 675 479 675 1594 674 1595 673 1593 675 1592 676 1593 674 1593 674 1593 674 1592 676 41165 9341 2228 672 96697 9330 2231 615
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9441 4485 622 532 624 533 624 533 624 534 622 532 625 533 624 534 622 533 623 1639 623 1644 623 1646 622 1646 621 534 622 1636 624 1647 623 1649 620 534 621 532 623 1648 622 534 623 532 624 532 624 532 624 533 623 1647 623 1648 622 535 621 1644 623 1648 676 1593 677 1592 675 1593 677 72746 9403 4511 675 479 677 480 675 478 677 479 676 477 678 478 677 478 677 478 677 1593 677 1594 676 1594 675 1594 675 477 677 1593 676 1594 675 1593 675 478 676 479 675 1594 675 479 675 479 675 480 674 479 676 479 675 1592 677 1594 675 478 677 1593 677 1593 676 1593 676 1594 675 1594 675 40985 9360 2217 619
+name: Light_red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9483 4522 685 481 684 481 689 480 680 478 679 477 680 479 679 480 680 480 682 1593 678 1587 685 36306 9757 4454 680 480 678 479 679 478 679 479 678 478 679 478 680 479 679 478 680 1593 678 1593 678 1593 678 1593 677 479 677 1593 677 1593 677 36793 9383
+name: Dark_orange
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9553 4486 636 533 635 532 633 531 632 533 631 530 635 533 636 532 632 534 629 1643 633 1642 629 1646 626 1647 630 533 632 1647 631 1646 632 1647 629 532 633 532 634 1646 636 1648 634 533 633 532 634 533 633 532 634 1648 633 1646 636 532 635 532 634 1645 635 1647 632 1648 631 1647 632 41099 9620 2207 628
+name: Light_orange
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9427 4538 624 537 623 536 624 536 624 536 675 484 676 486 624 536 675 485 675 1599 624 1651 674 1598 624 1651 674 485 674 1600 674 1600 673 1598 675 484 674 482 676 484 674 484 674 1600 673 484 674 484 674 485 673 1599 674 1598 674 1599 674 1600 673 484 623 1650 674 1601 672 1600 673 41097 9403 2249 629
+name: Yellow
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9415 4489 683 477 631 532 629 532 629 533 684 479 659 505 628 533 629 532 687 1583 681 1591 687 1588 682 1580 681 479 687 1584 681 1586 682 1589 683 479 680 478 682 1593 679 479 678 1594 679 478 684 476 686 478 686 1592 685 1592 684 478 687 1592 682 479 680 1592 682 1593 681 1595 677 40810 9425 2227 679
+name: Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9414 4486 676 478 623 530 623 530 621 533 623 532 622 534 621 532 676 477 624 1634 678 1589 622 1644 622 1642 676 480 674 1583 677 1589 675 1587 678 1585 676 478 677 1584 677 476 678 478 678 478 675 496 680 477 676 477 677 1582 677 479 677 1585 675 1616 676 1592 676 1590 678 1581 678
+name: Light_green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9528 4516 631 534 636 532 643 534 634 534 629 533 633 533 631 533 635 533 636 1642 631 1639 631 1643 634 1648 637 535 633 1646 637 1648 634 1641 638 1647 630 534 632 535 633 1648 637 533 636 535 633 534 634 534 610 560 609 1674 610 1675 609 559 606 1676 606 1675 609 1676 607 1675 607 41211 9449 2262 595
+name: Cyan
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9523 4510 624 535 603 562 628 537 625 537 625 537 626 536 627 536 604 563 627 1650 626 1651 625 1646 627 1643 630 538 631 1652 627 1646 628 1641 627 1652 625 536 626 1652 625 1651 624 536 625 537 623 536 624 538 622 536 625 1652 624 537 624 537 624 1652 624 1652 625 1652 625 1653 626 41174 9499 2256 626
+name: Azure
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9494 4504 680 483 681 481 682 480 682 483 682 484 679 480 681 483 681 483 684 1587 693 1592 679 1586 685 1591 685 482 679 1593 680 1595 681 1586 677 1595 679 482 678 482 678 480 680 1596 630 534 676 483 680 481 680 482 678 1586 678 1597 678 1594 677 482 678 1596 676 1592 678 1594 676 40872 9518 2229 680
+name: Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9399 4513 673 484 673 484 673 482 674 483 674 483 674 482 675 482 675 482 675 1599 673 1598 673 1597 674 1598 673 482 674 1595 676 1596 675 1596 674 480 675 1596 674 1595 676 482 680 481 677 481 675 479 675 480 674 1593 676 479 676 479 679 1593 683 1594 678 1593 674
+name: Dark_blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9436 4561 602 565 601 566 601 564 599 565 596 567 596 566 596 567 593 566 593 1681 592 1680 592 1680 592 1680 592 566 591 1681 595 1680 596 1681 596 564 599 1682 594 565 598 1680 596 567 594 566 594 566 593 564 596 1680 595 566 596 1680 595 565 595 1681 597 1680 595 1681 593 1679 595 41260 9404 2242 621
+name: Dark_purple
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9494 4489 679 481 681 481 682 480 681 482 682 481 679 480 682 483 679 481 679 1595 679 1597 678 1599 676 1599 675 484 676 1599 623 1652 623 1651 623 536 623 1652 622 1653 620 1647 596 565 594 564 596 565 595 566 593 1680 594 566 594 566 594 565 595 1681 593 1681 593 1680 595 1680 594 41199 9434 2257 624
+name: Light_purple
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9626 4560 635 537 633 537 630 537 629 536 628 536 628 536 627 536 627 536 627 1651 626 1651 626 1650 626 1650 627 536 626 1652 625 1651 626 1650 628 536 626 1651 626 536 627 537 627 1650 625 535 676 485 674 485 624 1652 624 537 624 1650 626 1652 624 536 626 1650 625 1650 627 1647 624
+name: Pink
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9468 4472 678 485 679 484 678 482 678 487 629 535 679 483 678 483 678 483 678 1590 677 1597 680 1597 677 1598 675 482 676 1597 676 1596 676 1597 675 482 677 1599 676 1598 676 485 675 1600 627 535 627 535 628 535 628 1651 625 536 626 536 625 1651 624 536 625 1650 624 1650 676 1597 674 48009 9371 4541 621 536 622 537 622 536 623 536 624 537 623 536 625 536 624 537 622 1653 622 1650 623 1652 621 1652 621 535 673 1594 671 1590 672 1592 622 535 621 1645 674 1593 625 536 626 1660 626 541 676 482 672 481 671 1591 672
+name: White
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9371 4482 674 479 675 479 676 477 678 478 677 478 677 478 676 479 675 479 675 1594 675 1594 675 1596 673 1594 675 479 674 1594 674 1594 675 1594 674 1595 673 1594 674 1594 674 479 675 478 675 480 673 479 674 479 674 479 674 479 674 480 673 1596 672 1594 674 1594 674 1594 674 1594 674 41002 9394 2175 672
+name: Flash
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9329 4536 589 565 590 566 590 566 590 566 590 567 589 565 591 565 590 566 589 1680 590 1681 589 1681 588 1681 589 566 589 1680 588 1681 588 1682 587 1681 589 1683 586 566 588 1681 588 566 588 567 587 565 588 566 587 566 587 566 587 1680 588 566 588 1681 587 1680 588 1680 588 1681 587 41270 9283 2283 586 96442 9403 2171 673
+name: Strobe
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9337 4566 589 565 590 565 590 566 589 565 590 566 590 565 591 566 590 567 589 1681 589 1681 590 1681 589 1681 589 565 590 1679 590 1680 589 1680 590 1680 590 1680 591 1679 589 1679 590 565 590 565 589 565 590 564 590 565 589 564 590 565 589 565 589 1681 588 1680 589 1680 589 1681 588 41037 9326 2283 637
+name: Fade
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9418 4540 621 538 622 537 621 537 621 536 622 537 622 538 622 538 622 537 621 1652 620 1652 620 1651 621 1652 620 537 620 1652 620 1653 620 1653 619 1653 619 1654 618 537 619 537 619 1653 618 537 619 537 619 537 619 538 618 537 619 1653 618 1653 618 537 619 1653 618 1653 618 1653 618 41243 9345 2257 620
+name: Smooth
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9449 4460 675 479 678 480 677 480 677 479 677 479 677 479 678 479 677 478 678 1594 678 1594 677 1595 676 1594 677 479 677 1593 678 1595 676 1593 678 1595 676 1595 676 1595 676 479 677 1595 676 479 676 479 676 479 676 480 675 479 676 479 676 1594 676 479 676 1594 676 1593 677 1596 674 41193 9414 2174 675
+# remote: RGB
+name: Bright
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Dim
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: On
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: Blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: White
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: Light Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 08 F7 00 00
+name: Light Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 09 F6 00 00
+name: Light Blue
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0A F5 00 00
+name: Flash
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Yellowish Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0C F3 00 00
+name: Sea Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0D F2 00 00
+name: Violet
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0E F1 00 00
+name: Strobe
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: Orange
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 10 EF 00 00
+name: Cyan
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 11 EE 00 00
+name: Maroon
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 12 ED 00 00
+name: Fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Yellow
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 14 EB 00 00
+name: Pink
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 16 E9 00 00
+name: Smooth
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+# remote: Practical Series 2
+name: Practical_series_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: POWER
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: Bright_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 46 00 00 00
+name: Off_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 47 00 00 00
+name: C_4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 40 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 43 00 00 00
+name: S_7
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: Red_10
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: Green_11
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Blue_12
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: 13
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: 14
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: 15
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5E 00 00 00
+name: 16
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: 17
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: 18
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5A 00 00 00
+name: 19
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 42 00 00 00
+name: 20
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 52 00 00 00
+name: 21
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4A 00 00 00
+# remote: Color Change Bulb Remote
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4076 4497 331 539 335 583 291 532 331 539 335 584 290 581 293 532 331 541 333 1648 329 1651 336 1690 287 1696 291 1642 335 1648 339 1644 333 1649 338 536 338 1644 333 1650 337 537 337 536 338 537 337 536 338 537 337 1647 330 587 287 537 337 1694 293 1640 337 1692 285 1648 339 1690 287 59795 13271 2259 280 98396 13269 2276 273 98426 13292 2256 272 98428 13268 2283 277 98424 13273 2276 273
+name: POWER
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 174 8463 294 580 262 609 265 626 279 578 264 626 279 563 259 592 172 1052 264 1731 256 1715 293 1694 345 1652 252 1734 253 1721 266 1721 266 3719 178 39 179 6228 281 4075 285 1710 298 1687 279 1708 279 1646 341 1705 272 59603 196 12564 180 183 181 2173 278 98492 247 10659 1351 122 174 339 290 2280 259 98501 250 10985 177 115 587 119 177 291 177 115 176 2295 249 98530 250 10658 2279 2284 255 98517 254 10758 1159 357 361 119 193 2281 248
+name: Brighter
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4082 4497 331 539 335 535 339 530 333 539 335 535 339 532 331 540 334 538 336 1609 378 1605 372 1609 378 1609 378 1607 380 1609 378 1634 343 1603 374 1639 338 534 340 1641 336 537 337 536 338 536 338 533 341 533 341 531 343 1636 341 499 343 1664 344 1635 342 1636 362 1618 338 1642 335 59711 13365 2274 275 98192 13430 2281 278 98226 13355 2284 276
+name: Darker
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 180 8430 264 608 266 604 259 610 264 606 268 603 260 609 265 606 268 605 258 1722 265 1715 262 1719 258 1721 266 1715 262 1719 268 1715 262 1720 267 606 268 604 259 1723 264 611 263 609 265 610 264 608 266 607 267 1713 264 1716 261 613 261 1720 267 1729 258 1710 267 1680 339 1640 358 38767 496 106 180 602 4491 585 330 647 289 109908 203 116 180 8120 272 599 306 565 277 573 290 601 304 548 295 573 290 601 304 549 262 1737 182 1777 298 1681 296 1685 292 1690 297 1683 294 1706 281 1687 181 39 179 469 264 607 267 1675 364 521 181 64 175 530 286 587 255 609 265 606 268 1713 264 1713 264 609 265 1717 260 1714 263 1649 390 1682 264 1718 290
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4070 4492 336 532 331 539 335 536 338 531 332 537 337 535 339 534 340 531 332 1648 339 1641 336 1645 332 1648 339 1641 336 1646 331 1653 334 1647 340 1643 334 539 335 539 335 1648 339 534 340 535 339 535 339 534 340 531 332 1649 338 1646 331 538 336 1646 331 1649 338 1642 335 1645 332 59768 13221 2279 280 98376 13242 2198 330
+name: Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4115 4504 324 582 281 538 336 535 339 530 333 537 337 505 369 502 372 531 332 1648 339 1643 334 1646 331 1650 337 1643 334 1649 338 1641 315 1689 179
+name: Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 201 8424 275 576 298 572 291 599 296 558 285 603 271 599 275 580 294 596 278 1684 293 3677 277 1711 276 1691 286 1640 337 1639 348 1635 342 546 338 1698 279 585 299 1636 341 545 339 537 347 541 353 509 344 1635 404 536 348 1638 349 539 376 1638 328 79436 203 3212 773 4525 282 548 357 506 357 530 354 542 342 506 409 515 411 587 276 545 349 1677 289 1690 266 1709 268 1710 267 1714 263 1717 291 1693 263 1718 269 607 267 1722 265 613 172 1814 261 616 268 607 267 612 262 615 259 1721 297 579 263 1720 267 606 268 1715 272 1714 263 1723 264 1720 267
+name: White
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 175 8455 280 593 301 565 288 585 278 583 270 597 297 576 298 563 181 1065 303 5651 280 3674 301 1698 279 7614 346 532 342 1710 277 539 345 535 339 539 345 584 279 598 276 2584 308 567 275 3701 294 1688 278 1709 278 59644 176 11236 179 1178 174 4633 263 97280 248 10633 4435 2254 253
+name: Flash
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 181 8431 263 608 203 1154 271 600 263 608 266 1480 299 575 267 617 288 1700 277 5676 276 1712 296 1689 298 1685 271 1716 271 1715 272 1716 271 1655 343 1691 296 537 368 509 344 578 296 578 348 522 612 592 282 590 284 589 285 1701 286 1699 288 1698 289 1695 282 59309 15199 2279 280 97206 15190 2281 278
+name: Strobe
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 246 8364 263 609 265 606 257 614 260 611 263 608 266 609 265 591 173 1051 265 1718 259 1724 263 1721 266 1718 259 1724 263 1721 266 1719 268 1718 269 1718 269 1718 269 1719 268 609 265 1724 263 598 255 615 269 607 267 597 178 1195 266 605 269 1716 261 612 262 1723 264 1721 266 1718 269 59329 246 10647 4348 2282 288
+name: Fade
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 182 262 175 5253 179 259 245 499 172 2203 341 96965 198 12787 2720 2284 276
+name: Smooth
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 15227 4499 277 577 297 594 269 602 272 601 273 599 275 597 277 596 278 588 286 3688 277 1690 297 1705 303 3669 275 1713 274 1691 629 1704 273 1654 344 536 369 553 289 1648 339 585 289 587 349 543 279 577 265 604 270 1675 343 1641 346 585 278 1687 290 1698 341 1639 296 53299 15138 2286 274 97253 15237 2259 280
+name: Yellow
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 15231 2218 248
+name: Pink
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 176 8806 294 577 265 604 259 610 295 578 264 607 267 602 272 601 262 611 263 1720 267 1732 276 1692 264 1716 261 1718 290 1696 260 1734 253 1723 264 612 262 1740 278 598 286 575 267 1718 269 609 265 1484 264 1718 269 607 267 1727 250 1720 298 574 268 1715 262 1721 266 1718 269 59632 202 10692 307 117 528 120 176 470 175 289 444 117 257 117 205 118 178 2928 261
+name: Purple
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4426 4547 281 591 283 585 289 582 281 587 287 584 290 582 281 590 315 558 284 1697 290 1694 283 1699 288 1693 284 1698 289 1684 345 1647 319 1616 340 578 296 1692 295 1691 296 581 293 1649 338 540 344 576 178 704 289 1683 262 619 286 596 278 1688 341 531 291 1690 297 1687 290 1713 274 59602 15175 2283 276
+name: Royal_Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 5911 4553 317 555 287 584 290 582 281 585 309 514 339 582 312 560 282 539 335 1701 286 1698 289 1695 282 1701 286 1697 311 1622 334 1702 285 1649 338 591 314 512 341 535 339 589 316 1619 368 558 295 584 310 513 340 1694 283 1702 285 1696 312 1670 317 556 286 1697 290 1690 308 1677 289 58761 15166 2276 273 97195 15150 2285 274
+# remote: DMX Light
+name: POWER
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9296 4514 603 547 607 544 610 541 613 538 606 545 609 542 612 538 606 1657 610 1653 604 1658 609 1654 613 1649 608 1655 612 1650 607 1656 611 540 604 547 607 1655 612 539 605 546 608 1654 613 537 607 544 610 541 613 1649 608 543 611 1651 606 1657 610 540 604 1659 608 1654 613 1650 607 40011 9303 2233 606 96496 9310 2232 607 96508 9306 2235 604 96514 9303 2234 605
+name: Dmx
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9363 4506 611 546 608 546 608 546 608 544 610 543 611 541 613 540 614 1677 580 1658 609 1657 610 1657 610 1656 611 1658 619 1651 616 1655 612 547 618 541 613 1654 613 1654 613 1654 613 1656 611 546 618 539 615 543 611 1656 611 548 616 544 610 549 615 543 611 1657 610 1658 619 1652 615 40004 9352 2240 610 96483 9400 2238 622 96460 9424 2241 619 96460 9382 2230 610
+name: Auto
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9295 4513 614 537 607 544 610 540 604 546 608 542 612 538 606 544 610 1651 606 1655 612 1649 608 1653 604 1658 609 1652 605 1656 611 1650 607 543 611 538 606 1654 603 547 607 542 602 547 607 542 612 537 607 543 611 1650 607 543 611 1649 608 1653 614 1648 609 1680 577 1685 582 1678 579 40020 9271 2236 603 96524 9275 2263 659 96443 9271 2237 612 96520 9267 2235 604 96511 9299 2268 644
+name: Jump
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9285 4512 615 538 606 546 608 544 610 541 603 548 606 545 609 543 611 1652 605 1658 609 1682 585 1681 586 1678 589 1676 581 1685 582 1682 585 540 614 541 613 539 605 1658 609 545 609 544 610 545 609 543 611 543 611 1651 606 1657 610 544 610 1654 613 1653 614 1650 607 1684 583 1681 586 40006 9263 2238 611 96508 9248 2238 611 96507 9248 2235 604 96517 9248 2234 605 96507 9299 2235 615
+name: Strobe
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9275 4515 613 539 605 546 608 542 612 538 606 545 609 541 603 548 606 1654 613 1649 608 1653 604 1657 610 1652 605 1657 610 1652 605 1658 609 542 612 539 605 1656 611 1651 606 544 610 540 604 546 608 542 602 547 607 1653 604 546 608 542 612 1648 609 1679 578 1656 611 1650 607 1681 576 40024 9249 2231 608 96520 9255 2240 610 96498 9368 2234 616
+name: Fade
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9532 4516 621 544 620 543 621 542 622 541 623 540 614 549 615 550 614 1689 599 1650 627 1649 618 1658 619 1655 622 1652 615 1659 618 1656 621 542 622 1652 615 550 625 1679 598 540 624 541 613 550 614 549 615 547 617 543 611 1660 617 543 611 1660 617 1681 586 1686 591 1680 587 1685 592 40013 9430 2237 612 96528 9356 2241 619 96538 9335 2241 608
+name: Sound
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9360 4508 609 546 608 546 608 545 609 544 610 544 610 543 611 542 612 1650 607 1658 609 1655 612 1652 615 1649 608 1657 610 1654 613 1650 607 547 607 545 609 542 612 540 604 1658 609 544 610 542 612 539 605 547 607 1681 586 1650 607 1657 610 542 612 1650 607 1656 611 1652 667 1596 609 40023 9300 2237 612 96503 9455 2232 618
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9362 4515 612 541 613 540 614 538 606 547 607 545 609 544 610 542 612 1652 615 1648 609 1682 585 1679 577 1685 582 1682 585 1679 588 1676 580 544 610 542 612 1651 606 547 607 1655 612 541 613 539 615 538 616 540 614 1651 616 538 606 1659 608 546 608 1656 611 1654 613 1651 606 1659 608 40015 9283 2235 604 96515 9276 2238 611 96503 9299 2232 607
+name: Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9417 4514 613 545 609 548 616 541 613 543 611 546 608 548 616 541 613 1657 620 1677 590 1651 616 1653 614 1654 613 1655 612 1655 612 1655 612 544 610 1656 611 1684 583 545 609 1657 610 1684 583 546 608 548 616 540 614 546 608 547 607 1659 618 539 615 542 612 1655 612 1683 584 1657 610 40015 9385 2240 620 96496 9356 2233 616
+name: Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9421 4508 619 541 613 545 609 547 607 549 615 539 615 540 614 540 614 1652 615 1654 613 1681 586 1681 586 1680 587 1678 589 1677 579 1685 582 545 609 1654 613 1677 580 1682 585 1678 579 1656 611 539 605 546 608 542 602 548 606 543 611 538 606 544 610 540 604 1656 611 1650 607 1682 585 40013 9274 2239 610 96511 9281 2234 605
+name: Rose
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9290 4515 612 539 605 545 609 540 603 546 608 541 602 547 607 542 612 1650 606 1655 612 1650 606 1654 602 1659 608 1653 603 1658 609 1653 603 546 608 542 612 537 607 1655 612 1649 607 542 612 537 607 542 612 538 606 1655 612 1650 606 543 611 538 606 1656 611 1650 606 1654 613 1649 608 40004 9293 2232 607 96519 9272 2242 607
+name: Amber
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9391 4516 611 545 609 547 617 537 617 538 616 538 616 538 616 538 616 1650 617 1650 617 1650 617 1649 618 1650 617 1650 617 1651 616 1652 615 541 613 1654 613 543 611 1657 610 1658 620 538 616 541 613 544 621 537 617 540 614 1656 621 537 617 569 585 1657 621 1650 617 1652 615 1655 612 40012 9300 2234 615 96484 9339 2229 610
+name: Cyan
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9413 4515 612 545 619 540 614 542 612 543 611 542 664 490 612 542 612 1654 613 1654 613 1653 614 1659 618 1651 616 1652 615 1652 615 1652 615 542 612 540 614 1650 606 1659 608 1657 610 542 612 541 613 539 605 548 606 1658 609 544 610 544 610 548 616 1657 610 1657 610 1659 608 1660 617 40010 9280 2233 606 96504 9277 2234 605 96504 9347 2234 615
+name: White
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9419 4510 617 544 620 539 615 545 619 540 614 546 618 539 615 541 613 1654 613 1653 613 1652 615 1650 606 1657 610 1654 613 1650 606 1659 608 546 608 547 617 538 616 541 613 544 610 547 617 538 616 541 613 544 610 1659 618 1650 617 1650 617 1649 607 1658 609 1656 611 1656 611 1655 612 39870 9281 2236 613 96484 9266 2234 605 96493 9287 2236 613 96178 9362 2238 611
+name: Faster
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9408 4511 616 544 620 544 620 542 622 543 621 549 626 545 630 543 632 1650 627 1654 613 1654 613 1652 615 1651 616 1649 618 1648 608 1658 619 539 615 1653 614 1658 619 1650 617 1652 615 542 612 545 609 548 616 540 614 545 619 541 613 546 618 540 614 1655 612 1657 620 1651 616 1658 619 39990 9254 2232 607 96487 9323 2235 614
+name: Slower
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9487 4509 618 548 616 539 615 542 612 547 617 541 613 548 616 546 608 1660 617 1658 619 1659 618 1658 619 1657 610 1659 618 1654 623 1651 616 540 614 1656 621 544 610 547 617 1653 624 1651 616 546 618 539 646 513 620 545 619 1653 614 1661 616 545 619 544 620 1653 614 1658 619 1655 612 39967 9423 2237 612 96441 9454 2233 616
+# remote: LED Disco Light
+name: POWER
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: Motor_OnOff
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 40 00 00 00
+name: Music_Mode1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Music_Mode2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Music_Mode3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: Flash_Mode
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5E 00 00 00
+name: GreenBlue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: RedGreen
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: RedBlue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5A 00 00 00
+name: Auto_RGB
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 42 00 00 00
+name: Speed-
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 52 00 00 00
+name: Speed+
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4A 00 00 00
+# remote: LED Cat
+name: POWER
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9226 4477 611 532 608 531 609 529 600 539 601 537 603 536 604 534 606 532 608 1632 606 1635 603 1639 609 1631 607 532 608 1633 605 1636 602 1639 609 529 600 1640 608 530 599 539 601 537 603 535 605 533 607 531 598 1641 607 531 609 1631 607 1634 604 1637 601 1640 608 1632 606 1635 603 40894 9165 2219 599 95821 9175 2215 603
+name: Brighten
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Dim
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Flash Mode
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Strobe Mode
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0F F0 00 00
+name: Fade Mode
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Smooth Mode
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9223 4471 607 532 608 530 599 539 601 537 603 534 606 532 608 531 609 530 610 1631 607 1636 602 1639 609 1632 606 535 605 1636 602 1639 609 1633 605 1636 602 1638 600 1641 607 531 609 1631 607 531 609 529 600 538 602 535 605 533 607 530 599 1639 609 529 600 1639 599 1640 608 1632 606 40886 9153 2211 607
+name: Red
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9200 4477 611 556 573 565 575 535 605 532 597 539 601 535 605 531 598 538 602 1636 602 1638 600 1640 598 1641 607 556 573 1639 599 1640 608 1631 607 557 572 1639 599 1641 607 556 573 536 604 533 607 529 600 536 604 1635 602 561 579 531 598 1641 607 1632 606 1633 605 1635 603 1636 602 40899 9139 2210 608
+name: White
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+name: Purple
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9250 4475 613 559 581 534 606 536 604 538 602 540 610 531 609 533 607 535 605 1639 609 1636 612 1633 605 1640 608 561 579 1638 610 1635 602 1640 608 559 581 1634 604 1638 610 1631 607 559 581 532 608 530 610 529 600 1640 608 532 608 532 608 532 608 1635 603 1642 606 1638 610 1633 605 40942 9180 2212 606 96142 9223 2219 610 95891 9188 2219 610 95827 9179 2217 601
+# remote: LED Curtain
+name: On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: Off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 47 00 00 00
+name: Timer
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 46 00 00 00
+name: Mode_1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Mode_2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 43 00 00 00
+name: Mode_3
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Mode_4
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: Mode_5
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: Mode_6
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: Mode_7
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: Mode_8
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5E 00 00 00
+name: Dim_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5A 00 00 00
+name: Dim_down
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+# remote: Light Strip
+name: POWER_on
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9752 4512 678 519 629 574 636 569 631 571 629 572 628 572 628 571 629 573 627 1689 629 1683 625 1685 623 1686 622 1687 621 1688 630 1678 619 1686 622 1683 625 1681 627 567 623 575 625 571 619 576 624 572 628 1679 629 567 623 573 627 1681 627 1677 620 1686 622 1680 617 1681 616 571 619 39161 9413 2260 622 96457 9493 2267 615 96491 9491 2260 622 99522 2889 75674 9757 4519 630 573 627 578 632 572 628 578 632 573 627 578 632 572 628 575 635 1675 622 1676 621 1677 610 1687 621 1677 610 1687 621 1678 609 1688 620 1683 614 1687 631 568 621 575 625 577 633 568 632 569 631 1682 626 573 627 573 627 1684 624 1687 631 1677 631 1678 630 1680 628 569 631 39165 9531 2265 617 97240 9673 2263 629
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9643 4513 626 570 630 567 633 566 634 567 633 597 603 601 599 577 633 574 626 1680 617 1684 613 1687 631 1683 635 1681 627 1679 618 1681 627
+name: Green
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2277 135 6297 131 648 31215 9397 13890 9345 4513 616 566 613 566 613 567 612 568 611 569 610 569 610 570 609 572 607 1682 615 1680 618 1676 611 1678 609 1682 615 1675 612 1679 608 1682 615 1676 611 568 611 1676 611 570 609 571 608 574 615 565 614 1675 612 566 613 1675 612 566 613 1678 609 1682 615 1676 611 1679 608 572 607 60519 9399 4514 604 572 607 569 610 566 613 564 605 572 607 569 610 567 612 564 605 1681 606 1684 613 1674 613 1675 448 1852 610 1678 609 1681 647 1646 621 1678 609 573 606 1682 615 565 501 682 610 569 610 569 610 1680 607 573 606 1683 614 565 583 1705 418 84 177 1618 613 1678 619 1681 616 566 613 39179 621 499 3912
+name: Blue
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7235 513 882 81 483 106 335 4464 624 568 642 550 619 570 609 573 616 567 622 568 622 568 621 571 629 1675 622 1679 629 1679 629 1685 623 1684 624 1676 621 1679 629 1678 619 576 624 1677 620 1682 615 573 616 570 619 569 621 567 612 1682 615 1681 668 520 618 565 624 1678 619 1676 621 1683 625 1679 618 572 607 39193 9276 2260 612 96574 9516 2265 617
+name: White
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9300 4515 603 574 605 573 606 571 608 570 609 567 602 574 605 571 608 567 602 1687 610 1678 609 1680 607 1682 605 1685 612 1678 609 1680 607 1682 605 1684 613 1677 610 1680 607 571 608 569 610 567 612 565 614 1676 611 567 612 564 605 572 607 1681 606 1683 604 1684 603 1686 612 564 605 39200 9291 2258 604 96551 9262 2259 613 96529 9264 2259 613 96522 9284 2257 605 96540 9285 2264 608 96536 9286 2266 606
+name: Flash
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9313 4515 603 573 606 572 607 569 610 565 604 571 608 567 612 564 605 571 608 1680 607 1680 607 1680 607 1680 607 1680 607 1681 606 1682 605 1681 606 1682 605 1683 604 571 608 1680 607 569 610 566 603 572 607 1681 606 568 611 564 605 1682 605 570 609 1678 609 1677 610 1678 609 566 603 39188 9277 2266 606 92880 9292 4520 608 572 607 572 607 571 608 569 610 567 612 566 603 574 605 571 608 1680 607 1682 605 1684 613 1677 610 1680 607 1681 606 1683 604 1683 604 1683 604 1684 603 572 607 1680 607 568 601 574 605 569 610 1677 610 565 604 572 607 1680 607 567 602 1685 602 1685 602 1684 603 571 608 39192 9252 2264 608 96542 9230 2264 608 96533 9259 2263 609 39822 9300 4512 606 572 607 571 608 571 608 572 607 573 606 574 605 571 608 568 611 1683 614 1680 607 1686 611 1680 607 1685 612 1677 610 1680 607 1682 605 1687 610 1682 605 574 605 1683 604 573 657 518 610 567 612 1676 611 564 605 570 609 1677 610 564 605 1680 607 1679 608 1678 609 564 605
+name: Strobe
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9356 4516 612 565 604 572 607 568 611 565 614 562 607 570 609 569 610 571 618 1677 620 1677 620 1675 612 1682 615 1678 619 1675 612 1683 614 1682 615 1677 610 1677 610 1678 609 1679 608 570 609 569 610 567 612 1675 612 567 612 565 604 572 607 568 611 1674 613 1675 612 1676 611 566 603 39235 9211 2262 599 96556 9209 2263 609 132824 593 95 9208 4697 667 570 640 598 632 605 636 603 638 604 647 589 682 562 679 572 669 1712 636 1786 634 88917 435
+name: Fade
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9425 4465 602 573 606 569 610 565 604 571 608 567 602 573 606 569 610 564 605 1682 605 1682 605 1683 604 1683 604 1684 603 1685 602 1685 602 1688 609 1683 604 1683 604 571 608 567 612 1679 608 571 608 569 610 1679 618 563 616 566 613 1676 611 1680 607 599 580 1681 606 1685 612 595 584 39240 9350 2265 607 96549 9265 2264 608 96543 9262 2267 605 96541 9326 2263 609 96603 2532 294 6671 2267 625 96489 5624 246 3529 2266 616 96521 9360 2296 637 96458 3955 383 5105 2263 609 96544 9234 2291 632 96487 9208 2266 606 96541 9205 2292 662 96457 9195 2293 661
+name: Green_dark
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9293 4512 606 573 606 570 609 565 614 564 605 571 608 566 603 572 607 566 603 1681 606 27409 9280
+name: Lime
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 90 00 00 00
+name: Green_light
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 94 00 00 00
+name: Red_light
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 96 00 00 00
+# remote: Conzept LED VoksKogle
+name: Off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 02 00 00 00
+name: On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 00 00 00 00
+name: 2h
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: 4h
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: 6h
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: 8h
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Candle
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: Light
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0E 00 00 00
+name: Dim_low
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 10 00 00 00
+name: Dim_high
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+# remote: LED Lightbar
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 00 00 00 00
+name: Night
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 02 00 00 00
+name: +
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: -
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Cold White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: Warm White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: Mixed White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: 15 min
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: 30 min
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: 60 min
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+# remote: LED Generic
+name: On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Flash
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0F 00 00 00
+name: Strobe
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+# remote: Sunlamp
+name: Off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: On
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: Flash
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 0B F4 00 00
+name: Strobe
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9206 4353 650 512 622 512 647 486 649 485 649 485 649 485 648 486 647 487 646 1596 645 1597 644 1597 645 1597 645 489 645 1597 645 1597 645 1597 645 1597 645 1598 644 1597 645 1598 644 490 644 490 644 490 644 490 644 490 644 490 644 490 644 490 644 1598 644 1598 644 1598 644 1598 644 40917 9123 2174 646
+name: Fade
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 13 EC 00 00
+name: Smooth
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 17 E8 00 00
+# remote: LED remote
+name: On
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00
+name: Lum+
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 00 FF 00 00
+name: Lum-
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 01 FE 00 00
+name: R
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 04 FB 00 00
+name: G
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 05 FA 00 00
+name: B
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 06 F9 00 00
+name: Rgb
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 07 F8 00 00
+# remote: nightlampRGB
+name: On off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 47 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 46 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: White
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+# remote: LED Sign
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 147 5738 150 1865 147 84886 394 8086 9972 4508 642 546 643 546 644 547 643 550 666 553 636 555 635 557 634 1669 632 1669 632 1669 632 1669 632 1670 631 1669 632 1669 632 1669 632 558 632 558 632 1670 632 558 632 1670 632 1670 631 558 632 558 632 558 633 1670 632 559 632 1670 632 559 632 559 632 1671 631 1670 632 1671 630 39993 9998 2269 605
+name: Mode
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 182 2525 186 1429 366 4862 236 62223 10004 4472 675 546 643 546 674 516 673 515 674 516 673 517 671 519 669 1633 665 1663 634 1668 631 1668 632 1669 631 1669 631 1669 631 1669 631 557 632 557 633 1669 631 1669 630 1669 631 1669 631 558 631 558 632 558 632 1670 631 558 632 559 631 559 631 559 632 1670 631 1670 631 1670 630 39987 9991 2243 631
+name: 4H
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 237 7658 338 101156 10031 4443 703 515 673 515 673 516 673 516 672 517 671 519 669 520 668 1635 663 1639 660 1665 634 1665 634 1665 634 1665 634 1665 634 1665 634 553 635 1665 634 554 635 554 635 554 635 555 635 555 635 555 635 555 635 555 635 1666 634 1666 634 1665 635 1665 635 1665 634 1665 635 1665 634 39979 9997 2240 635
+name: 8H
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 10012 4444 703 515 673 516 672 517 670 518 669 520 667 526 662 554 635 1667 634 1665 634 1666 634 1666 634 1666 634 1666 634 1666 634 1666 634 554 635 554 635 1666 634 554 635 555 634 555 635 555 635 555 635 555 635 1667 634 555 635 1667 634 1667 634 1667 634 1667 634 1667 634 1667 634 40003 9988 2241 633
+name: MultiColor
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 312 61188 10006 4440 704 514 673 514 673 515 672 515 673 516 672 518 669 520 666 1663 634 1666 632 1667 632 1667 632 1667 632 1667 632 1667 632 1667 632 555 633 1667 632 1667 632 555 633 556 632 556 632 556 633 556 633 556 633 556 634 556 633 1668 632 1668 632 1668 632 1668 631 1668 632 1668 631 39990 9981 2241 632
+# remote: Closet LED 3W
+name: ON
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7157 4072 642 1432 617 1428 621 1425 614 1432 617 1428 621 1425 1383 666 1383 658 981 1065 984 1074 8180 4067 647 1425 614 1432 617 1429 620 1425 614 1432 617 1427 1381 667 1382 663 987 1058 981
+name: OFF
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8182 4067 647 1425 614 1433 616 1428 621 1424 1384 665 1374 672 619 1426 613 1428 990 1057 982 1076 8178 4066 648 1426 613 1432 617 1428 621 1425 1382 664 1375 672 619 1425 614 1428 980 1065 984
+name: DIM
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8153 4070 644 1428 621 1423 1385 664 1375 673 618 1425 614 1431 618 1428 621 1419 989 1059 980 1077 8177 4068 646 1426 613 1433 1375 672 1377 671 620 1422 617 1429 620 1425 614 1428 980 1067 982
+name: 30MIN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 7128 4070 1402 671 1378 672 619 1424 615 1430 619 1427 622 1424 615 1431 618 1423 985 1061 988 1069 8175 4069 1403 671 1378 672 619 1424 615 1431 618 1427 612 1433 616 1430 619 1422 986 1060 989
+# remote: Christmastree candle
+name: Off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 995 1000 995 998 997 997 988 1006 989 1032 963 1004 991 1029 966 8899 994 999 996 998 997 997 988 1006 989 1005 990 1003 992 1028 967 2986 963 1005 990 1030 965 1002 993 1001 994 2954 964 1031 964 2931 997 1055 961 1033 962 2933 995 999 996 2926 992 1002 993 1027 968 1026 969 1021 995 96857 993 1000 995 999 996 998 987 1007 988 1032 963 1005 990 1003 992 8900 993 1001 994 1026 969 1024 961 1033 962 1032 963 1031 964 1030 965 2961 988 1033 962 1031 964 1030 965 1029 966 2929 989 1032 963 2933 995 1056 970 1024 961 2961 967 1027 968 2927 991 1030 965 1029 966 1028 967 1049 967
+name: On
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 990 1003 992 1029 966 1027 968 1026 969 1025 970 1024 961 1033 962 8903 990 1004 991 1029 966 1028 967 1027 968 1026 969 1024 961 1034 961 2991 968 1000 995 1025 970 1024 960 1033 962 1032 963 2959 969 999 996 2957 992 2956 972 1023 962 2960 968 1000 995 1025 970 997 988 1033 962 1054 962 98791 996 1024 971 1023 962 1032 963 1031 964 1030 965 1029 966 1028 967 8898 994 999 996 1024 971 997 987 1032 963 1031 964 1030 965 1029 966 2987 962 1032 963 1031 964 1030 965 1029 966 1028 967 2929 988 1005 990 2963 996 2926 991 1002 993 2956 962 1032 963 1031 964 1003 992 1029 966 1050 966 98787 992 1002 993 1027 968 1026 969 1025 970 1024 961 1033 962 1032 963 8902 991 1029 966 1002 993 1027 968 1026 969 1024 971 1023 962 1032 963 2990 969 999 996 1024 961 1033 962 1032 963 1031 964 2931 997 998 997 2955 994 2955 962 1005 990 2958 970 1025 970 1023 961 1006 989 1032 963 1053 963
+# remote: Neon LED
+name: Neo_on
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 03 FC 00 00
+name: Neo_off
+type: parsed
+protocol: NECext
+address: 00 EF 00 00
+command: 02 FD 00 00

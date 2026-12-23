@@ -4,7 +4,7 @@ Working notes for resuming the build. Plan: see README once finished.
 
 - [x] Preflight: firmware backup (`backup/`, not in git), flashing, emulator with real ESP over USB (`tools/emulator.sh`)
 - [x] Firmware, tested on the device with `tools/test_firmware.py`
-- [ ] `:ir` protocols + database
+- [x] `:ir` protocols + database (`tools/irdb`, Flipper-IRDB 677dcea, CC0)
 - [ ] App core
 - [ ] UI
 - [ ] Review

@@ -1,0 +1,1384 @@
+# remote: FW-M55
+name: Power
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+name: CD_1/2/3
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 3F 00 00 00
+name: Aux
+type: parsed
+protocol: RC5
+address: 15 00 00 00
+command: 3F 00 00 00
+name: Tuner
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 3F 00 00 00
+name: Tape
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 3F 00 00 00
+name: CD_Play/Pause
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 35 00 00 00
+name: CD_Stop
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 36 00 00 00
+name: CD_Next
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 20 00 00 00
+name: CD_Prev
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 21 00 00 00
+name: CD_FF
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 34 00 00 00
+name: CD_REW
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 32 00 00 00
+name: Tape_Play
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 35 00 00 00
+name: Tape_Stop
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 36 00 00 00
+name: Tape_Forward
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 20 00 00 00
+name: Tape_Backward
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 21 00 00 00
+name: Tape_FF
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 34 00 00 00
+name: Tape_REW
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 32 00 00 00
+name: Tuner_Next_preset
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 20 00 00 00
+name: Tuner_Prev_preset
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 21 00 00 00
+name: Tune+
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 1E 00 00 00
+name: Tune-
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 1F 00 00 00
+name: Sleep
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 26 00 00 00
+name: Prog
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 24 00 00 00
+name: DBB
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 06 00 00 00
+name: DSC
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+name: Album+
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 30 00 00 00
+name: Album-
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 31 00 00 00
+name: Title+
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 39 00 00 00
+name: Title-
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 3A 00 00 00
+name: Album_display
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 2F 00 00 00
+name: Title_display
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 2D 00 00 00
+name: Repeat
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 1D 00 00 00
+name: IncredibleSurround
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 00 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 00 00 00 00
+# remote: BTD2180
+name: Power
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 0C 00 00 00
+name: Eject
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 42 00 00 00
+name: Source
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 3F 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 10 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 2C 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 11 00 00 00
+name: Prev
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 21 00 00 00
+name: Play/Pause
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 2C 00 00 00
+name: Stop
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 31 00 00 00
+name: Next
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 20 00 00 00
+name: Display
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 0F 00 00 00
+name: Sound
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 51 00 00 00
+name: Home
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 92 00 00 00
+name: Back
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 83 00 00 00
+name: Up
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 58 00 00 00
+name: Down
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 59 00 00 00
+name: Left
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5A 00 00 00
+name: Right
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Ok
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5C 00 00 00
+name: 1
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 00 00 00 00
+name: Menu
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 54 00 00 00
+name: Sleep
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 26 00 00 00
+name: Option
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: FA 00 00 00
+name: Prog
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: FB 00 00 00
+name: Time
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 2A 00 00 00
+# remote: CD Player 723
+name: Power
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 0C 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 11 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 10 00 00 00
+name: Time
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 0B 00 00 00
+name: Program
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 24 00 00 00
+name: Fade
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 38 00 00 00
+name: Shuffle
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 1C 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 00 00 00 00
+name: Highlight
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 2B 00 00 00
+name: Repeat
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 1D 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 35 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 36 00 00 00
+name: Prev
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 21 00 00 00
+name: Next
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 20 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 30 00 00 00
+name: Rewind
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 32 00 00 00
+name: Forward
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 34 00 00 00
+# remote: MZ-3
+name: Power
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 0C 00 00 00
+name: Cd
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 3F 00 00 00
+name: Aux
+type: parsed
+protocol: RC5
+address: 15 00 00 00
+command: 3F 00 00 00
+name: Tuner
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 3F 00 00 00
+name: Timer
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 19 00 00 00
+name: Cdr
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 3F 00 00 00
+name: Sleep
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 26 00 00 00
+name: Dbb
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 06 00 00 00
+name: Dsc
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+name: Incr.surr.
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 00 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+name: News_ta
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+name: Play_pause
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 35 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 21 00 00 00
+name: Next
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 20 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 36 00 00 00
+name: Rew
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 32 00 00 00
+name: Fwd
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 34 00 00 00
+name: Repeat
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 1D 00 00 00
+name: Shuffle
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 1C 00 00 00
+name: Program
+type: parsed
+protocol: RC5
+address: 1A 00 00 00
+command: 24 00 00 00
+name: Band
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 2E 00 00 00
+# remote: FX55 HiFi
+name: Power
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 0C 00 00 00
+name: Disk
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 2D 00 00 00
+name: Source
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 3F 00 00 00
+name: Mode
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 1D 00 00 00
+name: Program
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 24 00 00 00
+name: Up
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 30 00 00 00
+name: Skip
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 20 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 21 00 00 00
+name: Pause_Continue
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 35 00 00 00
+name: Down
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 31 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 36 00 00 00
+name: Disp
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 8C 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+name: Clock
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 2A 00 00 00
+name: Sleep
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 26 00 00 00
+name: Light
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 0F 00 00 00
+name: EQ
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+name: MAX_Sound
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 23 00 00 00
+name: Bass_Boost
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 35 00 00 00
+# remote: HTL2163 Soundbar
+name: Power
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Vol +
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol -
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 11 00 00 00
+name: Sound
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 51 00 00 00
+name: Bass +
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 16 00 00 00
+name: Bass -
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 17 00 00 00
+name: Treble +
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 18 00 00 00
+name: Treble -
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 19 00 00 00
+name: Aux
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 38 00 00 00
+name: Coax IN
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 39 00 00 00
+name: Opical IN
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 6C 00 00 00
+name: BT
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 69 00 00 00
+name: USB
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 7E 00 00 00
+name: Audio IN
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 86 00 00 00
+name: HDMI ARC
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 87 00 00 00
+name: Stereo
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 50 00 00 00
+name: Surround
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 52 00 00 00
+# remote: Bose LifestyleV35
+name: Power
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 4C B3 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 03 FC 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 02 FD 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 01 FE 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: E0 1F 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: C0 3F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 20 DF 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: A0 5F 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 60 9F 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 90 6F 00 00
+name: Back
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 14 EB 00 00
+name: Play
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 55 AA 00 00
+name: Pause
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 56 A9 00 00
+name: Stop
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 1A E5 00 00
+name: Next
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 58 A7 00 00
+name: Rew
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 57 A8 00 00
+name: Source
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: D3 2C 00 00
+name: Exit
+type: parsed
+protocol: NECext
+address: BA 4B 00 00
+command: 30 CF 00 00
+# remote: FW750c
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dwn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+name: Eject
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 2D 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 35 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 30 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 36 00 00 00
+name: PowerOff
+type: parsed
+protocol: RC5
+address: 15 00 00 00
+command: 0C 00 00 00
+name: Repeat
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 1D 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Surround
+type: parsed
+protocol: RC5X
+address: 10 00 00 00
+command: 0F 00 00 00
+name: Power
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 0C 00 00 00
+name: Disc_Select
+type: parsed
+protocol: RC5X
+address: 14 00 00 00
+command: 2C 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 05 00 00 00
+# remote: HTS8010S
+name: Power
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 11 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Ok
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Up
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 58 00 00 00
+name: Down
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 59 00 00 00
+name: Left
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5A 00 00 00
+name: Right
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Menu
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: D1 00 00 00
+name: Back
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 83 00 00 00
+name: Play
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 2C 00 00 00
+name: Pause
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 30 00 00 00
+name: Stop
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 31 00 00 00
+name: Next
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 20 00 00 00
+name: Rew
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 21 00 00 00
+name: Subtitle
+type: parsed
+protocol: RC6
+address: 04 00 00 00
+command: 4B 00 00 00
+# remote: CSS2133B
+name: Power
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 11 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Aux
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 38 00 00 00
+name: Coax_Opt
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 39 00 00 00
+name: Music_iLink
+type: parsed
+protocol: RC6
+address: 15 00 00 00
+command: 86 00 00 00
+name: Bluetooth
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 69 00 00 00
+name: Surround
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 52 00 00 00
+name: Bass_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 16 00 00 00
+name: Bass_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 17 00 00 00
+name: Treble_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 18 00 00 00
+name: Treble_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 19 00 00 00
+# remote: Soundbar-HTL2060 94
+name: Power
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 0C 00 00 00
+name: Reset
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 0E 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 0D 00 00 00
+name: Play_Pause
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 30 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 11 00 00 00
+name: Prev
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 21 00 00 00
+name: Next
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 20 00 00 00
+name: BT
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 86 00 00 00
+name: ARC
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 7D 00 00 00
+name: OPT
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 6C 00 00 00
+name: AUD
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 39 00 00 00
+name: USB
+type: parsed
+protocol: RC6
+address: 20 00 00 00
+command: 87 00 00 00
+# remote: TAB5105 79
+name: Power
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: C7 00 00 00
+name: Mute
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0D 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 11 00 00 00
+name: BT(Pair)
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 69 00 00 00
+name: HDMI(ARC)
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 87 00 00 00
+name: EQ
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 51 00 00 00
+name: AUX
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 6B 00 00 00
+name: Optical
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 6C 00 00 00
+name: Next
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 20 00 00 00
+name: Prev
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 21 00 00 00
+name: Play
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 2C 00 00 00
+# remote: FW21
+name: Power
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 0C 00 00 00
+name: Fast_fo
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 34 00 00 00
+name: Fast_ba
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 30 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 35 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 36 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 10 00 00 00
+command: 11 00 00 00
+name: Aux
+type: parsed
+protocol: RC5
+address: 15 00 00 00
+command: 3F 00 00 00
+name: CD
+type: parsed
+protocol: RC5
+address: 14 00 00 00
+command: 3F 00 00 00
+name: Tape
+type: parsed
+protocol: RC5
+address: 12 00 00 00
+command: 3F 00 00 00
+name: Tuner
+type: parsed
+protocol: RC5
+address: 11 00 00 00
+command: 3F 00 00 00
+# remote: HTL2161B Soundbar
+name: Power
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC6
+address: 10 00 00 00
+command: 11 00 00 00

@@ -1,0 +1,1081 @@
+# remote: D40F294R4CW
+name: Power
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 11 00 00 00
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 20 00 00 00
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 21 00 00 00
+name: Up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 14 00 00 00
+name: Down
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 13 00 00 00
+name: Left
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 15 00 00 00
+name: Right
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 16 00 00 00
+name: Ok
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 35 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0A 00 00 00
+name: Exit
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 25 00 00 00
+name: Smart_home
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2E 00 00 00
+name: Source
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 38 00 00 00
+name: Youtube
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 29 00 00 00
+name: Netflix
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 27 00 00 00
+name: Files
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 28 00 00 00
+name: Teletext
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 3C 00 00 00
+name: Menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 30 00 00 00
+name: Q-menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2B 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0D 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 00 00 00 00
+name: Ch_list
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 26 00 00 00
+name: Prev_ch
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 22 00 00 00
+name: Info
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 12 00 00 00
+name: Usb
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 39 00 00 00
+name: P_guide
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2F 00 00 00
+name: 1st_ch
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 3B 00 00 00
+name: Ch_net_type
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1A 00 00 00
+name: Lang
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0F 00 00 00
+name: Subtitle
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1F 00 00 00
+name: Aspect
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0B 00 00 00
+name: Rewind
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1B 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 31 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 19 00 00 00
+name: F_forward
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1C 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 18 00 00 00
+name: Record
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 33 00 00 00
+name: Red
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 37 00 00 00
+name: Green
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 36 00 00 00
+name: Yellow
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 32 00 00 00
+name: Blue
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 34 00 00 00
+# remote: L55U405B4CW
+name: Power
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 11 00 00 00
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 20 00 00 00
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 21 00 00 00
+name: Up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 14 00 00 00
+name: Down
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 13 00 00 00
+name: Left
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 15 00 00 00
+name: Right
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 16 00 00 00
+name: Ok
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 35 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0A 00 00 00
+name: Exit
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 25 00 00 00
+name: Smart_home
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2E 00 00 00
+name: Source
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 38 00 00 00
+name: Menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 30 00 00 00
+name: Q-menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2B 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0D 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 00 00 00 00
+name: Ch_list
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 26 00 00 00
+name: Prev_ch
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 22 00 00 00
+name: Info
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 12 00 00 00
+name: Usb
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 39 00 00 00
+name: P_guide
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2F 00 00 00
+name: 1st_ch
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 3B 00 00 00
+name: Ch_net_type
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1A 00 00 00
+name: Lang
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0F 00 00 00
+name: Subtitle
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1F 00 00 00
+name: Aspect
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0B 00 00 00
+name: Rewind
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1B 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 31 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 19 00 00 00
+name: F_forward
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1C 00 00 00
+name: Stop
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 18 00 00 00
+name: Record
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 33 00 00 00
+name: Red
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 37 00 00 00
+name: Green
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 36 00 00 00
+name: Yellow
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 32 00 00 00
+name: Blue
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 34 00 00 00
+# remote: d32f660x5cwi
+name: Power
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0C 00 00 00
+name: Source
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 38 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 00 00 00 00
+name: Txt
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 3C 00 00 00
+name: Language
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0F 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 11 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0D 00 00 00
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 20 00 00 00
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 21 00 00 00
+name: Home
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 30 00 00 00
+name: Netflix
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 27 00 00 00
+name: Youtube
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 29 00 00 00
+name: Up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 14 00 00 00
+name: Down
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 13 00 00 00
+name: Right
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 16 00 00 00
+name: Left
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 15 00 00 00
+name: Enter/ok
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 35 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0A 00 00 00
+name: Exit
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 25 00 00 00
+name: Prime_video
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 3E 00 00 00
+name: Rakuten_tv
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1D 00 00 00
+name: Twitch
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1E 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 19 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 31 00 00 00
+name: Skip_forward
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1C 00 00 00
+name: Skip_back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1B 00 00 00
+# remote: L65F249i3C
+name: Power
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0C 00 00 00
+name: 1
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 01 00 00 00
+name: 2
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 02 00 00 00
+name: 3
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 03 00 00 00
+name: 4
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 04 00 00 00
+name: 5
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 05 00 00 00
+name: 6
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 06 00 00 00
+name: 7
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 07 00 00 00
+name: 8
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 08 00 00 00
+name: 9
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 09 00 00 00
+name: 0
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 00 00 00 00
+name: Mute
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0D 00 00 00
+name: Vol_up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 10 00 00 00
+name: Vol_dn
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 11 00 00 00
+name: Ch_next
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 20 00 00 00
+name: Ch_prev
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 21 00 00 00
+name: Smart_tv
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2E 00 00 00
+name: Menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 30 00 00 00
+name: Eco_menu
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2B 00 00 00
+name: Up
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 14 00 00 00
+name: Down
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 13 00 00 00
+name: Left
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 15 00 00 00
+name: Right
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 16 00 00 00
+name: Back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 0A 00 00 00
+name: Exit
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 25 00 00 00
+name: Ok_enter
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 35 00 00 00
+name: Info
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 12 00 00 00
+name: Mediabrowser
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 39 00 00 00
+name: Teletext
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 2F 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 19 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 31 00 00 00
+name: Skip_forward
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1C 00 00 00
+name: Skip_back
+type: parsed
+protocol: RC5
+address: 01 00 00 00
+command: 1B 00 00 00
+# remote: TF-LED19S64T2
+name: Power
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 15 EA 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 16 E9 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 1B E4 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 1A E5 00 00
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 19 E6 00 00
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 18 E7 00 00
+name: Source
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 12 ED 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 11 EE 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 0C F3 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 0D F2 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 0F F0 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 0E F1 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 10 EF 00 00
+name: Exit
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 13 EC 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 01 FE 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 02 FD 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 03 FC 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 04 FB 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 05 FA 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 06 F9 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 07 F8 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 09 F6 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 08 F7 00 00
+name: 0
+type: parsed
+protocol: NECext
+address: 00 7F 00 00
+command: 00 FF 00 00
+# remote: TF-LED32S54T2
+name: Power
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 46 B9 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 4C B3 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 0C F3 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 19 E6 00 00
+name: Ch_next
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 0F F0 00 00
+name: Ch_prev
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 5A A5 00 00
+name: Source
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 4B B4 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 45 BA 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 48 B7 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 4D B2 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 4E B1 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 49 B6 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 4A B5 00 00
+name: Exit
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 0D F2 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 01 FE 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 02 FD 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 03 FC 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 04 FB 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 05 FA 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 06 F9 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 07 F8 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 08 F7 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 09 F6 00 00
+name: 0
+type: parsed
+protocol: NECext
+address: 02 7D 00 00
+command: 00 FF 00 00

@@ -1,0 +1,2860 @@
+# remote: Amp STR-DE875
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: POWER_On
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 2E 00 00 00
+name: POWER_Off
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 2F 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Vol_Mute
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 14 00 00 00
+name: Ch_next
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 10 00 00 00
+name: Ch_prev
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 11 00 00 00
+name: Menu
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 77 00 00 00
+name: DPad_Up
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 78 00 00 00
+name: DPad_Down
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 79 00 00 00
+name: DPad_Left
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 7A 00 00 00
+name: DPad_Right
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 7B 00 00 00
+name: Ok
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Play
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Guide
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0C 00 00 00
+name: Info
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 79 00 00 00
+name: 2CH
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 41 00 00 00
+name: AFD
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 47 00 00 00
+name: AudioSplit
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 64 00 00 00
+name: DTuning
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 53 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC
+address: 01 00 00 00
+command: 0B 00 00 00
+name: EQ_Tone
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 4C 00 00 00
+name: InputAM
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 1A 00 00 00
+name: InputAux
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 1D 00 00 00
+name: InputSA_CD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 25 00 00 00
+name: InputDVD_LD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 7D 00 00 00
+name: InputFM
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 18 00 00 00
+name: InputMD_Tape
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 69 00 00 00
+name: InputMode
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 30 00 00 00
+name: InputPhono
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 20 00 00 00
+name: InputTuner
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 21 00 00 00
+name: InputTV_Sat
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 6A 00 00 00
+name: InputVideo1
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 22 00 00 00
+name: InputVideo2
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 1E 00 00 00
+name: InputVideo3
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 42 00 00 00
+name: Mode_Down
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 6F 00 00 00
+name: Mode_Up
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 6E 00 00 00
+name: Multi_2CH
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 49 00 00 00
+name: NightMode
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 20 00 00 00
+name: OnScreen
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 53 00 00 00
+name: Presets
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 26 00 00 00
+name: Shift
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 33 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: TestTone
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 4A 00 00 00
+name: 1
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 00 00 00 00
+name: 2
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 01 00 00 00
+name: 3
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 02 00 00 00
+name: 4
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 03 00 00 00
+name: 5
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 04 00 00 00
+name: 6
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 05 00 00 00
+name: 7
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 06 00 00 00
+name: 8
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 07 00 00 00
+name: 9
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 08 00 00 00
+name: 0
+type: parsed
+protocol: SIRC
+address: 0D 00 00 00
+command: 09 00 00 00
+# remote: RM-AAU130 AV
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: BASS+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 50 00 00 00
+name: BASS-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 51 00 00 00
+name: TREBLE+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 56 00 00 00
+name: TREBLE-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 57 00 00 00
+name: FM TUNER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: AM TUNER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 1A 00 00 00
+name: VIDEO
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 22 00 00 00
+name: MD/TAPE
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 23 00 00 00
+name: SA-CD/CD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 25 00 00 00
+name: PORTABLE
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 75 00 00 00
+name: BD/DVD INPUT
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7D 00 00 00
+name: SAT/CBL
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 03 00 00 00
+name: TOGGLE AM/FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 21 00 00 00
+name: MEMORY
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0E 00 00 00
+name: PRESET+
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 10 00 00 00
+name: PRESET-
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 11 00 00 00
+name: POWER ON
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2E 00 00 00
+name: POWER OFF
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2F 00 00 00
+name: DISPLAY
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 48 00 00 00
+name: SLEEP
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 60 00 00 00
+name: BALANCE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 13 00 00 00
+name: DIRECT TUNE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 28 00 00 00
+name: TUNE-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 2B 00 00 00
+name: TUNE+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 2C 00 00 00
+name: MENU
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: ENTER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: DOWN
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: LEFT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: RIGHT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: 1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 00 00 00 00
+name: 2
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 01 00 00 00
+name: 3
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 02 00 00 00
+name: 4
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 03 00 00 00
+name: 5
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 04 00 00 00
+name: 6
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 05 00 00 00
+name: 7
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 06 00 00 00
+name: 8
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 07 00 00 00
+name: 9
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 08 00 00 00
+name: 0
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 09 00 00 00
+# remote: STR-DN1080
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: PowerOn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2E 00 00 00
+name: PowerOff
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2F 00 00 00
+name: SLEEP
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 60 00 00 00
+name: INFO
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 18 00 00 00
+name: BLUETOOTH
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 71 00 00 00
+name: VIDEO_1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 22 00 00 00
+name: VIDEO_2
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 1E 00 00 00
+name: BD_DVD
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 16 00 00 00
+name: SAT_CATV
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 03 00 00 00
+name: GAME
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7C 00 00 00
+name: SA-CD_CD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 25 00 00 00
+name: TV
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6A 00 00 00
+name: FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: PAIRING
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 77 00 00 00
+name: 2CH_MULTI
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 47 00 00 00
+name: MOVIE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 43 00 00 00
+name: PURE_DIRECT
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 79 00 00 00
+name: FRONT_SUR
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 39 00 00 00
+name: NIGHT_MODE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 20 00 00 00
+name: DIMMER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4D 00 00 00
+name: UP
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: DOWN
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: LEFT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: RIGHT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: OK
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: HOME
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 53 00 00 00
+name: DISPLAY
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: AMP_MENU
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: BACK
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: OPTION
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 73 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: REWIND
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 33 00 00 00
+name: PLAY_PAUSE
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: FASTFORWARD
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 34 00 00 00
+name: SKIP_BACK
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: STOP
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: SKIP_FORWARD
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+# remote: RMT-AA400U
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: SLEEP
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 60 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: PLAY/PAUSE (FM MEMORY)
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: STOP
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: FAST REWIND (FM TUNING-)
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 33 00 00 00
+name: FAST FORWARD (FM TUNING+)
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 34 00 00 00
+name: PREVIOUS (FM PRESET-)
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: NEXT (FM PRESET+)
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+name: BLUETOOTH
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 71 00 00 00
+name: INPUT 1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 1D 00 00 00
+name: INPUT 2
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6C 00 00 00
+name: INPUT 3
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6E 00 00 00
+name: INPUT 4
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 41 00 00 00
+name: PORTABLE IN
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 75 00 00 00
+name: PHONO
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 20 00 00 00
+name: FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: FM TUNER 1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 00 00 00 00
+name: FM TUNER 2
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 01 00 00 00
+name: FM TUNER 3
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 02 00 00 00
+name: PAIRING BT
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 77 00 00 00
+name: BASS-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 51 00 00 00
+name: BASS+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 50 00 00 00
+name: TREBLE-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 57 00 00 00
+name: TREBLE+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 56 00 00 00
+name: UP
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: DOWN
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: LEFT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: RIGHT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: OK
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: BACK
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: DISPLAY
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: DIMMER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4D 00 00 00
+name: PURE DIRECT
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 79 00 00 00
+name: A/B SPEAKERS
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 60 00 00 00
+name: AMP MENU
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+# remote: Soundbar HT-XT3
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Input-
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 6A 00 00 00
+name: Input+
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 69 00 00 00
+name: Clear_audio
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 2F 00 00 00
+name: Snd_field
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 6E 00 00 00
+name: Display
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: Voice
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 39 00 00 00
+name: Night
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 20 00 00 00
+name: Dimmer
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 10 00 00 00
+name: Red
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 05 00 00 00
+name: Green
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 06 00 00 00
+name: Yellow
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 07 00 00 00
+name: Blue
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 04 00 00 00
+name: Mirroring
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 76 00 00 00
+name: BT_pairing
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 77 00 00 00
+name: Up
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: Down
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: Left
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: Right
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: Ok
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: Back
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: Option
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 73 00 00 00
+name: Home
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 53 00 00 00
+name: SW+
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 5C 00 00 00
+name: SW-
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 5D 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Rewind
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 33 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 32 00 00 00
+name: Forward
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 34 00 00 00
+name: Frwd
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 39 00 00 00
+name: Ffw
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+name: Audio
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 12 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: BT_rx_tx
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 6A 00 00 00
+# remote: STR-DH590
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: SLEEP
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 60 00 00 00
+name: INFO
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 18 00 00 00
+name: BLUETOOTH
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 71 00 00 00
+name: MEDIA_BOX
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 40 00 00 00
+name: BD_DVD
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 16 00 00 00
+name: SAT_CATV
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 03 00 00 00
+name: GAME
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7C 00 00 00
+name: SA-CD_CD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 25 00 00 00
+name: TV
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6A 00 00 00
+name: FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: PAIRING
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 77 00 00 00
+name: 2CH_MULTI
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 47 00 00 00
+name: MOVIE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 43 00 00 00
+name: PURE_DIRECT
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 79 00 00 00
+name: FRONT_SUR
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 39 00 00 00
+name: NIGHT_MODE
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 20 00 00 00
+name: DIMMER
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4D 00 00 00
+name: UP
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: DOWN
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: LEFT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: RIGHT
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: OK
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: HOME
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 53 00 00 00
+name: DISPLAY
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: AMP_MENU
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: BACK
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: OPTION
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 73 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: REWIND
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 33 00 00 00
+name: PLAY_PAUSE
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: FASTFORWARD
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 34 00 00 00
+name: SKIP_BACK
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: STOP
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: SKIP_FORWARD
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+# remote: RMT-AA320U AV
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Play_Pause
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: FastForward
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+name: Rewind
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: Home
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 53 00 00 00
+name: Up
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: Left
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: Down
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: Right
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: Center Select
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: Back
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: Options
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 73 00 00 00
+name: Game
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7C 00 00 00
+name: TV
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6A 00 00 00
+name: SAT_CATV
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 03 00 00 00
+name: BD_DVD
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 16 00 00 00
+name: SACD_CD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 25 00 00 00
+name: USB
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 17 00 00 00
+name: Display
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: Amp_Menu
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: Watch
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 6E 00 00 00
+name: Listen
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 6F 00 00 00
+name: FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: CustomPreset1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 58 00 00 00
+name: MusicService
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 1D 00 00 00
+name: BluetoothRXTX
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 6A 00 00 00
+name: FrontSurround
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 39 00 00 00
+name: 2CH_Multi
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 47 00 00 00
+name: Movie
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 43 00 00 00
+name: Music
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 49 00 00 00
+name: DSDNative
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 7C 00 00 00
+# remote: STR-DH550
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 60 00 00 00
+name: Options
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 73 00 00 00
+name: Amp_Menu
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: Return
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: Ok
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: Up
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: Down
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: Left
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7A 00 00 00
+name: Right
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 7B 00 00 00
+name: Next
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+name: Prev
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: Play_pa
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 38 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Home
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 53 00 00 00
+name: Display
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 4B 00 00 00
+name: BD_DVD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 16 00 00 00
+name: SAT_CATV
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 03 00 00 00
+name: GAME
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7C 00 00 00
+name: SA-CD_CD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 25 00 00 00
+name: Video
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 22 00 00 00
+name: TV
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 6A 00 00 00
+name: FM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 18 00 00 00
+name: AM
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 1A 00 00 00
+name: USB
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 17 00 00 00
+name: iPhone_CTRL
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 72 00 00 00
+name: Repeat
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2C 00 00 00
+name: Shuffle
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 2A 00 00 00
+name: AFD_2CH
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 47 00 00 00
+name: MOVIE
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 43 00 00 00
+name: MUSIC
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 49 00 00 00
+# remote: MHC-GS300AV
+name: Sleep
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 60 00 00 00
+name: Balance Left
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 26 00 00 00
+name: Balance Right
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 27 00 00 00
+name: Power
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 15 00 00 00
+name: Center +
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 54 00 00 00
+name: Center -
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 55 00 00 00
+name: Rear +
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 4E 00 00 00
+name: Rear -
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 4F 00 00 00
+name: Game
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 7C 00 00 00
+name: Tape
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 23 00 00 00
+name: Display
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 4B 00 00 00
+name: Tuning +
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 34 00 00 00
+name: Preset +
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 31 00 00 00
+name: Album +
+type: parsed
+protocol: SIRC15
+address: 11 00 00 00
+command: 67 00 00 00
+name: Disc +
+type: parsed
+protocol: SIRC15
+address: 11 00 00 00
+command: 3E 00 00 00
+name: Preset EQ
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 6E 00 00 00
+name: Groove
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 7A 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 13 00 00 00
+name: Surround
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 40 00 00 00
+name: Disc -
+type: parsed
+protocol: SIRC15
+address: 11 00 00 00
+command: 3D 00 00 00
+name: Album -
+type: parsed
+protocol: SIRC15
+address: 11 00 00 00
+command: 66 00 00 00
+name: Tuning -
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 33 00 00 00
+name: Preset -
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 30 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+name: Tuner/Band
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 0F 00 00 00
+name: CD
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 25 00 00 00
+name: Test Tone
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 4A 00 00 00
+name: 5.1 ch
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 7D 00 00 00
+name: Video (MD)
+type: parsed
+protocol: SIRC15
+address: 10 00 00 00
+command: 22 00 00 00
+name: Pro Logic
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 42 00 00 00
+# remote: RM AMU009 Sony Audio System CMT
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: Display
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 4B 00 00 00
+name: Mode
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 28 00 00 00
+name: Repeat
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2D 00 00 00
+name: Clear
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 0F 00 00 00
+name: Eq
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 63 00 00 00
+name: Tuner_memory
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0E 00 00 00
+name: Timer_menu
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 65 00 00 00
+name: Up
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 78 00 00 00
+name: Left
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7A 00 00 00
+name: Right
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7B 00 00 00
+name: Down
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 79 00 00 00
+name: Select
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7C 00 00 00
+name: Return
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7D 00 00 00
+name: Tool_menu
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 73 00 00 00
+name: Prev
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 30 00 00 00
+name: Next
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 31 00 00 00
+name: Bkwd
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 33 00 00 00
+name: Fwd
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 34 00 00 00
+name: Plus
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2F 00 00 00
+name: Minus
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2E 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Func_up
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 69 00 00 00
+name: Func_down
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 6A 00 00 00
+# remote: CMT-EH10
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Chan_prev
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 30 00 00 00
+name: Chan_next
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 31 00 00 00
+name: REW
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 33 00 00 00
+name: FF
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 34 00 00 00
+name: Tape
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 23 00 00 00
+name: CD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 25 00 00 00
+name: Tuner/Band
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0F 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: Display
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 4B 00 00 00
+name: Clock_select
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 62 00 00 00
+name: Clock_set
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 65 00 00 00
+name: Tuner_mem
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0E 00 00 00
+name: Play/Tun_mode
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 28 00 00 00
+name: Repeat/FM_mode
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2D 00 00 00
+name: Function
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 69 00 00 00
+name: Clear
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 0F 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7C 00 00 00
+name: EQ
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 63 00 00 00
+name: Dir+
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2F 00 00 00
+name: Dir-
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2E 00 00 00
+# remote: SONY RMT-AH412U
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Input
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 69 00 00 00
+name: Standard
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 1D 00 00 00
+name: Auto_Sound
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 2F 00 00 00
+name: Music
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 49 00 00 00
+name: Cinema
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 43 00 00 00
+name: Night
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 20 00 00 00
+name: Voice
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 39 00 00 00
+name: Vol_Up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_Down
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: SW_Up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 5C 00 00 00
+name: SW_Down
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 5D 00 00 00
+name: Dimmer
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 10 00 00 00
+name: Menu
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 77 00 00 00
+name: Back
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 7D 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: Up
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: Down
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: Play_pa
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: Next
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+name: Prev
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+# remote: RM-SC30
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: Display
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 4B 00 00 00
+name: Select (Clock/Timer)
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 62 00 00 00
+name: Set (Clock/Timer)
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 65 00 00 00
+name: TunerMemory
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0E 00 00 00
+name: PlayMode/TuningMode
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 28 00 00 00
+name: Repeat/FMMode
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2D 00 00 00
+name: Tape
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 23 00 00 00
+name: CD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 25 00 00 00
+name: Tuner
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 0F 00 00 00
+name: Function
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 69 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+name: Clear
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 0F 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7C 00 00 00
+name: EQ
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 63 00 00 00
+name: Folder+
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2F 00 00 00
+name: Folder-
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2E 00 00 00
+# remote: Soundbar RMT-AH411U
+name: RMT_AH411U_pwr
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Input
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 69 00 00 00
+name: Auto_sound
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 2F 00 00 00
+name: Standard
+type: parsed
+protocol: SIRC20
+address: 10 0D 00 00
+command: 1D 00 00 00
+name: Cinema
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 43 00 00 00
+name: Music
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 49 00 00 00
+name: Voice
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 39 00 00 00
+name: Night
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 20 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Indicator
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 10 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Play_mode
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 26 00 00 00
+name: Audio
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 12 00 00 00
+name: Up
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 78 00 00 00
+name: Down
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 79 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 0C 00 00 00
+name: Play_pause
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 3A 00 00 00
+name: Track_back
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 30 00 00 00
+name: Track_fwd
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 31 00 00 00
+# remote: RM-SCU37
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: Play
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Pause
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+name: Enter
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 7C 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: |<<
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 30 00 00 00
+name: >>|
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 31 00 00 00
+name: <<
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 33 00 00 00
+name: >>
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 34 00 00 00
+name: Clear
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 0F 00 00 00
+name: EQ
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 63 00 00 00
+name: Dir-
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2E 00 00 00
+name: Dir+
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 2F 00 00 00
+name: Display
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 4B 00 00 00
+# remote: HW-T400
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4549 4469 542 468 544 467 545 465 537 473 519 1481 513 1485 540 471 541 469 512 1487 517 1482 512 1487 517 1482 543 467 545 465 547 463 539 472 519 4489 543 468 544 466 546 464 538 473 539 470 542 468 544 466 546 465 516 1482 512 1487 517 1482 543 468 513 1485 519 1480 514 1485 519 1480 545 465 547 463 539 472 520 1479 546 55899 4549 4470 541 469 574 436 566 445 546 463 549 1450 513 1486 539 471 572 438 543 1456 548 1451 543 1456 548 1451 574 436 566 445 567 443 569 441 540 4469 573 437 575 435 567 443 569 441 571 439 573 437 565 445 567 443 549 1451 543 1456 548 1451 574 436 545 1454 540 1459 545 1454 540 1459 566 444 568 442 570 440 541 1458 567 55878 4580 4439 572 439 573 437 565 445 567 443 548 1451 543 1456 569 441 571 439 542 1457 547 1452 542 1457 547 1452 573 437 575 435 567 443 569 442 539 4469 573 438 574 436 566 444 568 442 570 440 572 438 574 436 566 444 547 1452 542 1457 547 1452 573 437 544 1455 539 1460 544 1455 539 1460 575 435 567 444 568 442 539 1459 566 55879 4578 4442 569 441 571 439 573 437 575 435 546 1453 541 1458 567 444 568 441 540 1459 545 1454 540 1459 545 1454 571 439 573 437 575 435 567 444 548 4461 571 440 572 438 574 436 566 444 568 442 570 440 572 438 574 436 545 1454 540 1459 545 1454 571 439 542 1457 547 1452 542 1457 547 1452 573 437 575 435 567 444 547 1451 574 55871 4554 4465 546 464 538 473 539 471 541 469 512 1487 517 1481 544 467 545 465 516 1483 511 1488 516 1483 511 1488 547 463 539 472 540 470 542 468 513 4496 546 464 538 472 540 470 542 468 544 466 546 464 538 473 539 471 510 1488 516 1483 511 1488 547 463 518 1481 513 1486 518 1481 513 1486 539 472 540 470 542 467 514 1485 540
+name: Mute
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4555 4465 546 464 538 472 540 470 542 468 513 1486 518 1481 544 467 545 465 516 1483 511 1488 516 1483 511 1488 537 473 539 472 540 470 542 468 513 4496 546 464 538 473 539 471 541 469 512 1487 538 472 540 470 542 469 512 1486 518 1481 544 1455 570 441 571 439 542 1457 547 1452 542 1457 568 442 570 440 572 438 543 1456 569 55920 4555 4464 547 464 538 472 540 470 542 468 513 1486 518 1481 544 466 546 464 517 1482 512 1487 517 1482 512 1487 538 473 539 471 541 469 543 467 514 4495 547 463 539 472 540 470 542 468 513 1486 539 471 541 469 543 467 514 1485 519 1479 515 1485 540 470 542 468 513 1486 518 1481 513 1486 539 471 541 469 543 467 514 1485 540
+name: Vol_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4552 4468 574 436 566 444 568 442 570 441 540 1458 546 1453 572 439 573 437 544 1455 539 1460 544 1456 548 1450 575 436 566 444 568 442 570 440 541 4468 594 416 565 445 567 443 569 441 540 1459 545 1453 541 1459 566 444 547 1452 542 1457 547 1452 593 417 564 446 566 444 568 442 539 1460 565 446 566 444 568 442 539 1460 565 55957 4581 4437 543 467 545 466 546 464 538 472 519 1480 514 1485 540 471 541 469 512 1486 518 1481 513 1486 518 1481 575 436 566 444 568 442 570 440 541 4468 543 468 544 465 547 464 538 472 519 1480 514 1485 519 1479 546 465 516 1483 511 1488 516 1483 542 468 544 466 546 464 538 473 519 1480 545 466 546 464 538 472 519 1480 545
+name: Vol_dn
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4546 4473 538 473 539 470 542 469 543 467 514 1484 520 1479 545 465 547 463 518 1481 513 1486 518 1481 513 1487 538 472 540 470 542 469 543 466 515 4495 546 463 539 472 540 470 542 468 544 466 546 491 521 462 519 1480 513 1485 519 1480 514 1486 539 472 519 1479 515 1484 520 1479 546 464 548 463 539 471 541 469 512 1487 548
+name: BASS+
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4551 4469 542 468 544 466 546 464 538 473 518 1480 514 1486 539 471 541 469 512 1487 517 1482 512 1487 517 1482 543 467 545 466 546 464 538 472 519 4490 541 469 543 467 545 465 547 463 539 472 540 470 511 1487 517 1482 543 468 513 1485 540 471 520 1478 516 1484 520 1478 547 464 538 472 519 1480 544 465 516 1483 542 469 543 55945 4550 4469 542 468 544 467 545 465 537 473 518 1480 514 1486 539 471 541 469 512 1487 517 1482 512 1488 516 1483 542 468 544 467 545 465 537 473 518 4491 540 470 542 467 545 466 546 464 538 472 540 470 511 1488 516 1483 542 468 513 1486 539 471 521 1479 515 1484 520 1479 546 464 538 473 519 1479 546 466 515 1483 542 469 543 55945 4551 4469 542 468 544 466 546 465 537 473 518 1481 512 1486 539 472 540 470 511 1487 517 1482 512 1488 516 1483 542 468 544 466 546 464 538 473 518 4490 541 469 543 467 545 465 547 464 538 472 540 470 511 1488 516 1483 542 468 513 1486 538 472 519 1479 515 1485 519 1479 546 465 547 463 518 1481 544 467 514 1484 541 470 542 55946 4549 4470 541 470 542 468 544 466 546 464 517 1482 512 1487 538 473 539 471 510 1488 516 1483 521 1478 516 1484 541 469 543 467 545 465 547 464 517 4491 540 470 542 468 544 466 546 464 538 473 539 471 520 1479 515 1484 541 469 574 1425 538 473 519 1480 514 1485 519 1480 545 466 546 464 517 1482 543 467 514 1485 540 470 542 55947 4548 4472 590 419 541 469 595 415 545 465 516 1483 511 1488 547 463 539 472 519 1479 515 1485 519 1480 514 1485 540 470 542 468 544 466 546 464 569 4440 540 471 541 469 543 468 544 466 546 464 538 472 519 1480 514 1485 540 470 511 1488 547 464 517 1481 513 1486 518 1481 544 467 545 465 516 1483 542 468 565 1434 539 471 541 55948 4546 4473 538 472 592 418 542 469 543 467 514 1485 519 1479 546 465 547 463 518 1481 513 1486 518 1481 513 1486 539 472 540 470 542 468 596 414 515 4494 537 473 539 471 541 469 543 467 545 465 547 463 518 1481 513 1486 539 472 519 1480 545 465 516 1483 511 1488 516 1483 542 469 543 467 514 1485 540 470 511 1488 547 463 601
+name: BASS-
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4553 4466 545 465 547 464 538 472 540 470 511 1488 516 1483 542 468 544 466 515 1484 520 1479 515 1484 520 1479 546 465 547 463 539 472 540 470 511 4498 544 466 546 464 538 473 539 471 520 1478 547 464 517 1482 512 1487 538 472 519 1480 544 466 515 1484 541 469 512 1487 538 472 540 471 510 1488 547 463 518 1482 543 467 545 55900 4553 4466 545 465 547 464 538 472 540 470 511 1488 516 1483 542 468 544 466 515 1484 520 1479 515 1484 520 1479 546 465 537 473 539 471 541 469 512 4497 545 466 546 464 538 472 540 470 511 1488 547 463 518 1481 513 1486 539 472 519 1479 546 465 516 1483 542 468 513 1486 539 472 540 470 511 1487 538 473 519 1480 545 465 547
+name: Play_pause
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4548 4471 540 471 541 468 544 467 545 465 516 1482 512 1488 537 473 539 472 519 1479 514 1484 520 1479 515 1485 539 470 542 468 544 466 546 464 517 4493 538 472 540 470 542 468 544 466 546 464 517 1482 543 468 513 544 471 469 574 436 514 1485 519 1480 545 465 547 1452 573 438 543 1456 548 1451 543 1456 569 442 570
+name: Track_fwd
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4551 4468 542 468 544 466 546 465 537 473 518 1480 513 1486 538 472 540 470 511 1488 516 1483 511 1488 516 1484 541 469 543 467 545 466 546 464 517 4492 539 471 541 469 543 468 544 466 546 464 538 473 549 1449 513 1486 538 471 541 470 542 468 513 1485 519 1481 513 1486 538 472 540 470 511 1488 516 1483 510 1488 547 464 538
+name: Track_back
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4549 4471 540 470 542 495 517 493 519 491 490 1482 512 1487 548 463 539 471 520 1479 566 1432 520 1479 515 1484 541 470 542 468 544 492 520 491 490 4492 539 497 515 495 517 494 518 492 489 1483 521 1478 547 463 518 1481 544 467 545 491 521 463 518 1481 544 466 546 465 516 1482 543 468 513 1486 518 1481 513 1486 538 472 540 55982 4553 4467 544 466 546 464 548 462 540 471 520 1478 516 1484 541 469 543 467 514 1485 519 1480 514 1486 518 1480 545 466 546 464 538 473 539 471 520 4488 543 467 545 465 547 463 539 472 519 1480 513 1485 540 471 520 1478 547 464 538 472 540 470 573 1426 547 463 539 472 519 1479 546 465 516 1483 511 1488 516 1483 542 469 543
+name: Surround
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4549 4470 541 470 542 468 544 466 546 464 517 1482 512 1487 538 473 539 471 510 1488 516 1483 511 1489 515 1483 542 469 543 467 545 465 547 463 518 4491 540 470 542 468 544 466 546 464 517 1482 543 468 544 466 546 464 538 473 539 471 541 469 512 1486 538 472 519 1480 514 1485 519 1480 514 1485 519 1480 514 1485 540 471 541 55947 4548 4471 540 470 542 468 544 466 546 464 517 1482 512 1488 537 473 539 471 520 1479 515 1484 520 1479 515 1484 541 469 543 467 545 466 546 464 517 4492 539 470 542 468 544 467 545 465 516 1482 543 468 544 466 546 464 538 472 540 470 542 468 513 1486 539 472 519 1479 515 1484 520 1479 515 1484 520 1479 515 1484 541 470 542
+name: D_In
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4548 4472 539 471 541 469 543 467 545 466 515 1483 521 1478 547 464 538 472 519 1480 514 1485 519 1480 513 1485 540 471 541 469 543 467 545 465 516 4493 538 472 540 470 542 468 544 466 515 1484 520 1479 546 464 538 473 518 1480 545 466 546 464 517 1482 543 467 545 465 516 1483 511 1488 547 464 517 1482 512 1487 538 472 540 55982 4554 4465 546 464 538 473 539 471 541 469 512 1487 517 1481 543 467 545 465 516 1483 521 1478 515 1484 520 1479 545 464 538 473 539 471 541 469 512 4497 544 466 546 464 538 473 539 471 520 1478 516 1484 541 469 574 436 514 1485 540 470 542 468 513 1486 539 472 540 470 511 1488 516 1483 542 468 513 1486 518 1481 544 466 546
+name: Bluetooth
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4547 4472 539 471 541 495 517 494 518 492 489 1484 520 1479 546 463 549 488 493 1480 514 1485 519 1480 514 1486 539 471 541 495 517 493 519 491 490 4494 547 488 514 497 515 495 517 493 519 491 490 1483 521 1478 547 463 518 1481 544 466 546 491 490 1483 521 1478 547 489 513 497 494 1479 546 490 491 1482 522 1477 548 489 513
+name: USB_Random
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4554 4465 545 464 548 463 539 471 541 469 522 1477 516 1483 542 468 544 466 515 1484 520 1479 514 1485 519 1480 545 465 547 463 549 461 541 470 521 4488 543 466 546 465 547 463 539 471 541 470 542 468 513 1486 518 1481 512 1487 517 1482 543 467 514 1485 519 1480 513 1486 538 471 541 469 543 467 545 465 516 1484 541 469 543 55979 4553 4467 543 467 545 465 547 463 539 472 519 1479 514 1485 540 470 542 469 512 1487 517 1481 513 1486 518 1482 543 467 545 465 547 463 539 471 520 4490 541 468 544 466 546 464 548 463 539 471 541 469 522 1477 516 1483 521 1478 515 1483 541 468 523 1477 516 1482 522 1477 547 489 513 497 515 495 517 493 488 1485 540 497 515
+name: USB
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4549 4470 541 469 543 494 518 466 546 464 517 1481 513 1513 512 499 513 497 484 1514 490 1483 511 1488 516 1509 516 495 517 494 518 465 547 490 491 4492 539 496 516 495 517 493 519 491 490 1508 517 468 513 1485 540 498 493 1505 520 491 511 499 492 1506 519 466 515 1483 542 469 512 1513 512 472 520 1506 488 1484 541 497 515 55892 4549 4471 540 496 516 495 517 466 546 491 490 1508 486 1487 538 473 539 498 493 1505 489 1510 494 1478 516 1484 541 496 516 494 518 492 520 491 490 4492 539 497 515 495 517 494 518 465 516 1509 516 495 486 1512 513 498 493 1505 520 491 511 473 518 1507 518 466 515 1510 515 496 485 1513 512 473 518 1506 488 1512 513 498 514 55893 4548 4472 539 471 541 495 517 494 518 465 516 1509 485 1514 521 490 512 498 493 1505 489 1484 520 1479 515 1510 515 470 542 495 517 493 519 491 490 4492 539 497 515 496 516 494 518 492 489 1509 516 495 486 1513 512 498 493 1505 520 491 511 500 491 1507 518 493 488 1510 515 496 485 1513 512 499 492 1506 488 1485 540 498 514
+name: AUX
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4550 4470 540 469 543 467 545 465 547 463 518 1482 522 1477 547 462 540 497 494 1478 516 1484 520 1479 515 1484 541 495 517 493 519 492 520 490 491 4492 539 497 515 495 517 493 519 491 521 489 513 498 493 1479 545 491 490 1483 541 494 518 493 488 1484 520 1479 515 1484 541 470 511 1488 547 463 518 1481 513 1486 539 472 540
+name: Bt_pair
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4577 4441 569 441 571 439 542 468 544 466 546 1454 540 1459 565 444 568 443 517 1481 544 1456 538 1461 543 1456 569 441 571 439 542 469 543 467 545 4464 546 463 570 441 571 439 542 468 544 1455 539 1461 512 1487 538 472 519 1480 545 1454 539 471 510 1489 546 464 569 442 570 440 510 1488 536 474 569 441 540 1459 545 465 547 55899 4551 4467 574 436 545 465 568 442 570 440 541 1459 514 1485 539 470 542 469 543 1456 517 1481 544 1456 517 1482 543 467 566 445 546 464 569 442 539 4470 540 470 542 468 565 445 546 464 517 1482 512 1487 538 1462 542 468 544 1454 519 1481 564 446 514 1484 540 470 542 468 544 466 515 1484 572 439 563 447 544 1455 539 472 571
+# remote: MHC GSX75
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Input
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 69 00 00 00
+name: Ok
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 0C 00 00 00
+name: Fast_fo
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 34 00 00 00
+name: Fast_ba
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 33 00 00 00
+name: Play_pa
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 32 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Groove
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 7A 00 00 00
+name: Surround
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 40 00 00 00
+name: Next_Disc
+type: parsed
+protocol: SIRC
+address: 11 00 00 00
+command: 3E 00 00 00
+name: Sleep
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 60 00 00 00
+name: Stop
+type: parsed
+protocol: SIRC20
+address: 3A 07 00 00
+command: 38 00 00 00
+# remote: RM-AAP103
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: BD
+type: parsed
+protocol: SIRC20
+address: 10 05 00 00
+command: 16 00 00 00
+name: DVD
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7D 00 00 00
+name: Game
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 7C 00 00 00
+name: Sat_catv
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 03 00 00 00
+name: Video_1
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 22 00 00 00
+name: Video_2
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 1E 00 00 00
+name: Video_3
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 42 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Home
+type: parsed
+protocol: SIRC
+address: 02 00 00 00
+command: 4D 00 00 00
+# remote: SRS-GU10iP
+name: Power
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 15 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 14 00 00 00
+name: Input
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 20 00 00 00
+name: Play
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 28 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 13 00 00 00
+name: Bass
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 31 00 00 00
+name: Next
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 29 00 00 00
+name: Prev
+type: parsed
+protocol: SIRC15
+address: 99 00 00 00
+command: 2A 00 00 00
+# remote: TA-F261R
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Tape1/DAT
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 23 00 00 00
+name: Tape2/MD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 24 00 00 00
+name: CD
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 25 00 00 00
+name: Tuner
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 21 00 00 00
+name: Phono
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 20 00 00 00
+# remote: RDH-GTK33IP
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Vup
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vdwn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00
+name: Func
+type: parsed
+protocol: SIRC15
+address: 90 00 00 00
+command: 69 00 00 00
+name: Light
+type: parsed
+protocol: SIRC20
+address: 10 04 00 00
+command: 60 00 00 00
+# remote: Amp
+name: Power
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC15
+address: 30 00 00 00
+command: 14 00 00 00
+name: Input
+type: parsed
+protocol: SIRC15
+address: B0 00 00 00
+command: 69 00 00 00
+# remote: Old XBR
+name: Power
+type: parsed
+protocol: SIRC
+address: 01 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 01 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 01 00 00 00
+command: 13 00 00 00
+name: Mute
+type: parsed
+protocol: SIRC
+address: 01 00 00 00
+command: 14 00 00 00
+# remote: I-WXH-80
+name: Power
+type: parsed
+protocol: NEC
+address: 01 00 00 00
+command: 02 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 01 00 00 00
+command: 01 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 01 00 00 00
+command: 0B 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 01 00 00 00
+command: 06 00 00 00
+# remote: MHC-EC69
+name: Power
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 15 00 00 00
+name: Vol_up
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 12 00 00 00
+name: Vol_dn
+type: parsed
+protocol: SIRC
+address: 10 00 00 00
+command: 13 00 00 00

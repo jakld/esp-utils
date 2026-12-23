@@ -1,0 +1,345 @@
+# remote: CHT912
+name: Power
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0C 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 05 00 00 00
+name: VolumeMute
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 08 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 09 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 06 00 00 00
+name: FM
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 16 00 00 00
+name: BassUp
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 01 00 00 00
+name: BassDown
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 04 00 00 00
+name: InputAux
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 17 00 00 00
+name: InputBT
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0F 00 00 00
+name: InputLine
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0A 00 00 00
+name: Movie
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0B 00 00 00
+name: Music
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 10 00 00 00
+name: Scan
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 07 00 00 00
+name: TrebleUp
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 00 00 00 00
+name: TrebleDown
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 03 00 00 00
+name: Voice
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 14 00 00 00
+# remote: CHT904
+name: Power
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0E 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 1A 00 00 00
+name: VolumeMute
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 1F 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 11 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 01 00 00 00
+name: ChUp_2
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 17 00 00 00
+name: ChDown_2
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0F 00 00 00
+name: Auto
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 15 00 00 00
+name: InputNext
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 0D 00 00 00
+name: Reset
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 1B 00 00 00
+name: SRS
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 1D 00 00 00
+name: Stereo
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 12 00 00 00
+name: SubUp
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 00 00 00 00
+name: SubDown
+type: parsed
+protocol: NEC
+address: 20 00 00 00
+command: 03 00 00 00
+# remote: CHT729
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 45 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0C 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 47 00 00 00
+name: Src
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 44 00 00 00
+name: Rrwd_tune_dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Ffwd_tune_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: Reset
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 43 00 00 00
+name: Trbl_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Trbl_dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Bass_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0D 00 00 00
+name: Bass_dwn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 5E 00 00 00
+name: Led
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 46 00 00 00
+# remote: CHT921
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 03 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 01 00 00 00
+name: PrevTrack
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Play_Pause
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: NextTrack
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1F 00 00 00
+name: BassUp
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: BassDown
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: EQ
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 02 00 00 00
+name: TrebleUp
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: TrebleDown
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+# remote: CHT939
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 12 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1F 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: VolumeMute
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1E 00 00 00
+name: PrevTrack
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 02 00 00 00
+name: Play_Pause
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: EQ
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 03 00 00 00
+name: MonoStereo
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00

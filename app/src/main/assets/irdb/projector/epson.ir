@@ -1,0 +1,1973 @@
+# remote: EBX7 154720000
+name: Pwr
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: SrcSearch
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: Video
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: Usb
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: Lan
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 3F C0 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 43 BC 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 41 BE 00 00
+name: 7_Auto
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+name: 8_Aspect
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: 9_ColorMode
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: Num1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A1 5E 00 00
+name: Num2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A2 5D 00 00
+name: Num3
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A3 5C 00 00
+name: Num4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A4 5B 00 00
+name: Num5
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A5 5A 00 00
+name: Num6
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A6 59 00 00
+name: Num7
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A7 58 00 00
+name: Num8
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A8 57 00 00
+name: Num9
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A9 56 00 00
+name: Num0
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A0 5F 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Esc_RightClk
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+name: Pointer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9B 64 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Back_LeftClk
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: PgUp
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+name: PgDown
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+name: ZoomPlus
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: ZoomMinus
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: VolUp
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: VolDown
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: AVMute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Help
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+# remote: projector remote 159917600
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Source_search
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: Video
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: Usb
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: Lan
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A1 5E 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A2 5D 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A3 5C 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A4 5B 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A5 5A 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A6 59 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A7 58 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A8 57 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A9 56 00 00
+name: 0
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A0 5F 00 00
+name: Esc
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+name: Pointer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9B 64 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Page_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+name: Page_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+name: Ezoom_in
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: Ezoom_out
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: Av_mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Help
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+name: Auto
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+name: Aspect
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: Color_mode
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+# remote: EB-685Wi
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Source Search
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: HDMI_Video
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: USB
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: LAN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 3F C0 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: A2 5D 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 23 DC 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 43 BC 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 41 BE 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 60 9F 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: 0
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: AB 54 00 00
+name: ID
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 31 CE 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Esc_RC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+name: Pointer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9B 64 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Enter_LC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Page_Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+name: Page_Dwn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+name: Zoom_In
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: Zoom_Out
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: Vol_Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol_Dwn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: AV_Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Split
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 82 7D 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+# remote: 4650
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 587 1153 587 572 587 572 1167 572 1168 571 587 573 587 572 587 572 589 570 587 572 587 572 587 572 588 571 77346 2287 611 571 588 1152 588 571 588 571 1168 571 1168 571 588 571 588 571 588 571 589 570 587 572 588 572 587 572 587 572
+name: Standby
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 589 1150 589 571 588 571 1168 571 587 1152 1169 571 1168 1151 588 571 588 572 589 570 589 570 588 571 589 570 75608 2289 610 572 589 1150 589 571 588 571 1169 570 588 1151 1169 570 1169 1150 588 572 588 571 589 570 589 570 588 571 587 572 75609 2287 611 571 587 1152 589 571 587 572 1168 571 588 1151 1169 571 1169 1150 590 569 588 572 588 571 589 570 588 571 587 572
+name: Hdmi
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2287 612 570 589 1150 589 571 589 570 1168 571 1168 1151 1169 1150 1169 571 1168 571 588 571 588 571 588 571 588 571 589 570 74449 2311 589 569 589 1150 589 570 589 570 1170 569 1170 1149 1169 1150 1169 570 1169 570 589 570 588 571 588 571 589 570 589 570
+name: Lan
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 588 1151 588 572 587 573 1168 571 588 1151 588 571 1168 571 1167 1152 587 573 587 572 587 572 588 572 588 571 75609 2288 610 572 588 1151 588 572 587 572 1169 570 587 1152 588 572 1167 572 1166 1153 588 572 588 571 588 572 587 572 587 572
+name: Menu
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 588 1152 587 572 587 573 1167 572 587 1152 587 1152 588 571 588 571 587 572 587 572 588 571 586 573 587 573 76771 2289 611 571 588 1152 588 571 587 572 1168 571 587 1152 587 1153 587 572 588 572 588 571 589 570 588 572 588 571 588 571 76772 2289 609 573 588 1151 588 572 588 571 1168 571 587 1152 587 1152 589 570 587 573 587 572 587 572 588 571 587 572 588 572
+name: Computer
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 588 1152 588 571 589 570 1168 571 1168 571 588 571 1167 572 1168 571 588 571 589 571 586 573 587 572 588 571 76190 2288 611 571 587 1153 588 571 587 572 1168 571 1167 572 588 571 1167 572 1168 571 587 572 588 571 588 571 588 571 588 571
+name: Dispaly_port
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 609 573 586 1153 587 572 590 569 1167 572 588 571 587 1152 1168 1151 1168 571 588 571 586 574 588 571 587 572 586 573 75610 2289 609 573 587 1152 588 571 588 571 1167 572 589 570 588 1151 1168 1151 1168 571 589 570 587 572 588 571 588 571 588 571
+name: Video
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2311 588 570 590 1149 588 572 589 570 1168 571 1168 1151 589 571 588 571 1169 1150 589 571 589 571 588 571 588 571 588 571 75612 2311 587 572 588 1151 588 571 588 571 1168 571 1168 1151 588 572 589 570 1168 1151 588 572 589 570 588 571 589 570 589 570
+name: S_video
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 609 573 586 1153 588 572 588 571 1167 572 1168 571 587 1152 588 572 1167 1152 588 571 589 571 588 571 587 572 588 571 75610 2290 610 572 588 1151 588 572 588 571 1167 572 1168 571 586 1153 588 571 1168 1151 589 571 589 571 588 571 587 573 587 572 75611 2289 610 572 587 1153 587 572 588 572 1168 571 1168 572 587 1152 587 572 1168 1152 588 571 588 572 587 572 587 572 586 574
+name: Hd_base_t
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2287 610 572 589 1151 588 571 588 571 1168 572 1168 1151 1168 572 1168 1151 1168 572 589 570 588 571 588 571 588 571 588 571 74452 2288 611 571 588 1151 589 571 589 571 1167 572 1169 1150 1168 572 1168 1151 1168 572 588 571 589 570 587 572 588 572 588 571
+name: Sdi
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2310 587 571 589 1151 590 569 590 570 1169 570 589 1150 590 569 1169 1150 1170 569 588 571 588 571 589 571 589 570 588 571 75612 2311 588 570 589 1150 589 570 588 571 1169 570 589 1150 589 571 1169 1150 1169 570 590 569 588 571 589 570 589 570 589 571
+name: Esc
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2290 609 573 587 1152 587 573 587 572 587 573 1167 572 588 571 586 573 587 572 1168 571 586 573 586 573 588 571 587 572 77349 2291 610 572 586 1153 587 573 586 573 587 572 1166 574 587 572 587 572 586 573 1168 571 587 572 586 573 587 572 588 571
+name: Split
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2310 588 570 589 1150 590 569 590 569 1170 569 588 571 589 1150 589 570 589 1151 589 570 589 570 589 570 589 571 590 569 76773 2311 589 569 590 1150 590 569 591 568 1169 570 590 569 590 1150 589 570 590 1150 589 570 590 569 590 570 590 569 590 569 76773 2311 587 571 588 1152 589 570 590 569 1168 571 589 570 590 1150 590 569 591 1149 589 570 590 569 590 569 589 570 590 569
+name: Default
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2290 609 573 588 1151 586 574 587 572 587 573 1167 572 587 572 587 573 587 572 1167 572 586 574 586 573 586 573 585 574 77352 2288 609 573 587 1153 588 571 588 571 587 572 1167 572 589 570 587 572 587 572 1168 571 586 573 587 573 586 573 586 573 77350 2289 610 572 587 1152 588 572 587 572 588 571 1167 573 586 573 587 573 587 572 1167 572 586 573 587 573 587 572 588 572
+name: Pg_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 587 1152 589 570 588 571 1169 570 1169 1150 1168 572 588 572 588 572 590 1149 587 573 588 572 589 570 587 573 75613 2288 611 571 586 1153 587 573 588 572 1167 572 1167 1152 1169 571 587 572 588 572 586 1153 588 572 586 573 586 573 587 573
+name: Pg_down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2312 589 596 563 1150 589 597 563 596 1142 597 1143 596 1143 1150 590 596 561 598 563 1150 589 597 562 597 563 596 563 596 75588 2310 588 596 563 1150 588 598 563 596 1143 596 1142 597 1143 1150 589 597 562 597 562 1151 588 598 563 648 511 649 511 648
+name: Vol_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 610 572 588 1151 587 573 588 571 1169 570 586 573 587 572 587 1152 587 573 586 1153 588 572 587 573 586 573 587 572 76771 2289 610 572 588 1151 587 573 587 572 1166 573 587 572 587 572 587 1152 588 571 588 1151 587 573 587 572 587 573 588 571
+name: Vol_down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2310 588 571 589 1151 588 571 589 570 1168 572 1169 1150 588 1151 588 1151 590 570 588 1152 588 572 589 570 588 572 588 572 75033 2288 609 573 587 1152 587 572 586 574 1168 571 1167 1152 587 1152 586 1153 587 572 587 1152 587 572 588 571 587 572 587 572
+name: E_zoom_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2312 588 597 562 1151 590 596 564 595 1142 597 562 1151 589 597 562 597 562 598 562 1151 590 596 562 597 562 597 563 596 76746 2311 588 649 509 1151 590 649 511 648 1090 650 510 1150 588 651 510 597 562 597 561 1151 590 596 562 597 562 597 562 597
+name: E_zoom_down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 611 571 588 1151 589 570 588 572 1167 572 587 572 588 1151 588 571 587 573 589 1150 587 573 588 572 588 571 589 570 76772 2289 610 572 587 1152 588 572 587 572 1167 572 586 573 587 1152 587 573 587 573 587 1152 588 572 587 572 587 572 587 572
+name: User1
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2310 587 571 590 1150 589 570 589 570 1169 570 1170 569 1170 569 1169 570 590 569 589 570 589 570 589 571 589 571 590 569 76194 2290 608 574 586 1153 588 572 587 572 1167 573 1168 571 1166 573 1166 573 587 572 587 572 587 572 588 571 586 573 586 574
+name: User2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2312 586 572 589 1151 589 570 589 570 1169 570 589 1150 1170 1150 588 1151 589 1151 589 570 589 571 589 570 588 572 589 570 75033 2288 610 572 588 1151 587 573 587 572 1168 571 587 1152 1168 1151 588 1151 588 1151 589 571 589 570 588 571 587 572 588 571
+name: User3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 610 572 587 1152 587 572 587 573 1167 572 1169 1150 586 573 1166 573 586 1153 586 573 586 573 587 572 589 571 587 572 75610 2290 611 571 587 1153 587 572 588 571 1166 574 1167 1152 587 572 1168 572 586 1153 588 572 587 572 586 573 587 572 586 573
+name: Help
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2287 612 570 589 1150 589 570 589 570 1169 570 589 570 1170 569 590 569 588 572 589 570 589 571 590 569 590 569 589 570 77352 2287 611 571 589 1150 589 570 589 571 1168 571 588 571 1170 569 589 571 588 571 589 570 588 571 588 572 589 570 588 572
+name: Auto
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 609 573 588 1151 586 573 588 572 1166 573 1167 573 1167 1152 587 1152 586 574 586 573 588 571 587 572 587 572 587 572 75610 2289 610 572 588 1151 588 572 587 572 1167 572 1168 572 1168 1151 586 1154 588 571 587 572 587 573 587 572 588 571 587 572
+name: Aspect
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 609 573 586 1153 587 572 586 574 1166 573 586 573 587 572 587 1152 588 1151 587 573 586 573 587 572 587 572 587 573 76771 2288 611 571 588 1152 587 572 588 572 1168 571 587 572 587 572 587 1153 588 1151 587 572 588 572 587 572 588 572 588 571
+name: Color_mode
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 610 572 586 1153 587 573 587 572 1168 571 1166 1153 1169 571 586 573 586 1153 588 572 588 571 587 573 586 573 587 572 75611 2288 611 571 587 1153 587 572 587 573 1165 575 1167 1152 1168 571 586 573 587 1152 588 571 588 572 588 571 588 571 587 572
+name: Test_pattern
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2287 611 571 587 1152 587 573 587 572 1168 571 1167 573 1167 572 588 1151 588 1152 588 572 588 572 587 572 588 571 587 572 75610 2290 610 572 587 1152 590 570 586 573 1167 572 1168 571 1166 573 588 1151 587 1152 586 574 588 572 588 571 588 571 586 573 75610 2289 610 572 587 1152 587 573 587 572 1167 572 1167 572 1169 570 587 1152 587 1152 588 572 587 572 587 573 588 571 586 574
+name: Frezze
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2291 609 573 586 1153 588 572 588 572 1167 572 1167 1152 587 1152 588 1151 588 1152 587 573 587 573 588 571 588 571 588 571 75029 2311 587 571 589 1150 589 570 589 570 1169 570 1169 1151 589 1150 588 1151 591 1148 590 569 588 572 589 570 588 572 589 570
+name: Av_mute
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 610 572 586 1153 587 573 587 572 1166 574 1168 571 1167 1152 588 572 587 1152 588 572 587 572 587 573 587 572 588 571 75611 2288 610 572 587 1152 588 572 588 572 1167 572 1166 573 1167 1152 587 573 587 1152 588 572 588 571 586 573 586 573 585 574
+name: Dpad_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 612 570 589 1150 588 571 590 569 589 570 1169 570 589 570 588 571 588 571 588 572 1168 571 589 571 587 572 588 571 32643 2288 612 570 590 1149 589 570 589 570 589 570 1170 569 591 568 588 571 590 569 589 570 1170 569 589 571 589 570 588 571 32645 2310 588 570 591 1149 589 570 590 569 590 570 1169 570 589 570 590 569 590 569 590 569 1169 570 590 569 590 569 589 570
+name: D_pad_right
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 611 571 587 1152 588 572 587 572 587 572 1167 572 1167 572 587 572 588 571 586 573 586 573 587 572 587 572 588 571 32642 2289 610 572 586 1153 587 573 587 573 588 571 1167 572 1168 571 587 572 586 573 586 573 587 572 586 573 587 572 587 572 32643 2288 610 572 588 1151 587 573 587 573 587 572 1167 572 1169 571 588 571 588 571 587 572 587 572 588 571 587 573 587 572 32642 2289 611 571 588 1151 588 572 588 572 588 571 1167 572 1167 572 588 571 587 572 587 572 589 570 587 572 587 572 588 571
+name: D_pad_down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 609 573 586 1153 587 572 587 573 586 573 587 1152 587 572 586 573 587 573 586 573 1167 572 587 573 586 1153 586 573 32062 2289 610 572 587 1152 586 573 586 573 586 573 587 1152 587 572 587 572 587 572 586 573 1166 573 587 572 587 1152 587 572 32063 2288 610 572 588 1151 586 573 587 572 588 571 587 1152 586 573 587 573 587 572 586 574 1167 572 587 572 587 1152 586 573
+name: D_pad_left
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2288 609 573 586 1153 587 572 587 572 588 572 587 1152 1168 571 587 572 586 1153 587 572 588 572 587 572 587 572 588 571 32064 2288 608 574 588 1151 587 573 587 573 586 573 586 1153 1169 571 587 572 586 1153 587 573 588 571 588 572 587 572 588 571 32062 2289 609 573 587 1152 587 573 589 571 587 572 587 1152 1167 573 587 572 587 1152 588 572 588 572 587 572 587 572 588 571
+name: Click_enter
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2289 611 571 587 1152 587 572 587 572 586 573 1168 571 586 573 587 572 1166 573 588 572 588 571 587 572 587 572 588 571 77351 2288 610 572 587 1152 588 572 588 571 586 573 1168 571 586 573 588 571 1167 572 588 571 587 572 587 572 586 573 588 571
+# remote: EB-735f
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: SourceSearch
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: HDMI
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: USB
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: LAN
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Center
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Esc
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Default
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: ColorMode
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: Aspect
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Ezoom+
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Ezoom-
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Vol+
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Vol-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: AVMute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Split
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 21 DE 00 00
+name: 2
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+# remote: EB-695Wi
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: SourceSRC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: HDMI/ANAL
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: USBPC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: LAN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: 1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 3F C0 00 00
+name: 3
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 23 DC 00 00
+name: 4
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 43 BC 00 00
+name: 5
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 41 BE 00 00
+name: 6
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 60 9F 00 00
+name: 7
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+name: 8
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: 9
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: 0
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: AB 54 00 00
+name: ID
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 31 CE 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: ESC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+name: Pointer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9B 64 00 00
+name: PGUP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+name: PGDWN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+name: ZOOMIN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: ZOOMOUT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: VOLUP
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: VOLDWN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: MUTESRC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: SPLIT
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 82 7D 00 00
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: HOME
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+# remote: EHTW5650
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Esc
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Fast_fo
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5C A3 00 00
+name: Fast_ba
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5A A5 00 00
+name: Pause
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5B A4 00 00
+name: Play
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5E A1 00 00
+name: Stop
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 59 A6 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: AD 52 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: HDMI1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 73 8C 00 00
+name: HDMI2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 77 88 00 00
+name: PC
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9D 62 00 00
+name: USB
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: LAN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: Next
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5F A0 00 00
+name: Prev
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5D A2 00 00
+name: A_V_Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+# remote: RC-151506800
+name: Off_on
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Source_Search
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: Video
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: USB
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: AV_Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: User
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9F 60 00 00
+name: Auto
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9E 61 00 00
+name: Aspect
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: Color_Mode
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 86 79 00 00
+name: +
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: Pointer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9B 64 00 00
+name: Help
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 87 78 00 00
+name: -
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: Volume_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: Volume_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Esc
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+# remote: Epson
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Hdmi_1
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 73 8C 00 00
+name: Hdmi_2
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 77 88 00 00
+name: Lan
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: Video
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: Pc
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9D 62 00 00
+name: Play
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5E A1 00 00
+name: Pause
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 5B A4 00 00
+name: Stop
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 59 A6 00 00
+name: VOL-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: VOL+
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+# remote: EB-Series
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Zoom+
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: Zoom-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+name: Vol+
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol-
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+name: src/Computer
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 94 6B 00 00
+name: src/HDMI
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 70 8F 00 00
+name: src/USB
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 76 89 00 00
+name: src/LAN
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 74 8B 00 00
+name: src/Search
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+# remote: EMP822H
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Source
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8C 73 00 00
+name: Help
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Esc
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 84 7B 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Vol_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: ColorMode
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8F 70 00 00
+name: Aspect
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 8A 75 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: A_V_Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: E_Zoom_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+name: E_Zoom_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 89 76 00 00
+# remote: EB-L260F
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2383 509 648 504 1227 504 648 528 624 1079 677 1054 651 529 624 529 624 529 623 529 623 530 621 532 620 534 618 536 617 77252 2374 536 619 535 1196 535 617 536 617 1114 617 1114 617 536 617 536 617 536 617 536 617 536 617 536 617 536 617 536 617
+name: Source
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2372 516 643 509 1220 511 642 534 594 1109 621 558 1171 1112 1222 1112 1195 1113 1193 539 615 538 615 538 615 538 615 538 615 73785 2369 541 617 537 1192 539 614 538 615 1116 615 538 1192 1117 1192 1117 1192 1117 1192 540 615 538 615 538 615 538 615 538 615
+name: Freeze
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2405 487 618 532 1199 532 620 533 620 1109 622 1110 1201 557 1200 532 1198 533 1196 537 616 537 616 537 616 537 616 537 616 74942 2374 538 617 536 1195 537 615 537 616 1115 616 1117 1194 538 1194 538 1194 538 1194 539 615 538 615 538 615 538 615 539 614
+name: Zoom_in
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2409 482 674 479 1198 531 621 532 621 1108 623 556 1174 557 596 556 596 556 622 531 1198 534 618 535 617 536 617 536 617 76690 2351 537 618 535 1195 536 616 536 617 1114 617 536 1195 537 617 536 617 537 616 536 1195 538 616 537 616 537 616 536 617 76686 2352 537 618 535 1195 537 615 537 616 1115 616 537 1194 538 615 537 616 537 616 536 1195 537 616 536 617 536 617 536 617
+name: Zoom_out
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2355 535 620 532 1224 529 623 530 623 1083 647 530 621 531 1196 536 617 536 616 536 1195 536 617 536 617 536 617 536 617 76664 2375 536 618 535 1195 536 616 536 617 1114 617 536 616 536 1195 537 617 536 617 536 1195 537 617 536 617 536 617 536 617
+name: Black_screen
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2384 505 649 525 1204 525 626 526 626 1082 648 1105 625 1108 1199 532 621 532 1199 533 620 533 620 533 620 533 620 533 620 75498 2377 533 621 532 1199 532 620 532 620 1111 619 1110 620 1112 1198 533 620 533 1198 533 620 533 620 533 620 533 620 533 620 75510 2377 533 622 532 1199 532 620 533 620 1111 620 1111 619 1112 1198 533 620 533 1198 533 620 533 620 533 620 533 620 533 620
+name: Splitscreen
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2382 531 625 528 1201 528 623 530 621 1109 620 533 619 534 1196 536 617 535 1196 536 617 536 617 536 617 535 618 535 618 76651 2375 535 619 534 1196 534 618 535 618 1112 618 535 618 535 1195 535 618 535 1196 535 618 535 618 535 618 535 618 535 618 76644 2375 535 619 533 1197 534 618 535 618 1113 617 535 618 535 1195 536 617 535 1196 536 617 535 618 535 618 535 617 535 617 76675 2351 536 618 534 1196 534 618 535 618 1113 618 535 618 535 1196 536 617 535 1196 536 617 536 617 535 618 536 617 535 617
+name: Home
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2384 503 652 498 1231 499 652 501 676 1051 653 525 627 1078 652 525 626 526 625 527 624 529 622 530 621 532 620 532 620 77219 2376 532 622 531 1199 532 619 533 620 1110 620 533 620 1110 620 533 620 533 620 533 620 533 620 533 620 533 620 533 619 77229 2377 533 621 531 1198 532 619 533 619 1110 620 533 620 1110 620 532 620 533 619 533 620 533 619 533 619 533 619 533 619
+name: Enter
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2354 559 623 529 1201 529 623 529 623 529 622 1108 621 532 619 535 617 1114 617 535 617 535 618 535 618 535 618 535 617 77221 2377 535 619 534 1196 534 618 535 618 535 617 1113 618 535 618 535 618 1113 618 535 617 536 616 536 617 535 617 536 617 77226 2375 536 618 534 1196 535 617 536 617 535 618 1113 617 535 617 535 618 1113 617 535 617 535 617 535 617 535 617 536 617 77226 2375 536 618 534 1196 534 618 536 617 535 618 1113 617 536 617 536 617 1113 617 536 616 535 618 536 617 536 617 535 618 77226 2375 536 618 534 1196 535 617 535 618 536 617 1113 617 536 617 535 618 1113 617 535 617 536 616 536 617 536 617 536 617
+name: Vol_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2384 530 650 501 1204 527 625 527 625 1106 623 529 622 531 620 533 1197 535 618 534 1197 535 619 535 618 534 619 535 618 76689 2353 535 619 534 1197 534 618 535 618 1113 618 535 618 535 618 535 1196 536 618 535 1196 536 617 535 618 535 618 535 618 76668 2377 535 619 534 1196 534 618 535 618 1113 617 535 618 535 618 534 1197 535 618 534 1197 535 618 535 618 535 618 535 618 76650 2376 535 619 533 1197 534 618 535 618 1112 618 534 618 535 618 535 1195 535 618 534 1196 535 618 535 617 535 617 535 618
+name: Vol_down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2383 508 647 526 1203 527 624 528 624 1083 646 1108 1199 532 1198 534 1197 536 617 535 1196 536 617 535 618 535 618 535 618 74923 2377 535 620 534 1197 535 617 535 618 1113 618 1114 1196 535 1197 536 1196 536 618 535 1196 536 618 536 617 535 618 536 617 74930 2375 536 618 534 1196 534 618 535 618 1113 617 1114 1196 535 1196 535 1196 536 617 535 1196 536 617 535 618 535 618 535 617
+name: Left
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2410 478 651 500 1228 500 650 501 650 525 626 526 1202 1081 648 527 624 528 1200 531 621 532 620 532 620 532 620 533 619 31833 2351 535 620 532 1197 532 619 533 619 533 619 533 1197 1111 619 533 619 533 1197 533 619 533 619 533 619 533 619 533 619 31834 2351 535 620 532 1198 532 619 533 619 533 619 533 1197 1111 619 533 619 533 1197 533 620 533 619 533 619 533 619 533 619
+name: Down
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2386 502 653 500 1229 525 651 500 626 526 625 526 1204 527 625 527 624 529 622 530 621 1109 620 532 620 533 1197 534 619 31839 2352 536 619 533 1197 532 619 533 619 533 619 533 1197 534 619 533 619 533 619 533 619 1111 619 533 619 533 1197 534 619 31845 2352 536 619 533 1197 532 620 533 619 533 620 533 1197 534 619 533 619 533 619 533 619 1111 619 533 619 533 1197 534 619 31843 2352 536 619 533 1197 533 618 533 620 533 619 533 1197 534 619 533 619 533 619 533 620 1111 619 534 618 533 1197 534 619
+name: Right
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2354 531 624 527 1202 528 624 529 651 501 651 1077 652 1077 652 526 625 526 625 527 624 528 623 530 621 532 620 533 619 32416 2351 535 620 532 1198 532 620 533 619 533 620 1111 619 1111 619 533 619 533 619 533 619 533 619 533 619 533 620 533 619 32421 2352 535 620 532 1198 532 620 533 619 533 620 1111 619 1111 619 533 619 533 619 533 620 533 619 533 619 533 620 533 619 32427 2352 535 620 532 1198 532 620 533 619 533 619 1111 620 1111 619 533 620 533 619 533 619 533 620 533 619 533 619 533 620
+name: Up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2354 532 623 529 1201 528 623 529 652 501 651 1076 654 525 627 526 626 526 625 527 624 1106 622 530 621 532 620 533 619 32421 2351 535 620 532 1198 532 619 533 619 533 619 1110 620 533 619 533 620 533 619 533 619 1111 619 533 620 533 619 533 619 32418 2352 535 620 532 1198 532 620 533 620 533 620 1111 620 533 620 533 619 533 620 533 620 1111 620 533 620 533 619 533 620
+# remote: EB-X12
+name: POWER
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4470 590 1638 588 1640 590 538 586 540 590 538 588 538 588 540 590 1638 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 534 590 538 586 540 590 538 586 540 590 1638 588 538 588 540 590 1638 586 1642 588 1638 592 1638 588 1640 590 536 590 1640 590 1638 588 538 592 40842 8902 4470 590 1638 588 1640 590 538 588 540 590 538 588 538 592 536 590 1638 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 536 588 538 588 540 590 538 588 540 590 1638 588 538 592 536 590 1638 586 1642 588 1638 592 1638 588 1640 590 536 590 1640 590 1638 588 538 592 40842 8902 4472 588 1640 590 1638 588 540 590 538 588 538 592 536 590 538 588 1640 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 536 590 538 588 540 590 538 588 1640 590 538 588 538 592 1636 588 1640 590 1638 588 1640 590 1638 588 540 590 1638 588 1640 590 538 588 40846 8930 4444 586 1640 590 1638 588 540 590 538 588 540 590 536 588 538 588 1640 590 1640 590 536 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 538 588 538 588 540 590 538 588 1640 590 538 588 538 592 1636 590 1640 590 1638 588 1640 590 1638 588 540 588 1638 588 1640 590 538 586
+name: UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4470 590 1638 588 1640 590 538 588 540 590 536 590 538 588 540 590 1638 588 1640 590 536 588 1640 590 536 588 1640 586 540 590 1638 588 540 590 538 588 538 588 540 590 538 586 1642 590 1638 586 540 590 1638 588 1640 590 1638 588 1640 590 1638 586 540 590 536 590 1640 590 536 590 40842 8904 4470 590 1638 588 1640 590 538 588 538 586 540 590 538 588 538 592 1638 588 1640 592 536 590 1638 588 540 590 1638 588 540 590 1638 588 538 590 536 590 538 588 540 590 536 590 1638 592 1636 590 538 588 1640 590 1638 588 1642 590 1638 588 1640 590 538 588 540 590 1638 588 538 588 40844 8904 4470 590 1638 588 1640 590 538 588 538 590 536 590 538 588 540 590 1638 588 1640 590 536 590 1640 590 536 590 1638 588 540 590 1638 588 540 590 538 588 538 588 540 590 538 588 1640 590 1640 586 540 590 1638 588 1640 590 1638 586 1642 588 1640 588 540 590 536 590 1638 592 536 590 40844 8902 4472 586 1642 588 1640 592 536 590 538 588 540 590 536 588 538 588 1640 590 1638 592 536 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 536 590 538 588 540 590 538 588 1640 590 1638 588 540 590 1638 588 1640 590 1638 588 1640 590 1638 588 540 590 536 588 1640 590 536 588
+name: DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4472 588 1640 592 1636 590 538 588 540 590 538 588 538 590 536 590 1638 588 1640 590 538 588 1640 590 538 586 1642 590 538 588 1640 590 536 590 538 588 1640 590 538 588 540 590 1638 588 1640 590 538 588 1640 590 1638 588 540 590 1638 588 1640 590 538 588 538 590 1638 588 538 592 40842 8902 4472 588 1640 590 1638 588 540 590 536 590 538 588 540 590 538 588 1640 590 1638 588 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 540 590 1638 588 538 590 536 590 1638 592 1638 588 538 588 1640 588 1640 590 536 590 1638 590 1638 588 538 592 536 588 1638 588 540 590 40842 8904 4470 590 1638 592 1638 588 538 588 540 590 538 588 540 590 538 588 1640 590 1638 586 540 590 1638 588 538 590 1638 588 538 592 1638 588 538 592 536 588 1638 592 536 590 538 588 1640 590 1638 588 540 590 1638 588 1640 590 538 588 1640 588 1640 590 536 588 538 586 1640 590 538 588
+name: LEFT
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4472 588 1640 590 1638 588 538 592 536 590 538 588 540 590 536 588 1640 586 1642 590 538 588 1640 590 538 588 1640 590 536 590 1638 588 540 590 1638 588 1640 590 538 586 538 592 1636 590 1640 590 536 590 1638 588 540 590 538 588 1640 590 1640 588 538 592 536 590 1642 584 540 590 40844 8902 4470 590 1640 586 1642 588 538 588 540 590 538 588 538 588 540 590 1638 586 1642 590 538 588 1640 590 536 588 1640 590 536 588 1640 586 540 590 1638 586 1642 588 538 588 540 590 1638 588 1640 590 536 588 1640 590 536 590 538 588 1640 590 1638 592 536 590 538 588 1640 590 538 588 40844 8904 4470 590 1638 588 1640 590 538 588 540 590 536 588 538 586 540 590 1638 588 1640 590 538 588 1640 590 538 588 1640 590 536 588 1640 590 536 590 1638 592 1636 590 538 588 540 590 1638 588 1640 590 538 588 1640 590 538 588 540 590 1638 588 1640 590 538 588 538 592 1636 588 538 586
+name: RIGHT
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4472 588 1640 590 1638 586 540 590 538 588 538 586 540 590 538 588 1640 590 1638 588 540 590 1638 588 540 588 1638 588 540 590 1638 588 538 592 1636 588 538 586 540 590 538 588 1640 590 1638 586 540 590 1638 586 540 590 1638 586 1642 590 1638 588 540 590 536 592 1638 590 536 590 40844 8900 4474 588 1640 590 1638 588 540 590 538 588 538 592 536 590 538 588 1640 590 1638 588 540 590 1638 588 540 590 1638 588 538 588 1640 590 538 588 1640 590 538 588 540 590 536 590 1638 588 1640 590 538 588 1642 588 538 588 1640 590 1638 588 1640 590 536 590 538 588 1640 590 538 588 40846 8900 4472 588 1642 588 1640 586 540 590 538 588 538 588 540 590 538 588 1640 590 1638 588 538 588 1640 590 538 586 1642 588 538 588 1640 590 538 588 1640 590 538 588 538 592 536 590 1638 588 1640 590 538 588 1640 590 538 588 1640 590 1638 588 1640 590 538 588 540 590 1638 588 538 592
+name: OK
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4472 590 1638 588 1640 590 538 588 540 590 538 588 538 592 536 590 1638 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 536 590 1640 590 536 588 1640 592 536 590 538 588 540 590 536 590 1640 590 536 590 1638 588 540 590 1640 586 1640 590 1640 588 1640 590 538 588 40844 8902 4472 588 1640 590 1638 586 538 586 540 590 538 588 540 590 536 590 1640 590 1638 588 538 592 1638 588 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 540 590 536 588 538 586 1640 590 538 588 1640 590 538 588 1640 590 1638 588 1640 590 1638 592 536 590 40844 8902 4470 590 1640 586 1642 590 538 588 540 590 536 590 538 588 540 590 1638 588 1640 590 538 588 1640 590 536 590 1638 588 540 590 1638 588 540 590 1638 588 540 592 1636 588 538 592 536 590 538 586 540 590 1638 588 538 590 1638 588 538 588 1640 590 1638 588 1640 590 1638 588 540 590 40844 8902 4470 590 1638 588 1640 590 538 588 540 590 536 590 538 588 540 590 1638 588 1640 590 538 588 1640 590 536 588 1640 590 536 588 1640 590 536 588 1640 586 540 590 1638 588 540 590 538 588 538 588 540 590 1638 588 540 588 1640 588 540 590 1638 588 1640 590 1638 588 1640 590 538 588
+name: SOURCES
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8898 4472 588 1640 590 1638 592 536 590 538 588 540 590 536 588 538 586 1642 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 1638 588 538 586 540 590 538 588 1640 590 1638 588 540 590 536 590 538 588 1640 590 1638 588 1640 590 538 588 540 590 1638 588 1640 590 1638 588 538 590 40842 8904 4472 590 1638 588 1640 590 538 588 538 590 536 588 538 588 540 590 1638 588 1640 590 536 590 1640 590 536 590 1640 586 540 590 1638 586 540 590 536 588 538 588 1640 590 1638 592 536 590 538 586 540 590 1638 588 1640 590 1638 588 538 592 536 590 1638 588 1640 590 1638 588 540 590 40844 8900 4474 590 1638 588 1640 590 536 588 538 588 540 590 538 586 540 590 1638 588 1640 590 538 588 1640 590 536 588 1642 588 536 590 1638 592 536 590 538 588 540 590 1638 588 1640 590 538 588 538 592 536 590 1638 592 1636 590 1640 590 536 590 538 588 1640 590 1638 588 1640 590 538 588
+name: VOL+
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8952 4418 592 1638 588 1640 590 536 588 538 588 540 590 536 590 538 588 1640 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 536 590 538 588 540 590 1638 588 1640 590 538 588 538 590 1638 588 1640 590 1638 588 1640 590 536 590 538 586 1640 590 1638 588 540 590 40842 8902 4472 588 1640 590 1638 586 540 590 536 590 538 588 540 590 538 588 1640 590 1638 588 540 590 1638 588 538 592 1638 588 538 588 1640 590 538 588 540 590 538 588 540 590 1638 588 1640 590 538 588 538 588 1640 590 1640 590 1638 588 1640 590 536 590 538 588 1640 590 1638 588 540 590
+name: VOL-
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8902 4470 588 1638 588 1640 590 538 588 538 590 536 588 538 588 540 590 1638 586 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 586 540 590 1638 588 1640 588 536 590 538 588 1640 588 538 586 1640 590 1638 592 536 590 538 588 1640 614 1614 588 540 590 40844 8902 4470 590 1638 588 1640 614 512 588 540 614 512 588 540 590 536 588 1640 614 1614 588 538 592 1638 612 512 592 1638 588 538 588 1642 588 538 588 1640 590 538 586 540 590 1638 586 1640 590 538 586 540 590 1638 588 540 590 1638 588 1640 590 538 588 538 592 1638 588 1640 590 536 588 40844 8902 4470 590 1640 590 1638 588 538 588 540 590 538 588 540 590 536 588 1640 590 1638 588 538 590 1638 588 538 592 1638 588 538 592 1638 588 538 588 1640 590 538 588 540 590 1638 588 1640 590 538 588 540 590 1638 588 540 590 1638 588 1640 590 538 588 538 588 1642 588 1640 590 538 588
+name: CHA+
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8902 4470 590 1638 588 1640 590 538 588 538 592 536 590 538 588 540 588 1638 588 1640 590 538 588 1640 590 538 588 1640 590 536 590 1640 590 536 590 538 588 1640 590 1638 588 540 590 538 588 540 590 536 588 1640 590 1638 588 538 588 540 590 1638 586 1642 590 1638 588 1640 590 538 588 40846 8902 4472 588 1640 590 1638 588 540 590 538 586 538 586 540 590 538 586 1642 588 1638 588 540 588 1638 588 540 590 1638 588 540 590 1638 588 540 592 534 588 1640 590 1640 586 538 590 536 590 538 588 540 590 1638 588 1640 590 538 588 540 590 1638 588 1640 590 1638 588 1640 590 538 588 40846 8902 4472 588 1642 588 1638 588 540 590 538 586 538 592 536 590 538 588 1640 590 1638 588 540 590 1638 588 540 590 1638 588 540 590 1638 588 538 592 536 590 1638 588 1640 592 534 588 540 590 538 588 540 590 1638 588 1640 590 538 588 538 590 1638 588 1640 590 1638 588 1640 590 538 588
+name: CHA-
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8900 4470 590 1638 588 1640 590 538 588 538 592 536 590 538 588 540 590 1638 588 1640 590 536 590 1640 590 536 590 1638 588 540 590 1638 588 540 590 1638 588 1640 590 1638 588 542 588 536 588 538 586 540 590 1638 586 540 590 538 588 538 592 1636 590 1640 590 1638 588 1640 590 536 590 40844 8904 4470 590 1638 588 1640 590 538 588 540 590 538 588 538 590 536 590 1638 588 1640 588 538 586 1642 588 538 586 1642 590 538 586 1640 590 538 586 1640 590 1638 588 1640 590 538 592 536 590 538 588 538 586 1640 590 538 588 540 588 538 588 1640 590 1638 588 1640 590 1638 588 540 590 40844 8904 4470 590 1638 588 1640 590 538 588 540 590 538 588 538 588 540 590 1640 586 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 538 588 1640 590 1638 588 1640 590 538 588 538 592 536 588 538 586 1640 590 538 586 540 590 536 588 1640 590 1638 588 1640 590 1638 588 538 590
+# remote: 2
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol_down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+# remote: EB-725Wi
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: FREEZE
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: HOME
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: UP
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: LEFT
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: DOWN
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: RIGHT
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: ENTER
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: VOL+
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: VOL-
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+# remote: EBX39
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 9A 65 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 85 7A 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B0 4F 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B2 4D 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B3 4C 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: B1 4E 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 98 67 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 99 66 00 00
+# remote: EB-X49
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9037 4359 639 1572 639 489 638 465 639 489 638 467 638 468 637 469 637 1554 636 1554 698 1514 675 472 637 489 636 490 637 468 637 468 637 467 638 469 636 490 636 469 637 490 636 1534 636 1575 636 1576 634 1574 637 1574 637 1574 637 1554 675 1536 637 489 637 469 635 469 637 469 636 44209 9146 4304 634 1573 638 1573 638 509 639 467 638 489 637 467 639 489 637 1553 638 1574 637 510 636 1533 636 510 637 1554 637 489 637 1553 637 489 637 468 636 470 636 490 637 467 637 1554 636 510 638 467 638 1554 636 1552 638 1553 675 1538 635 1574 676 451 636 1555 635 1576 636 489 637 40971 9087 4321 639 1573 637 489 637 467 637 490 636 468 638 488 638 489 638 1532 637 1575 635 1577 635 509 638 468 637 468 637 467 639 467 636 469 636 469 636 489 637 489 637 469 636 1555 635 1575 636 1575 635 1576 635 1576 636 1574 637 1575 636 1577 633 492 635 491 635 491 636 492 632 44212 9146 4321 639 1574 636 1574 638 489 636 490 636 469 637 468 637 468 636 1555 636 1575 636 490 636 1553 638 490 635 1555 636 490 635 1556 635 489 636 470 634 491 636 469 636 491 635 1556 635 511 636 468 638 1533 636 1575 636 1575 636 1575 635 1575 636 491 635 1556 635 1576 636 490 636 40925 9137 4304 633 1575 637 509 637 470 635 469 637 490 634 471 635 491 636 1534 635 1575 637 1574 637 490 636 489 639 467 637 489 638 468 637 470 635 490 636 470 635 490 636 469 636 1576 636 1553 637 1575 636 1577 635 1574 636 1575 636 1554 636 1578 634 490 635 469 636 491 633 493 636
+name: Freeze
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9039 4341 636 1573 638 485 641 486 641 468 637 487 640 466 639 466 640 1551 639 1552 676 1536 676 471 639 467 638 466 640 464 641 488 639 467 638 488 637 466 640 488 639 467 639 1531 676 1535 640 1573 676 1535 639 1573 638 1552 639 1573 638 1552 638 508 639 488 638 467 639 467 638 44215 9141 4328 637 1552 639 1571 640 509 638 487 640 466 639 465 640 466 639 1552 638 1552 638 489 637 1551 677 472 638 1551 640 510 636 1553 638 488 637 488 639 1552 639 487 639 467 638 1552 640 487 638 487 639 1553 637 1553 675 473 637 1531 675 1536 638 488 638 1551 639 1573 639 488 638 40906 9140 4321 639 1573 638 488 637 488 639 466 639 466 639 469 636 468 638 1553 638 1573 638 1572 639 509 638 467 639 467 638 488 639 488 638 468 637 468 637 468 638 469 636 489 637 1553 637 1574 638 1574 638 1574 637 1574 638 1573 638 1594 638 1573 639 488 638 488 638 469 637 489 638 44192 9147 4321 639 1573 638 1574 637 489 638 468 636 468 638 487 639 488 638 1552 639 1593 639 488 638 1554 674 473 637 1552 638 510 638 1532 638 488 638 467 639 1552 639 510 637 489 637 1554 638 488 639 466 639 1553 638 1573 639 487 638 1555 636 1573 638 488 639 1554 636 1575 637 488 639 40975 9091 4321 640 1572 639 487 639 448 637 488 638 488 638 489 638 466 639 1574 638 1573 637 1553 675 451 637 488 639 466 639 467 638 489 637 467 639 468 637 488 638 468 638 488 638 1532 676 1536 676 1536 677 1535 676 1535 638 1573 638 1574 637 1553 638 489 637 490 637 467 638 468 637
+name: Menu
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9097 4361 641 1594 638 485 641 463 643 465 641 466 640 486 642 466 639 1551 641 1572 640 1572 640 506 642 465 641 486 641 465 641 485 641 485 642 486 641 465 641 486 641 486 641 1551 640 1573 639 1592 641 1572 640 1572 640 1572 640 1551 676 1557 640 485 641 487 640 466 640 465 641 44235 9141 4329 638 1573 640 1551 676 471 640 486 641 488 639 487 640 465 640 1551 641 1571 641 508 640 1551 640 507 640 1553 638 487 640 1551 640 486 641 487 639 1551 641 507 641 1551 640 1572 640 486 641 487 639 1552 639 1573 639 487 640 1573 639 487 639 486 641 1551 640 1573 639 487 639 40987 9090 4347 642 1571 641 485 641 466 640 466 640 466 640 487 640 487 640 1551 640 1572 640 1572 640 507 640 467 639 466 640 465 641 467 639 487 640 488 638 486 641 468 637 467 639 1550 678 1537 676 1536 676 1534 679 1535 639 1572 640 1573 676 1536 677 469 641 465 641 466 639 486 640 44256 9145 4322 640 1573 639 1574 639 505 641 465 641 465 641 484 641 466 640 1554 639 1572 639 508 639 1552 639 507 640 1551 640 487 639 1573 639 488 639 487 640 1552 638 509 639 1551 640 1573 639 487 639 487 640 1552 639 1572 640 508 640 1573 640 488 638 466 639 1553 638 1554 674 452 638 41025 9096 4330 637 1572 640 507 640 486 640 466 640 464 642 466 640 488 639 1550 642 1592 641 1550 641 507 640 465 641 464 642 487 640 463 642 465 641 467 639 487 639 486 641 466 640 1551 640 1571 641 1571 641 1572 640 1572 640 1572 640 1572 641 1573 639 487 639 465 641 487 640 464 642
+name: ?
+type: parsed
+protocol: NECext
+address: 81 03 00 00
+command: F0 0F 00 00
+name: Ok
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8927 4461 566 1646 566 559 569 539 567 560 566 559 569 538 568 540 567 1624 568 1624 668 1546 667 479 568 558 569 559 567 559 569 537 569 539 567 559 568 558 569 538 568 559 623 1569 568 1645 622 1570 667 1545 660 1553 667 1544 668 1547 667 1544 668 479 623 505 568 537 623 504 622 44259 9056 4402 620 1591 568 1645 568 581 567 539 621 506 622 483 568 559 623 1549 666 1546 667 480 622 1570 622 505 567 1605 667 459 622 1570 667 482 621 1570 621 506 622 1570 622 505 622 484 622 504 623 505 622 1571 622 525 622 1571 622 526 621 1568 624 1591 622 1591 622 1591 622 505 622 40948 9051 4402 621 1590 622 505 623 503 623 505 622 483 623 484 623 485 621 1570 622 1591 621 1571 621 526 623 483 622 483 623 483 623 484 622 504 624 483 623 504 623 506 621 482 623 1570 621 1570 622 1590 622 1571 621 1590 622 1591 622 1590 623 1588 624 504 624 505 622 483 623 503 624 44285 9007 4420 623 1590 624 1591 621 525 623 504 623 484 622 483 623 484 622 1568 624 1591 621 505 622 1569 624 504 622 1569 623 525 622 1570 622 505 622 1569 623 503 625 1548 623 505 622 483 623 503 624 504 623 1570 622 503 624 1570 621 505 622 1569 660 1553 622 1590 623 1589 624 503 624 40963 8962 4380 663 1539 664 458 621 503 619 501 622 479 622 479 622 479 622 1560 621 1583 620 1582 620 522 621 480 621 480 621 480 621 481 619 502 620 481 620 480 621 501 621 480 621 1562 619 1583 620 1582 620 1561 621 1583 620 1583 620 1561 620 1583 619 522 621 480 621 502 621 481 620
+name: Left
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8923 4460 619 1591 621 505 621 484 621 505 622 484 621 485 620 486 620 1570 620 1592 619 1591 621 505 621 484 621 505 621 505 622 483 622 506 621 484 621 484 621 488 617 485 620 1570 667 1545 666 1546 666 1544 667 1547 665 1546 621 1590 667 1545 666 480 622 506 620 485 621 485 620 44148 8935 4458 620 1583 619 1585 618 504 618 483 617 483 618 483 618 483 617 1564 618 1584 618 523 620 1543 618 524 619 1542 618 525 617 1565 617 503 618 1563 619 1563 619 524 618 503 619 1564 618 1585 617 505 617 1565 616 504 618 504 617 1564 618 1586 617 503 618 483 619 1542 618 525 618 40823 8883 4460 618 1584 619 502 620 481 620 480 621 503 618 504 619 483 618 1564 618 1584 618 1585 618 523 619 483 618 482 619 504 617 505 617 483 619 504 618 483 618 481 620 482 619 1563 619 1584 618 1584 619 1564 662 1540 663 1540 618 1585 618 1584 618 503 619 484 617 482 619 503 619 44083 8928 4459 620 1585 617 1585 617 504 618 504 618 483 618 504 618 484 617 1584 619 1563 618 524 619 1542 619 505 617 1563 619 504 618 1564 617 504 618 1563 619 1585 618 524 618 482 619 1564 618 1585 618 504 617 1565 617 525 618 483 618 1564 618 1563 618 525 618 504 618 1564 617 504 618 40926 8943 4299 617 1565 617 524 619 482 618 482 619 482 618 504 619 483 618 1563 618 1585 617 1563 619 504 617 483 619 481 619 504 618 483 617 483 618 483 617 484 617 504 618 483 617 1564 618 1584 618 1564 618 1584 618 1564 663 1540 618 1584 663 1540 662 479 618 504 618 503 619 483 617
+# remote: EB-E20
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9005 4488 602 1656 601 527 603 529 602 529 601 528 602 528 602 530 601 1657 601 1656 602 1656 601 528 602 530 601 529 601 531 600 528 603 528 602 1656 602 528 602 528 602 1655 603 1656 601 1657 600 1656 601 1656 602 529 601 1654 603 1656 601 529 601 529 601 529 601 529 601 529 601 44004 9007 4489 602 1656 602 1656 602 527 603 529 601 528 602 529 601 528 602 1656 602 1656 602 529 601 1655 603 529 601 1655 603 528 602 1656 602 528 602 529 601 530 600 529 601 530 600 1657 601 528 602 531 599 1655 603 1656 601 1657 600 1656 602 1654 603 529 601 1656 602 1654 603 527 603 40621 9006 4490 600 1655 577 553 577 554 576 554 576 553 577 554 576 553 577 1681 576 1680 577 1681 576 554 576 554 577 555 575 555 575 555 575 554 576 1682 576 553 577 553 577 1680 577 1683 575 1683 574 1682 575 1683 575 555 575 1681 577 1682 601 529 576 554 576 554 576 553 578 554 576 44033 9008 4487 577 1681 576 1680 603 527 578 553 577 554 602 529 602 529 576 1681 602 1655 577 553 577 1682 576 554 576 1683 575 555 575 1681 576 554 576 555 576 554 576 554 577 555 575 1682 602 529 601 529 601 1655 603 1655 602 1656 601 1655 602 1655 602 528 602 1659 599 1655 603 526 603 40623 9006 4487 577 1683 574 553 577 554 576 554 576 555 575 554 576 555 575 1680 578 1681 577 1681 576 553 577 554 576 554 577 555 575 554 576 556 574 1680 578 552 578 555 575 1683 574 1680 603 1654 603 1655 602 1654 603 529 575 1680 603 1655 602 527 577 554 576 555 575 553 577 553 577 44023 9008 4487 577 1680 578 1711 546 553 577 552 579 553 577 553 577 554 577 1680 578 1678 579 552 578 1682 576 552 578 1681 577 554 576 1680 578 554 576 553 577 553 577 553 577 553 577 1680 577 554 576 553 577 1680 577 1680 577 1683 574 1679 578 1680 577 552 578 1682 575 1679 604 528 576 40646 9006 4489 602 1654 603 529 601 527 603 527 603 529 602 558 572 529 601 1655 602 1655 602 1658 599 528 602 528 602 528 602 528 602 529 601 528 602 1655 602 529 601 528 602 1655 603 1655 603 1654 603 1656 601 1657 600 530 600 1656 601 1656 601 529 601 529 602 530 600 529 601 530 600 43999 9005 4489 600 1657 600 1657 600 530 600 531 599 531 599 531 600 530 600 1658 599 1656 601 530 600 1658 599 532 598 1658 600 531 599 1657 601 530 600 531 599 531 599 531 599 532 598 1658 599 532 598 531 599 1658 599 1658 599 1659 598 1660 597 1659 598 532 598 1659 598 1659 598 532 597
+name: Zoom+
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4489 601 1655 602 527 603 528 602 527 603 529 601 528 602 528 602 1656 602 1656 601 1656 602 527 578 555 575 554 577 553 578 554 577 555 576 1683 602 527 604 528 603 1654 604 1655 603 1654 604 1654 578 1681 577 552 579 1680 578 1681 577 552 579 552 579 553 578 553 578 552 578 44026 9006 4488 577 1680 577 1679 578 552 578 552 578 553 577 552 578 553 577 1679 578 1680 577 551 579 1681 577 553 577 1680 577 552 578 1678 579 552 578 553 577 552 578 552 578 1680 577 553 577 552 578 552 578 1679 578 1679 578 1679 578 1680 577 553 577 1680 578 1678 579 1679 578 552 578 40645 9008 4486 578 1680 602 527 578 555 575 552 578 553 577 554 576 554 576 1680 603 1655 602 1656 601 527 602 528 603 528 602 527 603 527 603 528 602 1656 602 527 603 531 600 1655 602 1653 604 1654 603 1655 602 1655 602 526 604 1658 600 1654 603 527 577 555 575 553 577 553 577 553 577 44024 9007 4487 578 1680 577 1680 577 553 577 553 577 553 577 553 577 553 577 1681 576 1679 578 553 577 1680 578 552 578 1680 577 552 578 1680 577 552 578 554 576 552 578 552 578 1680 577 553 577 554 576 552 578 1680 578 1679 578 1681 576 1680 577 554 576 1680 577 1680 577 1680 577 551 579 40637 9005 4488 576 1680 577 552 578 553 577 553 577 552 578 553 577 553 577 1681 576 1680 577 1679 578 552 578 552 578 554 576 553 577 553 577 553 577 1680 577 553 577 552 578 1679 578 1679 578 1679 578 1679 578 1681 576 553 577 1680 577 1679 578 552 578 553 577 554 576 552 578 553 577 44023 9005 4488 577 1680 577 1680 577 552 578 553 577 554 576 553 577 553 577 1680 577 1678 579 553 577 1680 577 554 576 1680 577 551 579 1679 578 553 577 552 578 554 576 553 577 1679 578 553 577 552 578 554 576 1680 577 1680 577 1680 577 1680 577 553 577 1680 577 1681 576 1680 577 553 577 40640 9003 4487 603 1654 603 527 577 553 577 554 576 553 577 554 576 553 577 1680 603 1655 602 1654 603 527 577 555 601 529 601 528 602 528 603 527 603 1655 603 526 604 527 603 1654 604 1654 603 1654 603 1655 602 1654 603 528 602 1656 601 1654 603 527 603 528 602 526 604 528 602 528 602 43991 9006 4489 574 1680 577 1680 577 554 576 555 575 553 577 554 576 553 577 1681 576 1680 576 553 577 1680 602 529 575 1680 602 528 576 1680 603 529 575 554 576 554 576 557 573 1680 602 529 575 553 577 553 577 1681 576 1679 578 1681 576 1681 576 554 576 1682 575 1681 576 1681 576 553 577 40633 9007 4486 603 1653 604 528 602 529 601 528 602 528 602 529 601 528 602 1654 603 1653 604 1655 602 527 603 529 601 528 602 528 602 528 602 527 603 1654 603 528 576 553 577 1682 600 1653 603 1655 576 1680 577 1679 578 555 575 1682 575 1680 577 553 577 555 575 553 577 552 578 552 578 44012 9001 4486 603 1655 601 1654 603 526 604 528 602 528 602 528 602 528 602 1655 602 1654 603 527 602 1655 602 527 602 1655 602 527 602 1654 603 528 602 527 603 527 603 526 604 1653 604 527 603 530 600 528 602 1655 602 1654 603 1652 604 1654 602 527 602 1653 604 1654 603 1654 602 527 602
+name: Freeze
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9001 4490 596 1661 571 560 570 559 571 558 572 558 572 560 570 559 571 1685 572 1686 571 1685 572 558 572 558 572 559 571 559 571 559 571 559 571 1687 571 559 571 558 572 1687 571 1685 572 1686 571 1686 571 1685 572 559 571 1685 572 1685 572 558 572 559 571 560 570 559 571 558 572 44023 9005 4489 600 1657 600 1657 600 530 600 530 600 530 600 530 600 531 599 1657 600 1656 601 530 600 1657 600 530 600 1657 600 529 601 1657 600 530 600 531 599 1657 600 531 599 530 600 1656 601 530 600 528 602 1657 600 1656 601 530 600 1657 600 1657 600 529 601 1655 602 1656 601 528 602 40616 9005 4489 601 1656 601 530 600 528 602 529 601 528 602 528 602 528 602 1656 602 1654 603 1656 601 529 601 529 601 529 601 530 600 531 599 531 599 1656 601 529 601 530 600 1657 600 1657 600 1657 600 1656 601 1659 597 530 600 1658 599 1659 597 532 598 534 595 533 572 558 572 558 572 44018 9001 4488 570 1685 572 1686 570 559 571 560 547 582 548 583 547 583 547 1712 568 1686 571 560 569 1687 571 560 570 1687 570 560 570 1687 570 560 547 582 570 1687 570 559 571 560 570 1688 570 560 569 560 570 1687 570 1685 572 560 570 1687 570 1686 570 561 569 1686 571 1686 570 559 570 40639 9002 4490 571 1684 572 559 571 559 571 559 571 559 571 559 571 559 571 1686 571 1686 570 1685 571 559 571 559 571 559 571 559 571 559 571 560 570 1687 595 533 572 559 571 1685 597 1659 598 1660 596 1658 599 1658 599 532 598 1660 597 1658 599 531 599 532 597 531 599 532 598 533 597 43989 9004 4488 601 1655 602 1657 600 529 601 529 601 530 600 530 600 529 601 1656 601 1657 599 529 601 1655 602 529 601 1657 600 528 602 1656 601 529 601 528 602 1656 601 528 602 529 601 1654 603 528 602 528 602 1656 601 1655 601 528 602 1655 602 1654 603 529 601 1656 601 1657 600 527 602 40607 9001 4488 601 1654 603 529 601 529 601 528 602 529 601 529 601 528 602 1654 603 1654 603 1655 602 528 602 527 603 530 600 527 603 529 601 528 602 1655 602 529 601 527 603 1654 603 1654 602 1654 603 1657 600 1653 603 527 602 1653 604 1655 601 529 601 528 602 528 602 529 601 527 602 43983 9001 4486 602 1654 602 1656 600 527 602 528 602 530 600 529 601 528 602 1654 603 1656 600 527 602 1655 602 528 601 1655 602 528 602 1656 601 528 602 528 602 1656 601 528 602 530 600 1655 602 530 600 527 603 1655 602 1656 601 528 601 1655 602 1655 601 528 602 1655 602 1654 602 527 603 40607 9000 4487 602 1654 602 527 602 528 602 529 601 528 602 528 602 528 602 1654 602 1655 601 1655 602 528 601 529 601 530 600 527 603 527 603 528 602 1655 602 527 603 528 602 1654 603 1656 601 1656 601 1654 603 1654 603 526 603 1654 603 1654 603 529 601 528 602 528 602 529 601 527 602 43984 9003 4488 601 1656 601 1655 602 528 602 530 600 528 602 530 600 528 602 1656 601 1654 602 529 601 1655 602 528 601 1657 600 530 600 1656 601 529 601 529 601 1656 601 531 599 529 601 1656 601 529 601 529 601 1656 601 1658 599 530 600 1658 599 1657 599 531 599 1658 599 1660 596 532 572
+name: Src_usb
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9005 4489 602 1654 603 527 603 528 602 529 601 527 603 528 602 530 600 1654 604 1655 602 1656 601 527 603 528 602 528 603 527 603 529 601 528 602 1656 602 529 601 528 602 1655 603 1654 603 1654 603 1654 603 1654 603 526 604 1655 603 1654 603 527 603 527 603 527 603 529 601 529 601 44025 8976 4486 604 1655 602 1654 603 527 577 554 576 554 576 554 576 553 577 1681 602 1655 602 528 576 1680 603 528 576 1681 602 527 577 1680 603 526 604 528 602 1657 600 1655 602 526 604 1655 602 1654 603 1653 604 527 603 1655 602 526 604 527 603 1654 603 527 603 526 604 528 602 1655 603 40604 9005 4486 577 1680 576 551 579 552 578 552 578 554 576 553 577 551 579 1679 578 1678 579 1678 579 553 577 552 578 552 578 553 577 552 578 553 577 1680 577 552 578 553 577 1679 578 1678 579 1680 577 1679 578 1680 577 552 578 1679 578 1679 578 552 578 553 577 552 578 553 577 552 578 44016 9006 4488 576 1680 577 1679 578 551 579 552 578 551 579 552 578 553 577 1678 579 1679 578 553 577 1679 578 552 578 1678 579 551 579 1678 579 553 577 552 578 1678 579 1678 578 551 579 1679 578 1678 578 1678 578 552 577 1678 579 552 578 552 578 1680 577 552 578 552 578 552 578 1680 578 40628 9004 4486 603 1653 604 526 604 528 602 527 603 528 602 526 604 527 603 1653 604 1654 603 1654 603 527 603 526 604 526 604 526 604 527 603 528 602 1653 604 526 604 527 603 1656 601 1652 605 1653 604 1653 604 1654 603 526 604 1654 603 1653 604 527 603 527 603 527 603 527 603 526 604 43988 9006 4485 578 1681 576 1680 602 526 578 553 577 557 573 553 577 553 577 1681 602 1655 602 527 577 1682 601 528 602 1655 602 528 602 1655 602 527 602 529 575 1679 604 1656 601 526 604 1655 602 1654 603 1653 603 531 599 1655 602 530 599 528 577 1680 603 527 577 555 575 553 577 1681 603 40604 9003 4488 602 1654 603 528 602 527 603 527 603 527 603 529 601 528 602 1655 602 1654 603 1655 601 527 603 528 602 527 603 529 601 529 601 527 603 1655 602 527 603 529 601 1653 604 1653 603 1656 601 1654 602 1656 601 528 602 1654 603 1654 602 528 602 528 602 528 602 528 602 529 601 43988 9002 4487 601 1656 601 1656 600 529 601 530 600 531 599 530 600 529 601 1656 601 1656 601 529 601 1657 600 530 600 1656 601 531 599 1657 600 530 600 531 599 1658 599 1657 599 531 599 1659 598 1658 599 1658 598 533 597 1660 597 533 572 558 572 1686 571 558 572 559 571 559 571 1686 572
+# remote: EB-L510U
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 95 6A 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 93 6C 00 00
+# remote: EB-595WI
+name: POWER
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+name: Freeze
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 92 6D 00 00
+name: Zoom
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 88 77 00 00
+# remote: EB-450
+name: Power
+type: parsed
+protocol: NECext
+address: 83 55 00 00
+command: 90 6F 00 00
+# remote: EB-760wi
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2278 610 546 612 1124 610 572 612 544 1192 544 1190 546 612 544 612 544 612 544 612 544 586 572 612 544 612 546 614 544
+# remote: projector Power Only
+name: Power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 8811 4222 530 1580 531 1579 531 507 531 507 531 507 531 508 531 508 530 1582 528 1583 527 535 503 1608 502 536 501 1609 501 537 501 1610 500 538 500 1611 499 538 500 539 500 538 500 1611 500 539 499 538 500 1611 499 539 499 1611 499 1611 500 1611 499 539 499 1611 500 1611 500 539 499 35437 8784 4252 500 1611 500 1612 500 539 500 539 500 539 500 539 500 539 500 1611 500 1612 499 539 500 1612 500 539 500 1612 499 539 500 1612 500 539 500 1612 499 539 500 539 500 539 499 1612 499 540 499 539 500 1612 499 539 500 1612 499 1613 499 1612 499 539 500 1612 500 1612 500 539 500

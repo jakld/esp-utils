@@ -1,0 +1,5059 @@
+# remote: MKJ39170828 Service
+name: In_start
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FB 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: P-only
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FE 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Arc
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 79 00 00 00
+name: Psm
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4D 00 00 00
+name: P-check
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FC 00 00 00
+name: Check-s
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FD 00 00 00
+name: Ssm
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 52 00 00 00
+name: Pip
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 60 00 00 00
+name: Text
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: Cap
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Mpx
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0A 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Still
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 65 00 00 00
+name: Hdmi_hot
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: A6 00 00 00
+name: Usb_hot
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: EE 00 00 00
+name: Pip_pr-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Pip_pr+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Swap
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Pip_input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Simplink
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7E 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Tilt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F9 00 00 00
+name: Eye
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 95 00 00 00
+name: Previous
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B2 00 00 00
+name: Next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B3 00 00 00
+name: B-tooth
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1F 00 00 00
+name: Adj
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FF 00 00 00
+name: Xstudio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Rgb
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: D5 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: D6 00 00 00
+name: Av1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5A 00 00 00
+name: Av2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: D0 00 00 00
+name: Av3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: D1 00 00 00
+name: Comp1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BF 00 00 00
+name: Comp2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: D4 00 00 00
+name: Hdmi1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: CE 00 00 00
+name: Hdmi2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: CC 00 00 00
+name: Hdmi3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: E9 00 00 00
+name: Hdmi4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: DA 00 00 00
+name: In_stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FA 00 00 00
+# remote: 32LF650V
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Q.menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Help
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7A 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Q.view
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: 3d
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: DC 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Recent
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B5 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: My_apps
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 42 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Live_menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 9E 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Text
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: T.opt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 21 00 00 00
+name: App/*
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 9F 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Rewind
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Forward
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Rec/*
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BD 00 00 00
+name: Subtitle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Ad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Tv/rad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+# remote: 32LW4500
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Energy_saving
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 95 00 00 00
+name: Av_mode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 30 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 53 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Q_view
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: 3D
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Q_menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Red_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Text
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: T_opt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 21 00 00 00
+name: Subtitle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Fast_ba
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Fast_fo
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Simplink
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7E 00 00 00
+name: Ratio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 79 00 00 00
+name: Ad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+# remote: AKB72914048
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Energy_saving
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 95 00 00 00
+name: Av_mode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 30 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Tv/rad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 53 00 00 00
+name: Q.view
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: 3d
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: DC 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Q.menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Text
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: T.opt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 21 00 00 00
+name: Subtitle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Backward
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Forward
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Simplink
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7E 00 00 00
+name: Ratio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 79 00 00 00
+name: Ad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+# remote: 24LJ4840
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: TV
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0F 00 00 00
+name: Caption
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Ratio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 79 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Flashback
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Picture
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4D 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Sound
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 52 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Q Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: SAP
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0E 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Rewind
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Fast Forward
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+# remote: 75UJ6470
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Caption
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Help
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7A 00 00 00
+name: Search
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 78 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0F 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: Flashbk
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Amazon
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Live_zoom
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AF 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: SAP_astrx
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0E 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Bkwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Fwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+# remote: AKB74915305
+name: POWER
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Mouse
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Captions
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Help
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7A 00 00 00
+name: Search
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 78 00 00 00
+name: TV
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0F 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: Flashback
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: VOL Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: VOL DWN
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Chan Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Chan Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: FAV
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Recent
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B5 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Live Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 9E 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Live Zoom
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AF 00 00 00
+name: UP
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: DOWN
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: LEFT
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: RIGHT
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: OK
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: SAP
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0E 00 00 00
+name: STOP
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: REWIND
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: PLAY
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: FAST FORWARD
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+# remote: AKB75375608
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: TV/Rad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Live Zoom
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AF 00 00 00
+name: Subtitle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 53 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Vol+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Search
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 78 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: CH+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: CH-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Amazon
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: OK
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Text
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: T.Opt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 21 00 00 00
+name: AD
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Rec/*
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BD 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Rwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Fwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red (1 dot)
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green (2 dots)
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow (3 dots)
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue (4 dots)
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+# remote: AKB75675311
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Search
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 78 00 00 00
+name: Subtitle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 53 00 00 00
+name: 3points
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 96 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Ad
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Prime
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Teletext
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: T_opt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 21 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Movies
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 81 00 00 00
+name: Rec
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BD 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Rwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Ffd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red_1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green_2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow_3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue_4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Tv_radio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+# remote: TV AKB75375604
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0F 00 00 00
+name: Cc
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 39 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Search
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Q.view
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Amazon
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Live_zoom
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AF 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Sap/*
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 91 00 00 00
+name: Rec/*
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BD 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: <<_rwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: >>_ff
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+# remote: AKB72915206
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Energy_saving
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 95 00 00 00
+name: Av_mode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 30 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0F 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: -
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: Flashbk
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+name: Ratio
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 79 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Q_menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Simplink
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7E 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B1 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Rew
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Fwd
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+# remote: AKB69680401
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Av_mode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 30 00 00 00
+name: Energy
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 95 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: _
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+name: Flashback
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1A 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Chann_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Chann_down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Return
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green_stop
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yell_play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue_pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Q_menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: Reverse
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8F 00 00 00
+name: Forward
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 8E 00 00 00
+name: Simplink
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7E 00 00 00
+name: Mark_fav
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 1E 00 00 00
+# remote: AKB75855501
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Prime_video
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Movies
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 81 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Resume
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Ch_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 4C 00 00 00
+# remote: AKB76043102
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Guide/d_
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Prime_Video
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Disney_Plus
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 31 00 00 00
+name: LG_Channels
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 48 00 00 00
+name: Sling
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 6F 00 00 00
+# remote: 43NANO779PA
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 53 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Eingangsquelle
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Setup
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Red_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 72 00 00 00
+name: Green_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Blue_button
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Prime_video
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Disney_plus
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 31 00 00 00
+name: Rakuten_tv
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 49 00 00 00
+# remote: MR21GC Magic Remote
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Ch_next
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 34 00 00 00
+name: Ch_prev
+type: parsed
+protocol: SIRC20
+address: 10 01 00 00
+command: 33 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Settings
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9100 4401 685 475 658 475 657 1609 657 478 654 480 653 480 654 480 654 480 654 1615 653 1615 653 480 654 1615 653 1615 653 1615 653 1615 653 1615 652 1615 653 1615 653 481 652 481 653 481 652 481 653 1615 653 481 653 481 653 481 652 1615 653 1615 653 1615 653 1616 652 481 653 1615 653 39937 9097 2166 653
+name: Red
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9096 4404 683 477 657 476 657 1611 655 478 654 481 652 482 651 482 651 482 652 1616 652 1616 652 483 651 1616 652 1617 651 1617 651 1617 651 1617 651 483 650 1618 650 483 651 483 650 1617 651 1618 650 1618 650 484 650 1618 650 484 650 1641 627 1641 627 507 627 507 627 507 627 1642 626 39938 9096 2169 650
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 71 00 00 00
+name: Yellow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 63 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9117 4381 682 477 656 478 655 1612 654 481 651 508 625 509 625 509 624 509 625 1643 625 1643 625 509 625 1643 625 1643 625 1643 625 1643 625 1643 625 1643 625 1643 625 1643 625 509 625 509 625 509 625 509 624 509 625 510 624 509 625 510 624 1644 623 1644 624 1644 624 1644 624 1644 624 39940 9092 2197 624
+name: Right
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9119 4379 683 477 656 477 656 1611 656 479 653 482 651 484 649 484 650 484 649 1618 650 1618 650 507 627 1641 626 1642 626 1642 626 1642 626 1642 626 508 626 1642 626 1642 626 508 626 508 626 508 626 508 626 508 626 1642 626 508 626 508 625 1643 625 1642 626 1642 626 1643 625 1643 625 39940 9093 2196 625
+name: Ok
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9120 4379 683 476 657 477 655 1612 654 480 652 483 651 484 650 484 650 484 650 1618 649 1642 626 485 649 1642 626 1642 626 1642 626 1642 626 1642 626 507 627 507 627 1642 626 508 625 508 626 508 626 1643 625 508 626 1643 625 1643 625 508 626 1643 625 1643 625 1643 625 508 625 1643 625
+name: Netflix
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9119 4379 684 476 657 477 655 1611 655 480 653 483 650 484 649 484 650 484 650 1642 626 1619 649 508 626 1642 626 1642 626 1642 626 1642 626 1642 626 508 626 1642 626 1642 626 508 626 1642 625 508 626 1642 626 508 626 1643 625 509 625 509 625 1643 625 509 625 1643 625 509 625 1643 625
+name: Prime
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9121 4379 683 476 657 476 657 1611 656 479 653 482 651 482 652 483 651 482 652 1617 651 1617 651 483 651 1617 651 1617 651 1617 651 1617 650 1617 651 484 650 483 651 1619 648 1619 649 1618 650 507 627 1641 627 507 627 1641 627 1641 626 507 627 507 627 507 627 1641 627 507 627 1642 626 39939 9094 2172 648
+name: Disney+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 31 00 00 00
+name: Lg_channels
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 48 00 00 00
+name: 1
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9097 4402 684 475 659 475 658 1609 657 477 655 480 653 480 653 480 654 480 654 1615 653 1615 653 481 653 1615 653 1615 653 1615 653 1615 653 1615 653 1615 653 481 652 481 653 481 653 1616 652 482 652 482 651 482 652 483 650 1616 652 1617 651 1617 651 505 629 1618 650 1617 650 1640 628 39937 9097 2166 653
+name: 2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9097 4403 684 475 659 475 658 1610 656 478 654 480 653 480 653 480 654 480 654 1614 654 1615 653 481 653 1615 653 1615 653 1615 653 1615 653 1615 652 481 653 1615 653 481 652 481 653 1615 653 481 653 481 652 482 652 1616 652 482 652 1616 651 1616 652 482 651 1616 652 1616 652 1617 651 39937 9097 2167 653
+name: 3
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9121 4379 684 476 657 477 655 1611 655 480 653 482 651 483 651 483 651 483 650 1618 650 1617 651 484 649 1617 651 1617 651 1618 650 1618 650 1641 627 1619 649 1641 626 507 627 507 627 1641 627 507 626 507 627 507 627 507 627 507 626 1642 626 1642 626 508 626 1642 626 1642 626 1642 626 39939 9093 2195 625
+name: 4
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9120 4379 684 476 656 477 655 1612 654 481 651 507 626 507 627 507 627 507 626 1642 626 1642 626 508 626 1642 626 1642 625 1642 626 1642 626 1642 626 508 626 508 625 1643 625 508 626 1642 626 508 626 508 626 508 626 1643 624 1643 625 508 626 1643 625 509 625 1643 625 1643 625 1643 625 39940 9092 2197 624
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9097 4402 685 475 659 475 658 1609 657 478 654 480 654 480 653 480 654 480 654 1615 653 1615 653 481 653 1615 653 1615 653 1615 653 1615 653 1615 653 1615 653 1615 653 1616 652 481 653 1615 653 481 653 481 653 481 653 482 651 482 652 482 651 1616 652 483 651 1617 651 1617 651 1617 651 39937 9097 2168 652
+name: 8
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9119 4378 684 476 657 476 657 1611 655 480 652 507 626 507 627 507 627 507 626 1642 626 1641 627 507 627 1642 625 1642 626 1642 626 1642 626 1642 626 507 626 508 626 507 627 1642 626 1642 626 508 626 508 626 508 625 1642 626 1642 626 1642 626 508 626 508 625 1643 625 1643 625 1643 625 39939 9094 2195 625
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: List
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9118 4379 684 476 657 477 655 1611 655 480 652 507 626 507 626 507 627 507 627 1641 627 1642 626 507 626 1642 626 1641 627 1642 626 1642 626 1642 625 508 626 508 626 1642 626 1642 626 508 626 508 626 1642 626 508 626 1642 626 1642 626 508 625 508 626 1642 626 1642 626 508 626 1642 626 39939 9093 2196 625
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9121 4377 685 475 658 476 656 1610 656 479 654 482 651 483 651 483 651 483 651 1618 650 1618 650 506 627 1640 628 1641 627 1641 627 1640 628 1641 627 1641 627 1641 627 506 627 506 628 507 627 506 627 507 627 507 626 507 627 507 627 1641 626 1641 627 1641 627 1641 627 1641 627 1641 627 39937 9096 2169 651
+name: Mute
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9097 4402 685 475 659 475 658 1609 657 477 656 480 653 480 654 480 653 481 653 1615 653 1614 654 481 653 1615 653 1615 653 1615 653 1615 653 1615 653 1615 653 481 652 481 653 1616 652 482 652 482 652 482 652 482 652 482 652 1616 652 1616 651 482 652 1617 651 1617 651 1640 628 1640 628 39937 9097 2167 652
+name: Home
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9100 4400 686 474 659 474 659 1608 658 476 656 478 655 479 655 479 655 479 655 1613 655 1613 655 479 654 1613 655 1613 655 1613 655 1613 655 1613 655 479 655 479 654 1613 655 1613 655 1614 654 1613 655 1614 654 479 655 1614 654 1614 653 480 654 479 654 480 654 480 654 480 653 1614 654 39935 9099 2165 654
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+# remote: AKB76040302
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: webOS
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+# remote: Hotel tv
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Txt
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 20 00 00 00
+name: Red
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Yelow
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Green
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Blue
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: I
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Tv
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 174 119830 169
+name: Av
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Dtt
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 174 39827 177 19824 178 19823 168 19830 172 39829 175
+# remote: C1
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Amazon
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+# remote: AKB33871403
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Av
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 98 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0E 00 00 00
+name: Psm
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 6E 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 11 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 12 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 13 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 14 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 15 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 16 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 17 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 18 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 19 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 10 00 00 00
+name: Set
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Dwn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+# remote: 27GR95QE TV
+name: Up
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 40 BF 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 41 BE 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 07 F8 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 06 F9 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 44 BB 00 00
+name: Power
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 08 F7 00 00
+name: Source
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 0B F4 00 00
+name: Settings
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 43 BC 00 00
+name: Back
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 28 D7 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 02 FD 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 03 FC 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 09 F6 00 00
+name: Brt+
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: E0 1F 00 00
+name: Brt-
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: E1 1E 00 00
+name: Reader_mode
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: DB 24 00 00
+name: Custom1
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 4E B1 00 00
+name: Custom2
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 4F B0 00 00
+name: Dts
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 51 AE 00 00
+name: Sound_output
+type: parsed
+protocol: NECext
+address: 04 F4 00 00
+command: 61 9E 00 00
+# remote: AKB72913118
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Bright_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: E0 00 00 00
+name: Brightness_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: E1 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Gamemode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 30 00 00 00
+name: Picturemode
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FC 00 00 00
+name: Pbp_pip
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 60 00 00 00
+name: Fullscreen
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 62 00 00 00
+name: Audio_select
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 61 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+# remote: 55LB870V ZA
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 45 00 00 00
+name: 3d
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: DC 00 00 00
+name: Smart
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Device
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: F0 00 00 00
+# remote: 4K TV
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+# remote: OLED48C37LA (LG OLED C3 models)
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Setup
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: List
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+# remote: 55UN7300AUD
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Home
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 7C 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 56 00 00 00
+name: Primevideo
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5C 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: B0 00 00 00
+name: Pause
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: BA 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+# remote: Factory Service
+name: Lg_on/off
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Lg_input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Adj
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FF 00 00 00
+name: In_start
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: FB 00 00 00
+# remote: AKB75095307
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AA 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Settings
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 28 00 00 00
+# remote: Hotel TV Home2
+name: Power
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 01 FE 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 03 FC 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 04 FB 00 00
+name: Left
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 05 FA 00 00
+name: Right
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 06 F9 00 00
+name: Ok
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 07 F8 00 00
+name: Back
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 08 F7 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 02 FD 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 0A F5 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 0B F4 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 69 69 00 00
+command: 0E F1 00 00
+# remote: TV 42LF5800
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 40 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 41 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 07 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 06 00 00 00
+name: Select
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+# remote: 32LN5406
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Prog_+
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Prog_-
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Exit
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 5B 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+# remote: MKJ33981404
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Source
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0B 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 43 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 44 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+# remote: LG
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 09 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 02 00 00 00
+name: Ch_next
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 00 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 03 00 00 00
+name: Ch_prev
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 01 00 00 00
+# remote: 48LV340H
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 0C 00 00 00
+name: Guide
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: AB 00 00 00
+name: Apps
+type: parsed
+protocol: NEC
+address: D3 00 00 00
+command: 02 00 00 00
+name: Netflix
+type: parsed
+protocol: NEC
+address: D3 00 00 00
+command: 01 00 00 00

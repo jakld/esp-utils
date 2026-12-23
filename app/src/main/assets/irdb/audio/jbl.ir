@@ -1,0 +1,437 @@
+# remote: LSR4326P
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 07 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 14 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 08 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 00 00 00 00
+name: Bass_Level
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1B 00 00 00
+name: Bass_Mgmt_On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 03 00 00 00
+name: Bass_Mgmt_Xover
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0B 00 00 00
+name: Brightness
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1F 00 00 00
+name: Dim
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 00 00 00 00
+name: EQ_HF
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: EQ_LF
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1C 00 00 00
+name: EQ_LFE_Filter
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1D 00 00 00
+name: EQ_On
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 09 00 00 00
+name: EQ_Preset
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 18 00 00 00
+name: Input
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 04 00 00 00
+name: RMC
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 17 00 00 00
+name: Solo_Center
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 16 00 00 00
+name: SoloCntrSurr
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 0A 00 00 00
+name: Solo_LRXtra
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 01 00 00 00
+name: Solo_Left
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 06 00 00 00
+name: SoloLeftSurr
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 02 00 00 00
+name: Solo_Right
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1E 00 00 00
+name: SoloRightSurr
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: Solo_Sub1
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 05 00 00 00
+name: Solo_Sub2
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+# remote: CINEMA SB120
+name: Power
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 53 AC 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: AD 52 00 00
+name: Play/Pause
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 0D F2 00 00
+name: Vol+
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 26 D9 00 00
+name: Vol-
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 28 D7 00 00
+name: Next
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 27 D8 00 00
+name: Previous
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 25 DA 00 00
+name: HDMI ARC
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 6D 92 00 00
+name: OPTICAL
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 4D B2 00 00
+name: BT
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 1B E4 00 00
+name: VOICE
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 16 E9 00 00
+name: NEWS
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 6B 94 00 00
+name: MUSIC
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 20 DF 00 00
+name: MOVIE
+type: parsed
+protocol: NECext
+address: 02 BD 00 00
+command: 08 F7 00 00
+# remote: CINEMA SB150
+name: Power
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 1B E4 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 14 EB 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 13 EC 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 2A D5 00 00
+name: Bass_up
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 28 D7 00 00
+name: Bass_dn
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 22 DD 00 00
+name: Bluetooth
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 10 EF 00 00
+name: Feedback
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 12 ED 00 00
+name: Aux2
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 25 DA 00 00
+name: Optical
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 24 DB 00 00
+name: Movie
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 2D D2 00 00
+name: Music
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 2C D3 00 00
+name: News
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 27 D8 00 00
+# remote: On Stage IIIP Speaker
+name: Plus
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 03 FC 00 00
+name: Minus
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 01 FE 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 19 E6 00 00
+name: Play_pause
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 02 FD 00 00
+name: Prev
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 12 ED 00 00
+name: Next
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 05 FA 00 00
+name: Up
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 1E E1 00 00
+name: Down
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 0F F0 00 00
+name: Menu
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 1A E5 00 00
+name: Enter
+type: parsed
+protocol: NECext
+address: 40 AF 00 00
+command: 06 F9 00 00
+# remote: 5 1 Soundbar
+name: Power
+type: parsed
+protocol: NECext
+address: 84 74 00 00
+command: FF 00 00 00
+name: TV
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: B9 46 00 00
+name: Bluetooth
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: BA 45 00 00
+name: HDMI
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: F2 0D 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C7 38 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C8 37 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C1 3E 00 00
+name: Bass_up
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: EC 13 00 00
+name: Bass_dn
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: ED 12 00 00
+# remote: Boost TV Soundbar
+name: Power
+type: parsed
+protocol: NECext
+address: 84 74 00 00
+command: FF 00 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C7 38 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C8 37 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: C1 3E 00 00
+name: Bluetooth
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: BA 45 00 00
+name: TV
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: B1 4E 00 00
+name: Virtual Surround
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: AE 51 00 00
+name: Connect
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: A5 5A 00 00
+name: Feedback
+type: parsed
+protocol: NECext
+address: 80 70 00 00
+command: EA 15 00 00
+# remote: Cinema CB150
+name: Power
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 1B E4 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 2A D5 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 14 EB 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 13 EC 00 00
+name: Bass_up
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 28 D7 00 00
+name: Bass_down
+type: parsed
+protocol: NECext
+address: 86 FF 00 00
+command: 22 DD 00 00

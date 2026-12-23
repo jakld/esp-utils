@@ -1,0 +1,603 @@
+# remote: NB5541
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Info
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: A3 00 00 00
+name: Ok
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 05 00 00 00
+name: Up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4E 00 00 00
+name: Down
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Left
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: Right
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: Pause
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Play
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Stop
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 05 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: 1
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 41 00 00 00
+name: 2
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 42 00 00 00
+name: 3
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 43 00 00 00
+name: 4
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 44 00 00 00
+name: 5
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 45 00 00 00
+name: 6
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 46 00 00 00
+name: 7
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 47 00 00 00
+name: 8
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 48 00 00 00
+name: 9
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 49 00 00 00
+name: 0
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4B 00 00 00
+# remote: AKB74815321
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Function
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Sound_effect
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 2F 00 00 00
+name: Night_mode
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 99 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Settings
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 98 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Previous
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: Next
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: Play/Pause
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Folder_+
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 0C 00 00 00
+name: Folder_-
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 0D 00 00 00
+name: Repeat
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4E 00 00 00
+name: AV_sync
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: D9 00 00 00
+name: Auto_vol
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1C 00 00 00
+name: Auto_power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 93 00 00 00
+name: DRC
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 62 00 00 00
+# remote: SJ4
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Source
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Play
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Skip_Forward
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: Skip_Back
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: Woofer_Up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: CA 00 00 00
+name: Woofer_Down
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: C9 00 00 00
+name: Night_mode_On
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 9C 00 00 00
+name: Night_mode_Off
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 9B 00 00 00
+name: Autopower_On
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: C7 00 00 00
+name: Autopower_Off
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: C8 00 00 00
+name: Cinema_Mode
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 90 00 00 00
+name: Standard_Mode
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 36 00 00 00
+name: ASC_Mode
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 96 00 00 00
+# remote: SL10YG
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: F
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Sound Effect
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 2F 00 00 00
+name: Home
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 55 00 00 00
+name: Mute Mic
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 56 00 00 00
+name: Previous
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: Play/Pause
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Next
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: Settings
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 98 00 00 00
+name: Up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 0C 00 00 00
+name: Info
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: A3 00 00 00
+name: Sleep
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 99 00 00 00
+name: Down
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 0D 00 00 00
+name: Repeat
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4E 00 00 00
+# remote: SK10Y
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: V_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: V_dwn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Function
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Play_Pause
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: SkipForward
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: SkipBack
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: SoundEffect
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 2F 00 00 00
+name: EQ
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 98 00 00 00
+name: AV_Sync
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: D9 00 00 00
+name: AutoVol
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1C 00 00 00
+name: Auto_Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 93 00 00 00
+name: Info
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: A3 00 00 00
+# remote: SLM3D
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Input source
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Standard
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 36 00 00 00
+name: Cinema
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 90 00 00 00
+name: Rewind
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 06 00 00 00
+name: Play/Pause
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 4F 00 00 00
+name: Forward
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 07 00 00 00
+name: Night ON
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 9C 00 00 00
+name: Night OFF
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 9B 00 00 00
+name: Woofer +
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4546 4449 632 534 602 534 602 1657 602 1657 601 534 602 1658 600 536 711 425 577 559 578 559 577 1682 577 1682 576 559 599 1659 600 536 600 535 601 535 601 1658 601 535 601 1658 600 536 600 537 599 1660 575 1684 574 1685 574 563 573 1686 573 588 548 1711 548 1689 570 589 547 589 547 46498 4571 4457 595 1663 596
+name: Woofer -
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 4576 4480 601 535 714 422 712 1548 578 1682 577 559 577 1682 577 559 576 559 600 536 600 535 601 1658 601 1657 601 535 601 1658 601 535 601 535 602 1658 601 535 601 535 601 1659 600 536 600 536 600 1660 599 1660 599 538 598 1661 598 1663 596 540 596 1662 597 1662 597 539 597 539 597 46478 4547 4480 601 1657 601 96263 4570 4456 574 1685 573 96287 4571 4456 573 1686 572 96292 4570 4455 598 1661 597
+# remote: LAP340
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: Cinema Sound
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 90 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00
+name: Optical
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: B6 00 00 00
+name: LG TV
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: D1 00 00 00
+name: Bluetooth
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 32 00 00 00
+# remote: Soundbar
+name: Power
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1E 00 00 00
+name: SOURCE
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 8A 00 00 00
+name: Vol_up
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 17 00 00 00
+name: Vol_dn
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 16 00 00 00
+name: SOUND_EFECT
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 2F 00 00 00
+name: AUTO_VOLUME
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1C 00 00 00
+name: WOOFER_LEVEL
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 66 00 00 00
+name: Mute
+type: parsed
+protocol: Samsung32
+address: 2C 00 00 00
+command: 1F 00 00 00

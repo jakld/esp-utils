@@ -1,0 +1,61 @@
+# remote: Astronaut Star Projector
+name: Power
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 45 00 00 00
+name: Timer
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 47 00 00 00
+name: Nebula_color
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 44 00 00 00
+name: Nebula_brightness_up
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 09 00 00 00
+name: Nebula_brightness_dn
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 15 00 00 00
+name: Nebula_speed_up
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 43 00 00 00
+name: Nebula_speed_dn
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 40 00 00 00
+name: Star_toggle
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: FF 00 00 00
+name: Star_brightness_up
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 0D 00 00 00
+name: Star_brightness_dn
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 07 00 00 00
+name: Star_breathing_up
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 19 00 00 00
+name: Star_breathing_dn
+type: parsed
+protocol: NEC
+address: FF 00 00 00
+command: 46 00 00 00

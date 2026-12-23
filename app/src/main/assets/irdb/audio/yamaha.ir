@@ -1,0 +1,1606 @@
+# remote: ZP45780
+name: Power
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: 2A 00 00 00
+name: BD_DVD
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 00 7F 00 00
+name: TV
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 03 7C 00 00
+name: NET
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 06 79 00 00
+name: Radio
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 09 76 00 00
+name: Straight
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 56 00 00 00
+name: Direct
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: DD 00 00 00
+name: Enchancer
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 94 00 00 00
+name: Bass
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: BD C2 00 00
+name: Prog L
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 59 00 00 00
+name: Prog R
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 58 00 00 00
+name: FM/AM
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 16 00 00 00
+name: USB
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 72 0D 00 00
+name: Network
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 3F C0 00 00
+name: BT
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: BE C1 00 00
+name: Input +
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 1F 60 00 00
+name: Input -
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 23 5C 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1C 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9D 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9C 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9F 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9E 00 00 00
+name: OK
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: DE 00 00 00
+name: Setup
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 84 00 00 00
+name: Option
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 6B 14 00 00
+name: Display
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 60 9F 00 00
+name: Return
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: AA 00 00 00
+name: Top Menu
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: A0 DF 00 00
+name: Home
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 66 99 00 00
+name: Pop-up Menu
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: A4 DB 00 00
+name: Red
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: C0 BF 00 00
+name: Green
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: C1 BE 00 00
+name: Yellow
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: C2 BD 00 00
+name: Blue
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: C3 BC 00 00
+name: Track Bck
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 6C 93 00 00
+name: Track Fwd
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 6D 92 00 00
+name: Rewind
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 6A 95 00 00
+name: Forward
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 6B 94 00 00
+name: Play
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 68 97 00 00
+name: Pause
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 67 98 00 00
+name: Stop
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 69 96 00 00
+name: Preset L
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 5E 21 00 00
+name: Preset R
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 5B 24 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 30 00 00 00
+# remote: RX-V795RDS
+name: Power_on
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4418 648 470 648 1588 598 520 600 1638 602 1634 594 1644 596 1642 598 520 600 1636 602 516 594 1644 596 548 570 520 598 520 600 518 600 1638 602 1634 596 522 596 1642 598 1640 598 1636 602 514 594 524 594 522 596 522 598 1640 598 518 600 518 602 516 604 1634 594 1642 598 1640 600 39722 9004 2184 600
+name: Power_off
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9000 4420 594 524 594 1642 596 522 598 1640 600 1636 592 1644 594 1642 596 522 598 1640 600 518 590 1646 592 526 594 524 596 522 598 520 598 1638 600 518 592 1646 594 1644 596 1642 598 1640 600 518 590 528 592 526 592 1644 596 522 598 520 598 520 600 518 600 1636 592 1644 594 1642 596 39724 9004 2184 598
+name: Vol_up
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4418 596 522 596 1640 598 520 600 1638 594 1642 594 1642 596 1640 598 520 600 1638 592 526 594 1644 594 524 596 522 596 522 598 520 600 1636 592 526 594 1644 596 522 596 1640 598 1638 600 518 592 526 592 526 594 1644 596 522 598 1640 600 518 600 518 592 1646 594 1642 596 1640 598 39724 9004 2186 598
+name: Vol_dn
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4422 592 526 594 1644 596 548 570 1640 598 1638 602 1636 592 1644 596 548 570 1640 598 546 574 1636 656 464 592 552 568 550 568 550 570 1640 600 1638 602 1636 594 550 568 1642 596 1640 598 520 600 544 574 544 566 552 566 552 568 1644 596 522 598 546 572 1638 600 1636 592 1644 596 39726 9012 2178 596
+name: Mute
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 594 552 568 1642 596 548 572 1640 600 1636 592 1644 594 1642 596 548 572 1640 600 544 576 1636 592 552 568 550 570 548 570 548 572 1640 600 544 574 544 566 1646 594 1644 596 1642 598 546 574 544 574 544 564 1646 594 1642 596 548 572 548 572 546 572 1638 592 1646 594 1644 596 39726 9002 2188 596
+name: Effect ON/OFF
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4422 600 518 592 1646 594 524 596 1642 598 1640 600 1638 592 1646 594 524 596 1642 598 520 600 1638 602 516 592 526 594 524 594 524 596 1642 598 520 600 1638 602 1636 594 524 594 1642 598 520 598 1638 600 518 592 1646 594 524 596 522 596 1640 598 518 600 1638 592 526 594 1644 596 39726 9002 2186 598
+name: CD
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4418 596 550 570 1640 600 544 576 1636 594 1644 596 1642 598 1638 602 542 566 1646 594 550 570 1642 598 546 574 544 574 544 566 526 592 1644 596 1642 598 546 574 1638 592 552 568 1644 596 548 572 546 572 546 574 518 602 1636 594 550 568 1642 598 546 572 1638 590 1646 594 1642 596 39726 9010 2178 594
+name: Tuner
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4420 596 550 570 1640 598 546 574 1636 592 1644 596 1642 598 1640 600 518 602 1636 594 524 594 1642 598 546 572 546 574 544 576 544 566 1644 594 524 596 1640 598 1638 602 516 592 1644 594 524 596 522 598 546 572 1638 602 516 592 526 594 1644 596 548 572 1640 600 1638 592 1644 594 39728 9008 2180 594
+name: Tape/MD
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4420 594 524 594 1642 596 522 598 1640 600 1636 592 1644 594 1642 598 520 598 1638 600 518 592 1646 594 524 596 522 596 522 598 520 600 1638 602 516 592 552 568 524 594 1642 596 1640 600 518 600 518 592 526 592 1644 596 1642 598 1640 600 544 566 526 592 1644 594 1642 598 1640 600 39724 9010 2180 594
+name: DVD/LD
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4418 648 470 596 1640 600 544 574 1636 592 1644 594 1642 598 1640 600 544 574 1636 644 474 594 1642 650 470 598 546 572 546 574 544 574 1636 594 1644 596 1642 598 1638 600 544 566 1646 594 550 568 550 570 548 572 546 572 546 574 544 574 1636 646 472 594 1642 596 1640 598 1638 600 39720 9008 2180 592
+name: TV/DBS
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9008 4416 596 548 572 1640 600 544 574 1636 592 1644 596 1642 598 1640 600 544 576 1636 594 550 568 1642 596 548 574 544 572 546 574 544 574 1636 594 552 568 550 568 1642 598 546 572 1638 602 542 566 1644 594 550 570 1642 598 1640 600 544 574 1636 592 552 568 1644 596 548 572 1638 600 39722 9006 2182 602
+name: VCR
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4422 592 526 594 1644 596 522 598 1640 600 1636 594 1642 596 1642 598 546 574 1638 592 526 594 1644 596 522 598 548 572 546 572 518 602 1636 594 1644 596 1640 598 1638 602 1636 594 524 594 524 596 522 598 546 572 520 600 544 576 542 566 552 568 1644 596 1640 600 1638 602 1636 594 39730 9008 2180 592
+name: Phono
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 594 550 570 1640 598 520 600 1636 592 1644 594 1642 598 1640 600 518 602 1636 594 524 594 1642 598 520 598 520 600 518 602 516 592 1644 594 524 596 522 598 1640 600 544 576 1636 594 524 594 524 596 522 598 1640 600 1638 592 526 592 1644 596 522 596 1640 600 1638 592 1646 594 39728 9006 2184 600
+name: V-AUX
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9000 4424 600 544 574 1636 594 552 568 1642 596 1640 600 1638 592 1646 594 550 568 1642 598 546 572 1638 602 542 566 552 568 550 568 550 570 1642 598 1638 602 542 566 1646 594 550 570 1642 598 520 600 1638 592 552 566 552 568 1644 596 522 598 1640 600 544 576 1636 594 550 568 1642 598 39726 9008 2182 592
+name: Channel+
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 592 526 594 1642 596 548 570 1640 600 1638 592 1646 594 1644 596 548 572 1640 600 544 574 1636 592 552 568 550 570 548 570 548 572 1640 600 544 576 542 566 552 568 550 568 1642 596 548 572 546 574 544 574 1636 592 1646 594 1642 596 1640 598 546 574 1636 592 1646 594 1642 596 39728 9004 2186 598
+name: Channel-
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 596 550 570 1642 598 546 572 1638 600 1636 592 1644 594 1642 598 546 572 1638 600 544 576 1636 594 550 568 550 568 550 570 548 570 1640 600 1636 592 554 566 552 568 550 568 1642 596 548 572 546 572 546 574 544 576 1636 594 1644 596 1642 598 546 572 1638 602 1636 592 1644 596 39730 9008 2180 594
+name: Ext. Decoder
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9012 4414 600 518 602 1636 594 524 594 1644 596 1642 598 1638 600 1636 592 552 568 1642 596 548 572 1640 600 544 576 542 566 552 568 550 568 1642 598 1640 600 1638 592 1646 594 550 570 548 570 548 572 546 574 1638 600 542 566 552 568 552 568 1644 596 1640 598 1638 602 1636 594 550 568 39730 9012 2178 596
+name: Sleep
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4422 592 526 594 1644 596 522 596 1642 598 1638 600 1636 592 1644 596 522 596 1640 600 544 574 1636 592 552 568 552 568 524 596 522 598 1640 598 1638 602 1636 594 1644 596 522 596 1640 600 518 600 1636 592 552 568 524 596 522 596 522 598 1640 598 518 602 1636 592 526 594 1644 596 39730 9002 2186 598
+name: UP
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4420 594 550 568 1642 598 546 572 1638 602 1636 594 1644 594 1642 596 548 572 1638 600 544 566 1646 594 552 568 550 570 548 570 548 572 1640 600 544 566 552 566 552 566 1644 596 1642 598 546 572 546 574 1636 592 1644 594 1642 598 1640 600 546 574 544 576 1636 594 1644 596 548 570 39730 9002 2188 596
+name: DOWN
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 594 550 570 1642 598 548 572 1638 602 1636 594 1644 596 1642 598 546 574 1638 592 554 566 1644 596 550 570 548 572 548 572 546 574 1662 566 1644 596 550 570 548 572 1638 602 1636 592 552 568 550 570 1642 598 546 572 1638 592 1646 594 550 568 550 570 1640 600 1638 592 552 566 39734 9004 2186 598
+name: LEFT
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 596 548 572 1638 602 544 566 1646 594 1644 596 1640 600 1638 600 544 566 1644 596 550 570 1642 598 546 574 546 574 544 564 554 566 1670 570 1642 598 1640 600 544 566 554 566 1644 596 550 570 1640 600 546 574 544 576 542 566 1670 568 1642 598 548 572 1638 602 544 566 1644 596 39732 9004 2186 600
+name: RIGHT
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 596 550 570 1640 600 546 574 1636 594 1644 594 1642 598 1640 600 544 574 1636 594 552 568 1642 598 548 572 546 574 546 574 544 564 1672 568 550 568 1642 598 546 572 546 574 1662 566 552 568 1644 596 548 570 1640 600 544 574 1636 594 1644 596 548 570 1640 600 546 574 1636 594 39734 9002 2188 596
+name: Level
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9000 4424 600 546 574 1636 594 552 568 1644 596 1642 598 1640 600 1636 594 552 568 1644 596 548 572 1640 600 544 576 544 564 554 566 552 568 1642 596 548 572 1640 600 1638 592 552 568 550 568 550 570 550 570 1640 600 1638 602 542 566 552 568 1644 596 1642 598 1638 600 1636 592 552 568 39732 9010 2180 594
+name: Set Menu
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4422 602 544 566 1646 594 550 568 1642 650 1588 600 1638 592 1646 594 550 568 1642 596 548 572 1640 654 464 602 544 566 552 566 552 568 1642 598 548 572 546 572 1638 592 1646 594 1644 596 548 572 548 572 1638 600 1638 654 1582 596 550 570 548 570 548 570 1640 600 1636 592 552 566 39734 9008 2182 592
+name: DTS/Surround
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9002 4424 600 544 574 1662 566 552 568 1670 570 1640 598 1638 602 1636 594 552 568 1642 598 548 572 1666 574 544 574 544 564 554 566 552 568 1670 570 548 572 546 572 546 574 1664 566 552 566 552 568 550 568 1668 572 1666 574 1636 592 1672 568 550 570 1642 598 1640 600 1636 592 552 566 39732 9002 2188 596
+name: Movie Theatre 1
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 596 548 570 1640 598 546 572 1638 602 1636 594 1644 596 1642 598 520 598 1640 600 544 576 1636 594 524 594 524 596 522 596 548 570 1640 598 1638 590 526 594 526 594 1644 596 522 596 548 572 546 572 1638 600 544 566 1646 594 1644 596 548 572 1640 600 1638 592 1646 592 552 568 39730 9010 2180 594
+name: Movie Theater 2
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9008 4416 598 548 572 1638 602 544 566 1644 594 1644 596 1642 598 1640 674 444 602 1634 594 550 568 1642 596 548 572 548 572 546 574 544 574 1662 566 552 568 1642 596 548 570 1640 600 546 574 544 574 544 566 1672 568 1644 596 548 572 1640 600 546 574 1636 592 1646 594 1642 596 548 572 39726 9002 2188 596
+name: Mono Movie
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9010 4416 598 546 572 1638 600 544 576 1636 592 1644 594 1642 596 1640 600 546 574 1638 592 552 566 1644 594 550 570 548 572 548 572 546 572 1638 602 1636 592 1644 594 550 570 1642 598 546 572 546 574 544 574 1636 592 552 568 550 568 1642 596 548 572 1640 600 1638 600 1636 592 552 568 39730 9008 2182 600
+name: TV Sports
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 594 524 596 1642 598 520 600 1638 600 1636 592 1646 594 1642 596 522 598 1640 598 518 600 1638 592 526 592 526 594 550 568 550 570 1642 598 520 598 520 600 1638 602 1636 592 552 568 524 596 522 596 1640 598 1640 600 1638 602 516 592 526 594 1644 596 1642 596 1640 598 546 574 39724 9002 2188 594
+name: Disco
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9008 4416 598 548 572 1638 600 544 574 1636 592 1644 594 1642 596 1642 598 546 572 1638 600 544 576 1636 592 552 568 550 568 550 568 548 570 1640 598 1638 652 466 592 1646 594 1644 596 550 570 548 572 546 572 1640 600 544 574 1636 592 552 566 552 568 1644 596 1642 598 1640 600 544 574 39724 9000 2190 594
+name: Rock
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 592 552 568 1642 596 548 570 1640 600 1638 600 1636 592 1644 594 550 568 1642 598 548 572 1640 600 544 574 544 566 554 566 552 566 1644 596 550 570 1640 598 1640 600 1638 602 542 566 554 566 552 566 1644 596 1642 596 548 572 546 572 546 572 1638 592 1646 594 1644 594 550 570 39728 9008 2182 600
+name: Jazz Club
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9008 4416 598 548 572 1638 602 544 566 1646 594 1644 596 1642 598 1640 600 544 574 1636 592 552 568 1644 596 548 570 548 570 548 572 546 572 1638 590 1646 592 1644 596 1642 598 1640 598 546 574 544 576 542 566 1646 594 550 570 548 570 548 570 548 572 1640 600 1636 592 1646 594 550 570 39728 9008 2182 592
+name: Church
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9000 4424 598 546 572 1638 600 544 566 1646 594 1644 596 1642 596 1640 600 544 574 1636 592 552 568 1644 596 550 570 548 570 548 572 546 574 1638 602 542 566 554 566 552 568 550 568 1642 596 548 572 546 572 1638 600 1636 592 1644 594 1644 596 1642 598 546 572 1638 602 1636 592 552 568 39730 9006 2184 600
+name: Hall
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9006 4418 594 552 568 1644 596 548 570 1640 598 1640 600 1638 592 1646 594 550 568 1642 596 548 570 1640 598 546 574 544 574 544 576 542 566 1672 568 1644 596 550 570 548 570 548 572 1638 602 544 574 544 566 1646 594 552 568 1644 596 1642 598 1640 600 544 574 1636 592 1646 594 552 568 39730 9002 2188 594
+name: Test
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 9004 4420 592 552 568 1644 594 550 570 1640 598 1640 600 1638 654 1584 592 552 566 1644 594 550 570 1642 598 546 572 546 572 546 574 544 574 1636 594 1644 594 550 570 1642 598 546 572 546 572 546 574 544 574 1636 594 552 568 1644 596 548 570 1640 598 1638 600 1638 590 1646 592 552 568 39734 9010 2180 592
+# remote: WS19340
+name: Power
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 0F 00 00 00
+name: Portable
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DF 00 00 00
+name: CD
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4A 00 00 00
+name: IPod
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: D0 00 00 00
+name: USB
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 29 00 00 00
+name: PresetL
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1C 00 00 00
+name: PresetR
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1B 00 00 00
+name: Tuner
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4B 00 00 00
+name: TuningL
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: A9 00 00 00
+name: TuningR
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: AA 00 00 00
+name: Memory
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: B2 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 8E 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 8F 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9F 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: C1 00 00 00
+name: Play
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 02 00 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 04 00 00 00
+name: Forward
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 03 00 00 00
+name: Setup
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9D 00 00 00
+name: FolderDn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 28 00 00 00
+name: FolderUp
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 27 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 01 00 00 00
+name: Shuffle
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 07 00 00 00
+name: Repeat
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 0C 00 00 00
+name: Display
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 0A 00 00 00
+name: Timer
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: A0 00 00 00
+name: Sleep
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4F 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+# remote: RAV203 V473170 US
+name: Power
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1F 00 00 00
+name: 1_CD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 15 00 00 00
+name: 2_TUNER
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 16 00 00 00
+name: 3_TAPE/MD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 18 00 00 00
+name: 4_DVD/LD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 17 00 00 00
+name: 5_SAT/D-TV
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 54 00 00 00
+name: 6_VCR
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 0F 00 00 00
+name: 7_PHONO
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 14 00 00 00
+name: 8_V-AUX
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 55 00 00 00
+name: 9_EXT_DEC
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 87 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 85 00 00 00
+name: Enter_+10
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 12 00 00 00
+name: Clear_+100
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 56 00 00 00
+name: CH-
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 11 00 00 00
+name: Ch+
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 10 00 00 00
+name: UP
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 10 00 00 00
+name: LEFT
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: RIGHT
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: DOWN
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 11 00 00 00
+name: MUTE
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 0D 00 00 00
+name: VCR_REC
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 37 00 00 00
+name: TV_INPUT
+type: parsed
+protocol: RC5
+address: 00 00 00 00
+command: 28 00 00 00
+name: Pause
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 29 00 00 00
+name: FF_Left
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 53 00 00 00
+name: FF_Right
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 52 00 00 00
+name: Stop
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 59 00 00 00
+name: Play
+type: parsed
+protocol: RC5
+address: 05 00 00 00
+command: 35 00 00 00
+name: Title
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 86 00 00 00
+name: Menu
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9C 00 00 00
+# remote: AX-396
+name: Power
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1F 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: MD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 19 00 00 00
+name: TAPE
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 18 00 00 00
+name: CD_DVD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 15 00 00 00
+name: AUX
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 17 00 00 00
+name: PHONO
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 14 00 00 00
+name: TUNER
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 16 00 00 00
+name: TAPE - Record/Pause
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 04 00 00 00
+name: TAPE DECK A/B
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 06 00 00 00
+name: TAPE RWD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 01 00 00 00
+name: TAPE PLAY
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 00 00 00 00
+name: TAPE FFWD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 02 00 00 00
+name: TAPE DIR A
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 07 00 00 00
+name: TAPE STOP
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 03 00 00 00
+name: TAPE DIR B
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 40 00 00 00
+name: CD DISC SKIP
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 4F 00 00 00
+name: CD BACK
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 0B 00 00 00
+name: CD PLAY
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 08 00 00 00
+name: CD FWD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 0A 00 00 00
+name: CD REWIND
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 0D 00 00 00
+name: CD STOP/PAUSE
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 09 00 00 00
+name: CD FFWD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 0C 00 00 00
+name: TUNER PRESET-
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 11 00 00 00
+name: TUNER PRESET+
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 10 00 00 00
+name: TUNER A/B/C/D/E
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 12 00 00 00
+# remote: HTR3063
+name: Power
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: 2A 00 00 00
+name: Setup
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 84 00 00 00
+name: Info
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 27 58 00 00
+name: Back
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: AA 00 00 00
+name: Ok
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: DE 00 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9D 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9C 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9F 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9E 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1C 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: 1
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: E5 00 00 00
+name: 2
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: E6 00 00 00
+name: 3
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: E7 00 00 00
+name: 4
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: E8 00 00 00
+name: 5
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: E9 00 00 00
+name: 6
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: EA 00 00 00
+name: 7
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: EB 00 00 00
+name: 8
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: EC 00 00 00
+name: 9
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: B1 00 00 00
+name: 0
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: B2 00 00 00
+name: NumEnter
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: B3 00 00 00
+# remote: RX
+name: Yamaha_POWER
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: 2A 00 00 00
+name: Hdmi_1
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 47 38 00 00
+name: Hdmi_2
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 4A 35 00 00
+name: Hdmi_3
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 4D 32 00 00
+name: Hdmi_4
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 50 2F 00 00
+name: Hdmi_5
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 70 0F 00 00
+name: Up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9D 00 00 00
+name: Left
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9F 00 00 00
+name: Enter
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: DE 00 00 00
+name: Right
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9E 00 00 00
+name: Down
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 9C 00 00 00
+name: On_screen
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 84 00 00 00
+name: Return
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: AA 00 00 00
+name: Option
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 6B 14 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1C 00 00 00
+name: Pop_upmenu
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: A4 DB 00 00
+name: Display
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 60 9F 00 00
+# remote: SR-B20A
+name: Power
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: CC 00 00 00
+name: Tv
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DF 00 00 00
+name: Optical
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 49 00 00 00
+name: Bluetooth
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 29 00 00 00
+name: Info
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4E 00 00 00
+name: Clear_voice
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 5C 00 00 00
+name: 3d_surr
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: C9 00 00 00
+name: Stereo
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 50 00 00 00
+name: Standard
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: F1 00 00 00
+name: Movie
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: D9 00 00 00
+name: Game
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DC 00 00 00
+name: Sub_plus
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4C 00 00 00
+name: Sub_minus
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4D 00 00 00
+name: Bass_ext
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 8B 00 00 00
+name: Dim
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: BA 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+name: Vol_plus
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+name: Vol_minus
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+# remote: YAS-108
+name: Power
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: CC 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+name: SUB+
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4C 00 00 00
+name: SUB-
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4D 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+name: 3D_SURROUND
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: C9 00 00 00
+name: INFO
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4E 00 00 00
+name: CLEAR_VOICE
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 5C 00 00 00
+name: SURROUND
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: B4 00 00 00
+name: STEREO
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 50 00 00 00
+name: HDMI
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4A 00 00 00
+name: TV
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DF 00 00 00
+name: ANALOG
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: D1 00 00 00
+name: BLUETOOTH
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 29 00 00 00
+name: BLUETOOTH_STANDBY
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 34 00 00 00
+name: DIMMER
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: BA 00 00 00
+name: BASE_EXTENSION
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 8B 00 00 00
+# remote: A-S201
+name: Power
+type: parsed
+protocol: NECext
+address: 7E 00 00 00
+command: 2A D4 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 1A E4 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 1C E2 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 1B E5 00 00
+name: Line1
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: C1 3F 00 00
+name: Line2
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 18 E6 00 00
+name: Phono
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 14 EA 00 00
+name: CD
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 15 EB 00 00
+name: Treble_up
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: B9 C7 00 00
+name: Treble_dn
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: BA C4 00 00
+name: Bass_up
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: B7 C9 00 00
+name: Bass_dn
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: B8 C6 00 00
+name: Balance_left
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: BB C5 00 00
+name: Balance_right
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: BC C2 00 00
+name: PureDirect
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: DD 23 00 00
+name: Sleep
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 30 CE 00 00
+name: Dimmer
+type: parsed
+protocol: NECext
+address: 7A 00 00 00
+command: 82 FC 00 00
+# remote: RXA860
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1C 00 00 00
+name: HDMI_1
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 47 38 00 00
+name: HDMI_2
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 4A 35 00 00
+name: HDMI_3
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 4D 32 00 00
+name: HDMI_4
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 50 2F 00 00
+name: HDMI_5
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 70 0F 00 00
+name: HDMI_6
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 73 0C 00 00
+name: HDMI_7
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 98 E7 00 00
+name: V_AUX
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 55 00 00 00
+name: AV_1
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 53 2C 00 00
+name: AV_2
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 56 29 00 00
+name: Phono
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 14 00 00 00
+name: Power
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: 2A 00 00 00
+# remote: YAS-CU201
+name: Power
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: CC 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+name: SUB+
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4C 00 00 00
+name: SUB-
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4D 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+name: CLEAR_VOICE
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 5C 00 00 00
+name: SURROUND
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: B4 00 00 00
+name: STEREO
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 50 00 00 00
+name: TV
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: DF 00 00 00
+name: DB-DVD
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4A 00 00 00
+name: YIT
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 29 00 00 00
+# remote: RAS5
+name: Power
+type: parsed
+protocol: NECext
+address: 7E 81 00 00
+command: 2A D4 00 00
+name: Vol_up
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 1A E4 00 00
+name: Vol_dn
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 1B E5 00 00
+name: Mute
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 1C E2 00 00
+name: CD
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 15 EB 00 00
+name: Tuner
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 16 E8 00 00
+name: Line1
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: C1 3F 00 00
+name: Line2
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 18 E6 00 00
+name: Line3
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 19 E7 00 00
+name: Phono
+type: parsed
+protocol: NECext
+address: 7A 85 00 00
+command: 14 EA 00 00
+name: Dock
+type: parsed
+protocol: NECext
+address: 7F 01 00 00
+command: 4A B4 00 00
+# remote: YAMAHA AX-380
+name: Power
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1F 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: INPUT_CD
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 15 00 00 00
+name: INPUT_AUX
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 17 00 00 00
+name: INPUT_TUNER
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 16 00 00 00
+name: INPUT_PHONO
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 14 00 00 00
+name: MONITOR_TAPE1
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 18 00 00 00
+name: MONITOR_TAPE2
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 19 00 00 00
+# remote: BAR400
+name: Power
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: CC 00 00 00
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1E 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 1F 00 00 00
+name: Sub_up
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4C 00 00 00
+name: Sub_dn
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 4D 00 00 00
+name: Mute
+type: parsed
+protocol: NEC
+address: 78 00 00 00
+command: 9C 00 00 00
+# remote: RXA770
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1A 00 00 00
+name: Vol_dn
+type: parsed
+protocol: NEC
+address: 7A 00 00 00
+command: 1B 00 00 00
+name: Power
+type: parsed
+protocol: NEC
+address: 7E 00 00 00
+command: 2A 00 00 00

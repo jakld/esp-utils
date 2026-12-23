@@ -1,0 +1,31 @@
+# remote: MCC-4AA Candle
+name: Power_on
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 46 00 00 00
+name: Power_off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 15 00 00 00
+name: Flicker_on
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 4A 00 00 00
+name: Flicker_off
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 1A 00 00 00
+name: Brightness_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 19 00 00 00
+name: Brightness_dn
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 38 00 00 00
