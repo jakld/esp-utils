@@ -19,7 +19,8 @@ extern "C" bool btInUse(void) { return true; }
 namespace ble_link {
 namespace {
 constexpr uint32_t kPairingMs = 60000;
-constexpr uint32_t kStrangerMs = 40000;  // Enough to answer the phone's pairing dialog.
+constexpr uint32_t kStrangerMs = 6000;  // A known phone needs less than a second to identify.
+constexpr uint32_t kStrangerPairingMs = 40000;  // Enough to answer the phone's pairing dialog.
 constexpr uint32_t kLineTimeoutMs = 1000;
 constexpr uint32_t kSendBudgetMs = 400;
 constexpr uint16_t kNone = BLE_HS_CONN_HANDLE_NONE;
@@ -45,6 +46,7 @@ uint16_t notifyHandle;
 std::atomic<uint16_t> owner{kNone};        // The one connection that may talk.
 std::atomic<uint16_t> stranger{kNone};     // Connected, not verified yet.
 std::atomic<uint32_t> strangerSince{0};
+std::atomic<bool> strangerKnown{false};    // It paired before. Then connecting does not use up an open pairing.
 std::atomic<uint32_t> session{0};          // Counts owners. The main loop notices changes even if it was busy.
 std::atomic<uint32_t> readableSession{0};  // Which session the bytes in `rx` belong to.
 std::atomic<uint32_t> pairingUntil{0};     // 0: closed.
@@ -69,8 +71,10 @@ int bondCount() {
 }
 
 void advertise() {
-  if (!synced || owner != kNone || stranger != kNone) return;
+  if (!synced) return;
   ble_gap_adv_stop();
+  // While pairing is open a new phone gets its chance, even if a known one was faster.
+  if (stranger != kNone || (owner != kNone && !pairingOpen())) return;
   // Tells the app what to ask for: bit 0 pairing is open, bit 1 knows a phone. 0xFFFF: no company.
   const uint8_t info[] = {0xFF, 0xFF, 0xE5, static_cast<uint8_t>((pairingOpen() ? 1 : 0) | (bondCount() ? 2 : 0))};
   ble_hs_adv_fields fields{};
@@ -104,10 +108,19 @@ void verify(uint16_t handle) {
     return;
   }
   if (owner == handle) return;
+  const uint16_t previous = owner;
+  if (previous != kNone && strangerKnown) {
+    ble_gap_terminate(handle, BLE_ERR_REM_USER_CONN_TERM);
+    return;
+  }
   owner = handle;
   stranger = kNone;
-  pairingUntil = 0;
-  allowBonding(false);
+  if (!strangerKnown) {
+    pairingUntil = 0;
+    allowBonding(false);
+  }
+  if (previous != kNone) ble_gap_terminate(previous, BLE_ERR_REM_USER_CONN_TERM);
+  advertise();
   session++;
   ble_gap_set_data_len(handle, 251, 2120);
   ble_gap_upd_params fast{};
@@ -121,6 +134,12 @@ int onGap(ble_gap_event *event, void *) {
   switch (event->type) {
     case BLE_GAP_EVENT_CONNECT:
       if (event->connect.status == 0) {
+        ble_gap_conn_desc desc;
+        ble_store_key_sec key{};
+        ble_store_value_sec stored;
+        if (ble_gap_conn_find(event->connect.conn_handle, &desc) != 0) return 0;
+        key.peer_addr = desc.peer_id_addr;
+        strangerKnown = ble_store_read_peer_sec(&key, &stored) == 0;
         strangerSince = millis();
         stranger = event->connect.conn_handle;
         // Android and BlueZ then use their stored key, or start pairing.
@@ -159,6 +178,7 @@ int onGap(ble_gap_event *event, void *) {
       }
       ble_gap_conn_desc desc;
       if (ble_gap_conn_find(event->repeat_pairing.conn_handle, &desc) == 0) ble_store_util_delete_peer(&desc.peer_id_addr);
+      strangerKnown = false;
       return BLE_GAP_REPEAT_PAIRING_RETRY;
     }
     case BLE_GAP_EVENT_ADV_COMPLETE:
@@ -181,8 +201,10 @@ int onAccess(uint16_t handle, uint16_t, ble_gatt_access_ctxt *ctxt, void *) {
   return 0;
 }
 
+// No encryption flags: with sm_sc_only the stack would then demand a passkey. onAccess() lets only the owner write,
+// and verify() makes nobody the owner without encryption and a bond.
 const ble_gatt_chr_def kCharacteristics[] = {
-    {.uuid = &kWrite.u, .access_cb = onAccess, .flags = BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_NO_RSP | BLE_GATT_CHR_F_WRITE_ENC},
+    {.uuid = &kWrite.u, .access_cb = onAccess, .flags = BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_NO_RSP},
     {.uuid = &kNotify.u, .access_cb = onAccess, .flags = BLE_GATT_CHR_F_NOTIFY, .val_handle = &notifyHandle},
     {},
 };
@@ -251,6 +273,7 @@ void begin(Handler onMessage, void (*onBadLine)(const char *), void (*onConnecti
   ble_hs_cfg.store_status_cb = ble_store_util_status_rr;  // A fourth phone replaces the oldest one.
   ble_hs_cfg.sm_io_cap = BLE_HS_IO_NO_INPUT_OUTPUT;
   ble_hs_cfg.sm_sc = 1;
+  ble_hs_cfg.sm_sc_only = 1;  // The older method lets anyone who listens in on the pairing calculate the key.
   allowBonding(false);
   ble_svc_gap_init();
   ble_svc_gatt_init();
@@ -291,7 +314,7 @@ void poll() {
   if (advertisingStale.exchange(false)) advertise();
   // Nobody may block the only connection without identifying.
   const uint16_t waiting = stranger;
-  if (waiting != kNone && millis() - strangerSince > kStrangerMs) {
+  if (waiting != kNone && millis() - strangerSince > (pairingOpen() ? kStrangerPairingMs : kStrangerMs)) {
     strangerSince = millis();
     ble_gap_terminate(waiting, BLE_ERR_AUTH_FAIL);
   }
@@ -308,7 +331,8 @@ void send(const JsonDocument &doc) {
   const uint16_t handle = owner;
   const uint32_t startedAt = millis();
   size_t sent = 0;
-  while (handle != kNone && sent < out.length()) {
+  const uint32_t startedIn = session;
+  while (handle != kNone && owner == handle && session == startedIn && sent < out.length()) {
     const uint16_t mtu = ble_att_mtu(handle);
     if (mtu < 23) break;  // Gone.
     const size_t size = std::min<size_t>(mtu - 3, out.length() - sent);
@@ -350,6 +374,11 @@ void openPairing() {
 
 bool pairingOpen() { return pairingUntil != 0; }
 bool hasBonds() { return bondCount() > 0; }
+
+void forgetAll() {
+  disconnect();
+  ble_store_clear();
+}
 
 void disconnect() {
   const uint16_t handle = owner;

@@ -5,6 +5,7 @@
 namespace led {
 void begin();
 void poll(bool pairing);  // Pulses blue while pairing is open.
+void confirm();            // One white flash.
 void flush();              // Stores a pending change now.
 void setSending(bool sending);  // Safe from any task.
 void describe(JsonObject out);

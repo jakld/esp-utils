@@ -48,6 +48,21 @@ void pollButton() {
   }
 }
 
+// Held since plugging in: another phone may connect. Held for much longer: all phones are forgotten.
+void pollHeldAtStart() {
+  constexpr uint32_t kForgetMs = 10000;
+  static bool held = true;
+  if (!held) return;
+  if (digitalRead(board::kButton) != LOW) {
+    held = false;
+  } else if (millis() > kForgetMs) {
+    held = false;
+    ble_link::forgetAll();
+    ble_link::openPairing();
+    led::confirm();
+  }
+}
+
 void sendInfo(int id) {
   JsonDocument doc;
   doc["t"] = "info";
@@ -132,6 +147,8 @@ void onMessage(JsonDocument &doc) {
     } else if (doc["on"].as<bool>() != usb_role::isInput()) {
       restart = doc["on"].as<bool>() ? Restart::kInput : Restart::kSerial;
       restartAt = millis() + 60;  // After the answer went out.
+    } else {
+      restart = Restart::kNone;
     }
   } else if (type == "hid.keys") {
     error = hid::keys(doc.as<JsonObjectConst>());
@@ -196,19 +213,21 @@ void setup() {
   ir_tx::begin();
   ble_link::begin(onMessage, onBadLine, onConnection);
   delay(5);
-  // For another phone: hold the button while plugging in.
+  // For another phone: hold the button while plugging in. See also pollHeldAtStart().
   if (digitalRead(board::kButton) == LOW) ble_link::openPairing();
 }
 
 void loop() {
   ble_link::poll();
   pollButton();
+  pollHeldAtStart();
   ir_rx::poll();
   hid::poll();
   if (hid::takeChange()) sendHidState();
-  if (hid::takeTypingDone()) {
+  if (const auto end = hid::takeTypingEnd(); end != hid::Typing::kNone) {
     JsonDocument doc;
     doc["t"] = "hid.typed";
+    doc["ok"] = end == hid::Typing::kDone;
     ble_link::send(doc);
   }
 #ifdef DEV_SERIAL

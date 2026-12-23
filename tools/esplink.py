@@ -264,6 +264,7 @@ def usb_role():
     for d in glob.glob("/sys/bus/usb/devices/*"):
         try:
             if open(f"{d}/idVendor").read().strip() == "303a":
+                if open(f"{d}/idProduct").read().strip() == "0002" and "EspUtils" not in open(f"{d}/product").read(): continue
                 return {"1001": "serial", "0002": "input"}.get(open(f"{d}/idProduct").read().strip())
         except OSError: pass
     return None

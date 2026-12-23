@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <USB.h>
+#include <tusb.h>
 #include <esp_system.h>
 #include <soc/rtc_cntl_reg.h>
 #include <soc/usb_serial_jtag_reg.h>
@@ -24,6 +25,7 @@ void begin() {
     USB.PID(0x0002);  // 0x1001 is the serial port, computers and the app tell the roles apart by this.
     USB.productName("EspUtils Input");
     USB.manufacturerName("EspUtils");
+    USB.usbAttributes(TUSB_DESC_CONFIG_ATT_SELF_POWERED | TUSB_DESC_CONFIG_ATT_REMOTE_WAKEUP);
     USB.begin();
   } else {
     // A restart does not reset which controller owns the USB pins.

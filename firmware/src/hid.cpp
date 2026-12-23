@@ -46,13 +46,17 @@ struct Stroke {
 USBHID *usb = nullptr;
 std::deque<Report> reports;
 std::deque<Stroke> strokes;
-bool strokeDown = false, typingDone = false;
+bool strokeDown = false;
+Typing typingEnd = Typing::kNone;
 uint8_t lastButtons = 0;
+uint8_t lastKeys[8] = {};
 bool keysHeld = false;
-uint32_t lastAlive = 0, lastKeyAt = 0;
+bool releaseDue = false;
+uint32_t keysAliveAt = 0, mouseAliveAt = 0, lastKeyAt = 0;
 int shownState = -1;
 
-int state() { return (tud_mounted() && !tud_suspended() ? 1 : 0) | (hostLeds & KEYBOARD_LED_CAPSLOCK ? 2 : 0); }
+bool hostReady() { return tud_mounted() && !tud_suspended(); }
+int state() { return (hostReady() ? 1 : 0) | (hostLeds & KEYBOARD_LED_CAPSLOCK ? 2 : 0); }
 
 bool push(uint8_t id, const void *data, uint8_t size) {
   if (reports.size() >= kMaxReports) return false;
@@ -71,6 +75,7 @@ bool inRange(JsonVariantConst value, int low, int high, int &out) {
 
 void pushRelease() {
   const uint8_t none[8] = {};
+  memset(lastKeys, 0, sizeof(lastKeys));
   push(HID_REPORT_ID_KEYBOARD, none, 8);
   push(HID_REPORT_ID_MOUSE, none, sizeof(hid_mouse_report_t));
   push(HID_REPORT_ID_CONSUMER_CONTROL, none, 2);
@@ -78,11 +83,37 @@ void pushRelease() {
   lastButtons = 0;
 }
 
+// Letting go must never fail because of a full queue: skips to the current state.
+void makeRoom() {
+  reports.clear();
+  hid_mouse_report_t mouse{};
+  mouse.buttons = lastButtons;
+  const uint16_t none = 0;
+  push(HID_REPORT_ID_KEYBOARD, lastKeys, sizeof(lastKeys));
+  push(HID_REPORT_ID_MOUSE, &mouse, sizeof(mouse));
+  push(HID_REPORT_ID_CONSUMER_CONTROL, &none, sizeof(none));
+}
+
+void dropStrokes() {
+  if (!strokes.empty()) typingEnd = Typing::kAborted;
+  strokes.clear();
+  strokeDown = false;
+}
+
+// Input for a computer that is away or asleep is dropped. Otherwise it would appear much later, wherever the cursor
+// is then. What it does do is wake the computer.
+const char *noHost() {
+  if (tud_mounted() && tud_suspended()) tud_remote_wakeup();
+  return "no_host";
+}
+
 void flushOne() {
   const Report report = reports.front();
   const bool isKeys = report.id == HID_REPORT_ID_KEYBOARD;
   if (isKeys && millis() - lastKeyAt < kKeyGapMs) return;
-  if (usb->SendReport(report.id, report.data, report.size, 20)) reports.pop_front();
+  // Not USBHID::SendReport(): it also reports a failure for what is already on its way, and movement would count twice.
+  if (!tud_hid_n_report(0, report.id, report.data, report.size)) return;
+  reports.pop_front();
   if (isKeys) lastKeyAt = millis();
 }
 }  // namespace
@@ -103,29 +134,25 @@ void end() {
 }
 
 void releaseAll() {
-  strokes.clear();
-  strokeDown = false;
+  dropStrokes();
   reports.clear();
   pushRelease();
 }
 
 void poll() {
   if (!usb) return;
-  if ((keysHeld || lastButtons) && millis() - lastAlive > kKeepAliveMs) {
+  if ((keysHeld && millis() - keysAliveAt > kKeepAliveMs) || (lastButtons && millis() - mouseAliveAt > kKeepAliveMs)) {
     reports.clear();
     pushRelease();
   }
-  if (!tud_mounted()) {
-    // Nobody to type for. Late keys must not appear on the next computer.
-    reports.clear();
-    if (!strokes.empty()) typingDone = true;
-    strokes.clear();
-    strokeDown = false;
+  if (!hostReady()) {
+    releaseAll();
+    releaseDue = true;  // The computer may have fallen asleep with a key down.
     return;
   }
-  if (tud_suspended()) {
-    if (!reports.empty() || !strokes.empty()) tud_remote_wakeup();
-    return;
+  if (releaseDue) {
+    releaseDue = false;
+    releaseAll();
   }
   for (int i = 0; i < 4 && !reports.empty() && usb->ready(); i++) flushOne();
   if (reports.empty() && !strokes.empty()) {
@@ -135,7 +162,7 @@ void poll() {
       report[2] = strokes.front().key;
     } else {
       strokes.pop_front();
-      typingDone = strokes.empty();
+      if (strokes.empty()) typingEnd = Typing::kDone;
     }
     strokeDown = !strokeDown;
     push(HID_REPORT_ID_KEYBOARD, report, sizeof(report));
@@ -157,10 +184,10 @@ bool takeChange() {
   return true;
 }
 
-bool takeTypingDone() {
-  const bool done = typingDone;
-  typingDone = false;
-  return done;
+Typing takeTypingEnd() {
+  const Typing end = typingEnd;
+  typingEnd = Typing::kNone;
+  return end;
 }
 
 const char *keys(JsonObjectConst in) {
@@ -178,9 +205,11 @@ const char *keys(JsonObjectConst in) {
     report[2 + i] = key;
     held = true;
   }
-  if (!push(HID_REPORT_ID_KEYBOARD, report, sizeof(report))) return "busy";
+  if (!hostReady()) return noHost();
+  memcpy(lastKeys, report, sizeof(report));
+  if (!push(HID_REPORT_ID_KEYBOARD, report, sizeof(report))) makeRoom();
   keysHeld = held;
-  keepAlive();
+  keysAliveAt = millis();
   return nullptr;
 }
 
@@ -191,6 +220,7 @@ const char *mouse(JsonObjectConst in) {
       !inRange(in["w"], -127, 127, wheel) || !inRange(in["h"], -127, 127, pan)) {
     return "bad_mouse";
   }
+  if (!hostReady()) return noHost();
   // Movement adds up while the host is slower than the finger.
   if (!reports.empty() && reports.back().id == HID_REPORT_ID_MOUSE && reports.back().data[0] == buttons) {
     auto *last = reinterpret_cast<hid_mouse_report_t *>(reports.back().data);
@@ -200,12 +230,18 @@ const char *mouse(JsonObjectConst in) {
       last->y = sumY;
       last->wheel = sumWheel;
       last->pan = sumPan;
-      keepAlive();
+      mouseAliveAt = millis();
       return nullptr;
     }
   }
   const int steps = std::max(1, (std::max(abs(x), abs(y)) + 126) / 127);
-  if (reports.size() + steps > kMaxReports) return "busy";
+  if (reports.size() + steps > kMaxReports) {
+    if (buttons == lastButtons) return "busy";
+    lastButtons = buttons;
+    mouseAliveAt = millis();
+    makeRoom();
+    return nullptr;
+  }
   int doneX = 0, doneY = 0;
   for (int i = 1; i <= steps; i++) {
     hid_mouse_report_t report{};
@@ -221,7 +257,7 @@ const char *mouse(JsonObjectConst in) {
     push(HID_REPORT_ID_MOUSE, &report, sizeof(report));
   }
   lastButtons = buttons;
-  keepAlive();
+  mouseAliveAt = millis();
   return nullptr;
 }
 
@@ -229,6 +265,7 @@ const char *media(JsonObjectConst in) {
   if (!usb) return "hid_off";
   int usage = -1;
   if (!inRange(in["use"], 1, 0x3FF, usage) || usage < 0) return "bad_key";
+  if (!hostReady()) return noHost();
   if (reports.size() + 2 > kMaxReports) return "busy";
   const uint16_t down = usage, up = 0;
   push(HID_REPORT_ID_CONSUMER_CONTROL, &down, sizeof(down));
@@ -238,11 +275,9 @@ const char *media(JsonObjectConst in) {
 
 const char *type(JsonObjectConst in) {
   if (!usb) return "hid_off";
-  if (!tud_mounted()) return "no_host";
   const JsonArrayConst list = in["keys"];  // modifiers, key, modifiers, key, ...
   const size_t count = list.size() / 2;
   if (count == 0 || list.size() % 2) return "bad_key";
-  if (strokes.size() + count > kMaxStrokes) return "busy";
   std::vector<Stroke> parsed;
   parsed.reserve(count);
   int modifiers = -1;
@@ -256,9 +291,11 @@ const char *type(JsonObjectConst in) {
       modifiers = -1;
     }
   }
+  if (!hostReady()) return noHost();
+  if (strokes.size() + count > kMaxStrokes) return "busy";
   strokes.insert(strokes.end(), parsed.begin(), parsed.end());
   return nullptr;
 }
 
-void keepAlive() { lastAlive = millis(); }
+void keepAlive() { keysAliveAt = mouseAliveAt = millis(); }
 }  // namespace hid

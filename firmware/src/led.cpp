@@ -12,6 +12,7 @@ namespace {
 enum Mode : uint8_t { kOn = 0, kDipOnSend = 1, kFlashOnSend = 2 };
 constexpr const char *kModeNames[] = {"on", "dip", "flash"};
 constexpr uint32_t kMinSignalMs = 140;   // A single frame is too short to notice.
+constexpr uint32_t kConfirmMs = 700;
 constexpr uint32_t kSaveDelayMs = 1500;  // Colour sliders send many updates, flash should see one.
 
 struct Config {
@@ -23,6 +24,7 @@ std::atomic<uint32_t> signalStart{0};
 bool dirty = false;
 uint32_t changedAt = 0;
 int32_t shown = -1;
+uint32_t confirmedAt = 0;
 
 uint8_t scale(uint8_t channel) {
   // Gamma 2.2 so that brightness steps look even and colours match the screen.
@@ -63,6 +65,7 @@ void poll(bool pairing) {
     const float wave = 0.5f - 0.5f * cosf(now % 1200 / 1200.0f * TWO_PI);
     want = static_cast<int32_t>(2 + 70 * wave * wave);
   }
+  if (confirmedAt != 0 && now - confirmedAt < kConfirmMs) want = 0x505050;
   if (want != shown) {
     rgbLedWrite(board::kLed, want >> 16 & 0xFF, want >> 8 & 0xFF, want & 0xFF);
     shown = want;
@@ -70,6 +73,8 @@ void poll(bool pairing) {
   // Not while sending: writing flash holds up the interrupt that feeds the IR LED.
   if (dirty && !sending && now - changedAt > kSaveDelayMs) save();
 }
+
+void confirm() { confirmedAt = millis(); }
 
 void flush() {
   if (dirty) save();

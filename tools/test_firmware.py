@@ -79,7 +79,8 @@ test_firmware = "--no-pairing" not in sys.argv and usb_role() == "serial" and op
 if test_firmware:
     d.forget()
     check("pairing open is advertised", d.scan(want=lambda f: f & 1) is not None)
-    check("pairs while open", d.pair() is None)
+    refused = d.pair()
+    check("pairs while open", refused is None, refused)
     check("connects", d.connect(), getattr(d, "error", ""))
     d.disconnect()
     flags = d.scan()
@@ -213,6 +214,10 @@ for name, fields in (("keys", {"keys": [4]}), ("mouse", {"x": 1}), ("media", {"u
     check(f"hid.{name} refused while off", r and r.get("code") == "hid_off", r)
 
 
+d.send("hid.mode", on=True)
+call("hid.mode", on=False)
+time.sleep(0.4)
+check("changing one's mind keeps the role", usb_role() == "serial" and call("hello")[0]["hid"]["on"] is False)
 check("becomes an input device", set_role(True))
 info, _ = call("hello")
 check("state says so", info["hid"] == {"on": True, "host": True, "caps": False}, info["hid"])
@@ -251,6 +256,16 @@ for x, y in ((1, 0), (-300, 7), (2000, -2000), (127, -127)):
 for i in range(100): d.send("hid.mouse", x=3, y=-2)
 got = inp.events(0.5)
 check("no movement gets lost", (moved(got, 0), moved(got, 1)) == (300, -200), (moved(got, 0), moved(got, 1)))
+call("hid.mouse", b=1)
+call("hid.keys", keys=[4])
+got = []
+for i in range(12):
+    d.send("hid.mouse", x=2000 if i % 2 else -2000)
+    got += keys(inp.events(0))  # Linux drops events that nobody reads in time.
+call("hid.mouse", b=0)
+call("hid.keys", keys=[])
+got += keys(inp.events(0.4))
+check("a full queue does not keep anything down", got[-2:] in ([(272, 0), (30, 0)], [(30, 0), (272, 0)]) and len(got) == 4, got)
 call("hid.mouse", w=-3, h=2)
 got = inp.events()
 check("scrolls", (moved(got, 8), moved(got, 6)) == (-3, 2), got)
@@ -271,6 +286,8 @@ call("hid.type", keys=[0, 5] * 400)
 r, _ = call("hid.type", keys=[0, 5] * 300)
 check("typing queue is limited", r and r.get("code") == "busy", r)
 call("hid.release")
+stopped = d.until("hid.typed", 0.5)
+check("stopped typing is reported", stopped and stopped.get("ok") is False, stopped)
 inp.events()
 check("typing can be stopped", inp.events(0.2) == [])
 for bad in ({"keys": [0]}, {"keys": [0, 300]}, {"keys": []}, {"keys": ["a", 1]}):

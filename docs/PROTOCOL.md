@@ -12,7 +12,7 @@ Lines are cut into packets of any size. The device drops packets when its 16 KB 
 
 ## Pairing
 
-The device can type on whatever computer it is plugged into, so it only talks to bonded phones over an encrypted link. It accepts a new bond only for 60 s after someone touched it: any press while it knows no phone, or the button held while plugging in. The LED then pulses blue. Outside of that time every pairing attempt ends in a disconnect. It remembers 3 phones, a fourth replaces the oldest. There is one connection at a time.
+The device can type on whatever computer it is plugged into, so it only talks to bonded phones over an encrypted link. It accepts a new bond only for 60 s after someone touched it: any press while it knows no phone, or the button held while plugging in. The LED then pulses blue. Outside of that time every pairing attempt ends in a disconnect. Holding the button for 10 s while plugging in makes it forget all phones. It remembers 3 phones, a fourth replaces the oldest. Only LE Secure Connections (Bluetooth 4.2) is accepted. There is one connection at a time.
 
 The advertisement carries manufacturer data for company `0xFFFF`: `E5`, then a byte with bit 0 = pairing is open and bit 1 = knows a phone.
 
@@ -33,10 +33,10 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `ir.keep`, `ir.release` | | See `ir.hold`. `ir.release` does not end a hold started by the button. `ir.keep` is not answered |
 | `ir.learn` | `on` (default true), `pin` (1 or 2), `timeout` (500–120000 ms, default 20000) | Listens to a receiver on the Grove port |
 | `hid.mode` | `on` | Turns the USB port into keyboard and mouse, or back into the serial port. The device restarts for that and is back after about 2 s. Always off after plugging in |
-| `hid.keys` | `mod` (modifier bits), `keys` (up to 6 HID key codes) | The keys that are down right now, not an event. All are let go after 1 s without `hid.keep` or another `hid.*` message, and when the connection is lost |
-| `hid.mouse` | `x`, `y` (±2000), `w`, `h` (scrolling, ±127), `b` (button bits, default unchanged) | Movement and buttons. Same time limit for held buttons |
+| `hid.keys` | `mod` (modifier bits), `keys` (up to 6 HID key codes) | The keys that are down right now, not an event. All are let go after 1 s without `hid.keep` or another `hid.keys`, and when the connection is lost |
+| `hid.mouse` | `x`, `y` (±2000), `w`, `h` (scrolling, ±127), `b` (button bits, default unchanged) | Movement and buttons. Same time limit for held buttons, `hid.mouse` extends it |
 | `hid.media` | `use` (consumer usage, 1–1023) | Presses a media key once |
-| `hid.type` | `keys`: modifiers, key, modifiers, key, … | Types one key after the other, at most 512 waiting. `hid.typed` follows when all are out |
+| `hid.type` | `keys`: modifiers, key, modifiers, key, … | Types one key after the other, at most 512 waiting. `hid.typed` follows when all are out or were dropped |
 | `hid.keep`, `hid.release` | | Keeps held keys down (not answered); lets everything go and stops typing |
 | `test.loopback` | `sig` | Sends on unconnected GPIO5 and answers with `{"t":"test.loopback","id":…,"raw":[…]}`, what was measured |
 | `test.receiver` | `sig` | Emulates a receiver on GPIO1 while learning |
@@ -52,7 +52,7 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `ir.learned` | `raw`: timings in µs, starting with a mark |
 | `ir.learn_timeout` | |
 | `hid.state` | `on`, `host` (a computer recognised the device and is awake), `caps` (its caps lock). Sent on every change |
-| `hid.typed` | |
+| `hid.typed` | `ok`: false if typing was stopped or the computer went away |
 
 `caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`). New features add their own message prefix and capability.
 
@@ -68,4 +68,4 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 
 The chip has one USB port for two roles. As a serial port it is `303a:1001`, which is needed for flashing. As keyboard, mouse and media keys it is `303a:0002`. Key codes are positions on a US keyboard, the computer's layout decides about the character. The app does that translation.
 
-`hid.*` answers `hid_off` in the serial role, `no_host` when no computer is there, `busy` when too much is waiting, `bad_key` or `bad_mouse`.
+`hid.*` answers `hid_off` in the serial role, `no_host` when no computer is there or it is asleep (nothing is kept for later, but it is woken up), `busy` when too much is waiting, `bad_key`, `bad_mouse` or `bad_mode`.

@@ -10,7 +10,8 @@ void poll();
 void releaseAll();  // Also ends typing.
 void describe(JsonObject out);
 bool takeChange();      // True once after something in describe() changed.
-bool takeTypingDone();  // True once after all queued typing went out.
+enum class Typing : uint8_t { kNone, kDone, kAborted };
+Typing takeTypingEnd();  // Once after all queued typing went out or was dropped.
 
 // Return an error code or nullptr.
 const char *keys(JsonObjectConst in);

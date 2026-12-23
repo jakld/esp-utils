@@ -21,5 +21,6 @@ void error(int id, const char *code);
 void openPairing();
 bool pairingOpen();
 bool hasBonds();
+void forgetAll();  // Removes every known phone and ends the connection.
 void disconnect();  // Tells the other side right away, instead of leaving it to a timeout.
 }  // namespace ble_link
