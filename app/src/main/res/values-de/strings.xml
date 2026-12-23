@@ -4,7 +4,7 @@
     <string name="save">Speichern</string>
     <string name="cancel">Abbrechen</string>
     <string name="delete">Löschen</string>
-    <string name="selected">Ausgewählt</string>
+    <string name="state_selected">Ausgewählt</string>
     <string name="needs_device">Steck zuerst deinen AtomS3 an.</string>
 
     <string name="home_plug_in">Steck deinen AtomS3 an</string>

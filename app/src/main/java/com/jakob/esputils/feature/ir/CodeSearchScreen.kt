@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -211,7 +212,7 @@ private fun Setup(state: SearchState, ready: Boolean, model: CodeSearchViewModel
 
 @Composable
 private fun BrandRow(name: String, selected: Boolean, onClick: () -> Unit) {
-    ListRow(name, onClick, end = { if (selected) Icon(Icons.Check, stringResource(R.string.selected), Modifier.size(22.dp), LocalAccent.current) })
+    ListRow(name, onClick, end = { if (selected) Icon(Icons.Check, stringResource(R.string.state_selected), Modifier.size(22.dp), LocalAccent.current) })
 }
 
 @Composable
@@ -248,7 +249,7 @@ private fun Running(state: SearchState, model: CodeSearchViewModel) {
 
 @Composable
 private fun Hits(state: SearchState, model: CodeSearchViewModel, onOpen: (DbRemote) -> Unit) {
-    var chosen by rememberSaveable { mutableStateOf(0) }
+    var chosen by rememberSaveable { mutableIntStateOf(0) }
     val hits = state.hits.orEmpty()
     val candidate = hits.getOrNull(chosen) ?: return
     LazyColumn(contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 8.dp, bottom = DomeSpace)) {

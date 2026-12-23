@@ -268,7 +268,7 @@ private fun ModeCard(mode: LedMode, config: LedConfig, onClick: () -> Unit, modi
         }
         Text(
             stringResource(mode.title()), style = Type.small, color = if (active) Ink.text else Ink.muted,
-            textAlign = TextAlign.Center, minLines = 2, maxLines = 2,
+            textAlign = TextAlign.Center, minLines = 2, maxLines = 3,
         )
     }
 }

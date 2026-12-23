@@ -221,7 +221,7 @@ type: parsed
 protocol: NECext
 address: 02 A0 00 00
 command: 01 FE 00 00
-# remote: Z906
+# remote: Z906 (2)
 name: Power
 type: parsed
 protocol: NECext

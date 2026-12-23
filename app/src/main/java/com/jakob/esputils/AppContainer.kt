@@ -2,6 +2,7 @@ package com.jakob.esputils
 
 import android.content.Context
 import com.jakob.esputils.data.AppPreferences
+import com.jakob.esputils.data.settingsStore
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.UsbTransport
 import com.jakob.esputils.feature.ir.IrController
@@ -15,7 +16,7 @@ import kotlinx.coroutines.SupervisorJob
 /** Everything that lives as long as the app. */
 class AppContainer(context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val prefs = AppPreferences(context)
+    private val prefs = AppPreferences(context.settingsStore)
 
     val session = DeviceSession(UsbTransport(context), scope)
     val led = LedController(session, prefs, scope)

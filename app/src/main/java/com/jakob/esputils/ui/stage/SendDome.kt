@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,15 +43,18 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.jakob.esputils.R
 import com.jakob.esputils.feature.ir.Selection
@@ -149,6 +153,7 @@ fun SendDome(
                 .semantics(mergeDescendants = true) {
                     role = Role.Button
                     contentDescription = label
+                    if (selection == null) disabled()
                     onClick {
                         onTap()
                         true
@@ -171,7 +176,9 @@ fun SendDome(
                 },
             contentAlignment = Alignment.TopCenter,
         ) {
-            AnimatedContent(
+            // The half circle cannot grow with the text, so very large font settings stop here. TalkBack reads all of it.
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) { AnimatedContent(
                 selection,
                 Modifier.padding(top = 18.dp),
                 transitionSpec = {
@@ -194,7 +201,7 @@ fun SendDome(
                         Text(current.source, Modifier.widthIn(max = 124.dp), style = Type.small, color = lerp(Ink.muted, Ink.text, fill), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-            }
+            } }
         }
     }
 }

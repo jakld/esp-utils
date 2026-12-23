@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -108,7 +109,7 @@ fun LearnScreen(app: AppContainer, onBack: () -> Unit, onSaved: (Remote) -> Unit
     val model = viewModel { LearnViewModel(app) }
     val state by model.state.collectAsStateWithLifecycle()
     val device by app.session.state.collectAsStateWithLifecycle()
-    var pin by rememberSaveable { mutableStateOf(1) }
+    var pin by rememberSaveable { mutableIntStateOf(1) }
     val testName = stringResource(R.string.learn_new_signal)
     val testSource = stringResource(R.string.ir_learn)
     val listen = { model.listen(pin, testName, testSource) }

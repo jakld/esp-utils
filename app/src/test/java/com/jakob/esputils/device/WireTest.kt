@@ -1,0 +1,57 @@
+package com.jakob.esputils.device
+
+import com.jakob.esputils.ir.IrCode
+import com.jakob.esputils.ir.IrProtocol
+import com.jakob.esputils.ir.toWave
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WireTest {
+    @Test
+    fun `reads the info message`() {
+        val message = Wire.parse("""{"t":"info","proto":1,"fw":"1.0.0","board":"atoms3-lite","caps":["button","led"],"led":{"mode":"dip","color":"FF8000","bri":120},"armed":false}""")
+        assertEquals(
+            DeviceMessage.Info(DeviceInfo(1, "1.0.0", "atoms3-lite", setOf("button", "led"), LedConfig(LedMode.DIP, 0xFF8000, 120))),
+            message,
+        )
+    }
+
+    @Test
+    fun `ignores everything it does not know`() {
+        listOf("", "ESP-ROM:esp32s3", "{", "{}", """{"t":"future"}""", """{"t":"ack"}""", """{"t":"button"}""", """{"t":"ir.learned","raw":["x"]}""")
+            .forEach { assertNull(it, Wire.parse(it)) }
+    }
+
+    @Test
+    fun `reads events`() {
+        assertEquals(DeviceMessage.Reply(4, null), Wire.parse("""{"t":"ack","id":4}"""))
+        assertEquals(DeviceMessage.Reply(4, "bad_signal"), Wire.parse("""{"t":"err","id":4,"code":"bad_signal"}"""))
+        assertEquals(DeviceMessage.SendStarted(SendSource.BUTTON), Wire.parse("""{"t":"ir.sent","src":"button","phase":"start"}"""))
+        assertEquals(DeviceMessage.SendEnded(SendSource.APP, 3), Wire.parse("""{"t":"ir.sent","src":"app","phase":"end","n":3}"""))
+        assertEquals(DeviceMessage.Learned(listOf(9000, 4500, 560)), Wire.parse("""{"t":"ir.learned","raw":[9000,4500,560]}"""))
+    }
+
+    @Test
+    fun `writes signals within the limits of the firmware`() {
+        val nec = JSONObject(Wire.wave(IrCode.Parsed(IrProtocol.NEC, 0x5A, 0xC3).toWave()).toString())
+        assertEquals(38000, nec.getInt("hz"))
+        val frame = nec.getJSONArray("frames").getJSONObject(0)
+        assertEquals(68, frame.getJSONArray("once").length())
+        assertEquals(4, frame.getJSONArray("rep").length())
+        // Toggle bit: two frames that alternate per press.
+        assertEquals(2, Wire.wave(IrCode.Parsed(IrProtocol.RC5, 1, 2).toWave()).getJSONArray("frames").length())
+    }
+
+    @Test
+    fun `writes the light settings`() {
+        val json = Wire.led(LedConfig(LedMode.FLASH, 0x00000A, 7))
+        assertEquals("00000A", json.getString("color"))
+        assertEquals("flash", json.getString("mode"))
+        assertTrue(json.toString().length < 200)
+        assertFalse(json.has("id"))
+    }
+}

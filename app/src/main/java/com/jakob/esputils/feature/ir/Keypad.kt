@@ -104,22 +104,23 @@ fun Keypad(remote: Remote, actions: KeypadActions, modifier: Modifier = Modifier
     var showRest by rememberSaveable(remote.id) { mutableStateOf(placed.size < 6) }
 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
+        val top = listOf(IrKey.POWER, IrKey.POWER_ON, IrKey.POWER_OFF, IrKey.SOURCE, IrKey.MUTE)
+        if (top.any { it in keys }) Row(horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {
             val power = keys[IrKey.POWER]
             if (power != null) {
                 RoundKey(keys[IrKey.SOURCE], actions)
                 RoundKey(power, actions, size = 76, strong = true)
                 RoundKey(keys[IrKey.MUTE], actions)
             } else {
-                RoundKey(keys[IrKey.POWER_ON], actions, size = 68, strong = true, text = true)
-                RoundKey(keys[IrKey.POWER_OFF], actions, size = 68, text = true)
-                if (IrKey.MUTE in keys) RoundKey(keys[IrKey.MUTE], actions)
+                keys[IrKey.SOURCE]?.let { RoundKey(it, actions) }
+                keys[IrKey.POWER_ON]?.let { RoundKey(it, actions, size = 68, strong = true, text = true) }
+                keys[IrKey.POWER_OFF]?.let { RoundKey(it, actions, size = 68, text = true) }
+                keys[IrKey.MUTE]?.let { RoundKey(it, actions) }
             }
         }
         if (light && (IrKey.BRIGHTER in keys || IrKey.DARKER in keys)) {
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                RoundKey(keys[IrKey.DARKER], actions, size = 64)
-                RoundKey(keys[IrKey.BRIGHTER], actions, size = 64)
+                listOf(IrKey.DARKER, IrKey.BRIGHTER).mapNotNull { keys[it] }.forEach { RoundKey(it, actions, size = 64) }
             }
         }
         if (hasPad) DirectionPad(keys, actions)
@@ -283,6 +284,10 @@ private fun TextKey(button: IrButton, actions: KeypadActions) {
 
 @Composable
 private fun Rocker(up: IrButton?, down: IrButton?, label: String, actions: KeypadActions) {
+    if (up == null || down == null) {
+        RoundKey(up ?: down, actions)
+        return
+    }
     val shape = RoundedCornerShape(36.dp)
     Column(
         Modifier.width(72.dp).height(176.dp).clip(shape).background(Ink.surface).border(1.25.dp, Ink.line, shape),
@@ -295,13 +300,9 @@ private fun Rocker(up: IrButton?, down: IrButton?, label: String, actions: Keypa
 }
 
 @Composable
-private fun RockerHalf(button: IrButton?, actions: KeypadActions, modifier: Modifier) {
-    if (button == null) {
-        Box(modifier.fillMaxWidth())
-    } else {
-        KeySurface(button, actions, RoundedCornerShape(34.dp), modifier.fillMaxWidth(), Color.Transparent) { tint ->
-            Icon(iconFor(button.name), null, Modifier.size(26.dp), tint)
-        }
+private fun RockerHalf(button: IrButton, actions: KeypadActions, modifier: Modifier) {
+    KeySurface(button, actions, RoundedCornerShape(34.dp), modifier.fillMaxWidth(), Color.Transparent) { tint ->
+        Icon(iconFor(button.name), null, Modifier.size(26.dp), tint)
     }
 }
 

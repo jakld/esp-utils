@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -40,7 +41,12 @@ val databaseCategories = listOf(RemoteCategory.TV, RemoteCategory.AUDIO, RemoteC
 
 @Composable
 fun RemoteCategoryChips(selected: RemoteCategory, options: List<RemoteCategory>, modifier: Modifier = Modifier, onSelect: (RemoteCategory) -> Unit) {
-    Row(modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val scroll = rememberScrollState()
+    // The row is wider than most phones: keeps the selected chip in view.
+    LaunchedEffect(selected, scroll.maxValue) {
+        if (scroll.maxValue < Int.MAX_VALUE) scroll.animateScrollTo(scroll.maxValue * options.indexOf(selected).coerceAtLeast(0) / (options.size - 1).coerceAtLeast(1))
+    }
+    Row(modifier.horizontalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { Chip(stringResource(it.title()), it == selected, { onSelect(it) }, icon = it.icon()) }
     }
 }

@@ -39,15 +39,18 @@ fun main(args: Array<String>) {
                 Remote(brandName(brand), modelName(brand, file.nameWithoutExtension), buttons).takeIf { buttons.isNotEmpty() }
             }
         }
-        for ((brand, group) in all.groupBy { it.brand }.toSortedMap(String.CASE_INSENSITIVE_ORDER)) {
-            val slug = brand.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        // By file name, so spellings such as "LG" and "Lg" end up together instead of overwriting each other.
+        for ((slug, group) in all.groupBy { slug(it.brand) }.toSortedMap()) {
+            val brand = group.groupingBy { it.brand }.eachCount().maxBy { it.value }.key
+            val models = mutableSetOf<String>()
             val out = StringBuilder()
             // Identical remotes appear under several model names. The one with the most buttons comes first.
             for (remote in group.distinctBy { r -> r.buttons.map { it.code }.toSet() }.sortedByDescending { it.buttons.size }) {
-                out.append("# remote: ").append(remote.model).append('\n')
+                val model = generateSequence(1) { it + 1 }.map { if (it == 1) remote.model else "${remote.model} ($it)" }.first(models::add)
+                out.append("# remote: ").append(model).append('\n')
                 out.append(IrFile.write(remote.buttons).lineSequence().drop(2).filter { it != "#" }.joinToString("\n"))
                 val keys = IrKey.assign(remote.buttons).size
-                index.append(listOf(category, brand, remote.model, slug, remote.buttons.size, keys).joinToString("\t")).append('\n')
+                index.append(listOf(category, brand, model, slug, remote.buttons.size, keys).joinToString("\t")).append('\n')
                 remotes++
             }
             target.resolve(category).apply { mkdirs() }.resolve("$slug.ir").writeText(out.toString())
@@ -56,6 +59,8 @@ fun main(args: Array<String>) {
     target.resolve("index.tsv").writeText(index.toString())
     println("$remotes remotes, $skipped unusable buttons skipped")
 }
+
+private fun slug(brand: String) = brand.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').also { check(it.isNotEmpty()) { brand } }
 
 private fun brandName(folder: String): String {
     val name = folder.replace('_', ' ').trim()

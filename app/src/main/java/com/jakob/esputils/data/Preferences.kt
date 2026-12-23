@@ -11,11 +11,11 @@ import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
 import kotlinx.coroutines.flow.first
 
-private val Context.store: DataStore<Preferences> by preferencesDataStore("settings")
+val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 /** Small things to remember between starts. */
-class AppPreferences(private val context: Context) {
-    suspend fun led(): LedConfig = context.store.data.first().let { p ->
+class AppPreferences(private val store: DataStore<Preferences>) {
+    suspend fun led(): LedConfig = store.data.first().let { p ->
         val default = LedConfig()
         LedConfig(
             mode = LedMode.entries.firstOrNull { it.wire == p[LED_MODE] } ?: default.mode,
@@ -25,7 +25,7 @@ class AppPreferences(private val context: Context) {
     }
 
     suspend fun saveLed(led: LedConfig) {
-        context.store.edit {
+        store.edit {
             it[LED_MODE] = led.mode.wire
             it[LED_COLOR] = led.color
             it[LED_BRIGHTNESS] = led.brightness
@@ -33,12 +33,12 @@ class AppPreferences(private val context: Context) {
     }
 
     /** Remote id and button name of the last chosen signal. */
-    suspend fun selection(): Pair<String, String>? = context.store.data.first().let { p ->
+    suspend fun selection(): Pair<String, String>? = store.data.first().let { p ->
         p[REMOTE]?.let { remote -> p[BUTTON]?.let { remote to it } }
     }
 
     suspend fun saveSelection(remoteId: String, button: String) {
-        context.store.edit {
+        store.edit {
             it[REMOTE] = remoteId
             it[BUTTON] = button
         }
