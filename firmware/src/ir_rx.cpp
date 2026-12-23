@@ -34,7 +34,7 @@ void listen() {
 void finish(const char *type) {
   JsonDocument doc;
   doc["t"] = type;
-  usb_link::send(doc);
+  ble_link::send(doc);
 }
 }  // namespace
 
@@ -88,7 +88,7 @@ void poll() {
         if (buffer[i].duration1) raw.add(static_cast<uint32_t>(buffer[i].duration1));
       }
       stop();
-      usb_link::send(doc);
+      ble_link::send(doc);
       return;
     }
   }

@@ -116,7 +116,7 @@ void report(Source source, uint32_t tag, const char *phase, int frames) {
   doc["phase"] = phase;
   doc["tag"] = tag;
   if (frames) doc["n"] = frames;
-  usb_link::send(doc);
+  ble_link::send(doc);
 }
 
 bool stillHeld(uint32_t number, const Job &job, uint32_t startedAt) {

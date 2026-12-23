@@ -29,6 +29,15 @@ uint8_t scale(uint8_t channel) {
   const float v = powf(channel / 255.0f, 2.2f) * powf(config.brightness / 255.0f, 2.2f) * 255.0f;
   return (channel && config.brightness && v < 1.0f) ? 1 : static_cast<uint8_t>(lroundf(v));
 }
+
+void save() {
+  Preferences prefs;
+  if (prefs.begin("led", false)) {
+    prefs.putBytes("cfg", &config, sizeof(config));
+    prefs.end();
+  }
+  dirty = false;
+}
 }  // namespace
 
 void begin() {
@@ -45,24 +54,25 @@ void setSending(bool value) {
   sending = value;
 }
 
-void poll() {
+void poll(bool pairing) {
   const uint32_t now = millis();
   const bool signal = sending || (signalStart != 0 && now - signalStart < kMinSignalMs);
   const bool lit = config.mode == kOn || (config.mode == kDipOnSend) != signal;
-  const int32_t want = lit ? (scale(config.r) << 16 | scale(config.g) << 8 | scale(config.b)) : 0;
+  int32_t want = lit ? (scale(config.r) << 16 | scale(config.g) << 8 | scale(config.b)) : 0;
+  if (pairing) {
+    const float wave = 0.5f - 0.5f * cosf(now % 1200 / 1200.0f * TWO_PI);
+    want = static_cast<int32_t>(2 + 70 * wave * wave);
+  }
   if (want != shown) {
     rgbLedWrite(board::kLed, want >> 16 & 0xFF, want >> 8 & 0xFF, want & 0xFF);
     shown = want;
   }
   // Not while sending: writing flash holds up the interrupt that feeds the IR LED.
-  if (dirty && !sending && now - changedAt > kSaveDelayMs) {
-    Preferences prefs;
-    if (prefs.begin("led", false)) {
-      prefs.putBytes("cfg", &config, sizeof(config));
-      prefs.end();
-    }
-    dirty = false;
-  }
+  if (dirty && !sending && now - changedAt > kSaveDelayMs) save();
+}
+
+void flush() {
+  if (dirty) save();
 }
 
 void describe(JsonObject out) {

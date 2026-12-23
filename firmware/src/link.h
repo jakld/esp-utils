@@ -2,16 +2,24 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
 
-// Line-delimited JSON over the built-in USB serial port. See docs/PROTOCOL.md.
-namespace usb_link {
-constexpr int kProtocolVersion = 1;
+// Line-delimited JSON over Bluetooth LE. See docs/PROTOCOL.md.
+// Only bonded phones get through, and bonding needs someone who can touch the device: it is refused
+// unless openPairing() was called. Without that, anyone nearby could type on the computer it is plugged into.
+namespace ble_link {
+constexpr int kProtocolVersion = 2;
 constexpr size_t kMaxLine = 12 * 1024;
 
 using Handler = void (*)(JsonDocument &doc);
 
-void begin(Handler onMessage, void (*onBadLine)(const char *code));
+// All callbacks run in poll().
+void begin(Handler onMessage, void (*onBadLine)(const char *code), void (*onConnection)(bool connected));
 void poll();
-void send(const JsonDocument &doc);  // Thread-safe.
+void send(const JsonDocument &doc);  // Thread-safe. Dropped while nobody is connected.
 void ack(int id);
 void error(int id, const char *code);
-}  // namespace usb_link
+
+void openPairing();
+bool pairingOpen();
+bool hasBonds();
+void disconnect();  // Tells the other side right away, instead of leaving it to a timeout.
+}  // namespace ble_link

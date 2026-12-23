@@ -1,23 +1,33 @@
 #include <Arduino.h>
+#ifdef DEV_SERIAL
+#include <hal/usb_serial_jtag_ll.h>
+#endif
 
 #include "board.h"
+#include "hid.h"
 #include "ir_rx.h"
 #include "ir_signal.h"
 #include "ir_tx.h"
 #include "led.h"
 #include "link.h"
+#include "usb_role.h"
 
 namespace {
+enum class Restart : uint8_t { kNone, kSerial, kInput };
+Restart restart = Restart::kNone;
+uint32_t restartAt = 0;
 std::shared_ptr<const IrSignal> armed;  // What the button sends. Owned by the main loop.
 
 void sendButton(bool down) {
   JsonDocument doc;
   doc["t"] = "button";
   doc["down"] = down;
-  usb_link::send(doc);
+  ble_link::send(doc);
 }
 
 void onButton(bool down) {
+  // A new device: whoever holds it may connect a phone.
+  if (down && !ble_link::hasBonds()) return ble_link::openPairing();
   sendButton(down);
   if (!down) ir_tx::release(ir_tx::Source::kButton);
   else if (armed) ir_tx::press(armed, ir_tx::Source::kButton, true);
@@ -42,7 +52,7 @@ void sendInfo(int id) {
   JsonDocument doc;
   doc["t"] = "info";
   if (id >= 0) doc["id"] = id;
-  doc["proto"] = usb_link::kProtocolVersion;
+  doc["proto"] = ble_link::kProtocolVersion;
 #ifdef IR_DRY_RUN
   doc["fw"] = FW_VERSION "-dry-run";
 #else
@@ -52,10 +62,18 @@ void sendInfo(int id) {
   static const uint32_t boot = esp_random();  // Tells the app that the chip restarted and forgot the armed signal.
   doc["boot"] = boot;
   // Features check these, so an app update can cope with older firmware.
-  for (const char *cap : {"button", "led", "ir.tx", "ir.learn"}) doc["caps"].add(cap);
+  for (const char *cap : {"button", "led", "ir.tx", "ir.learn", "hid"}) doc["caps"].add(cap);
   led::describe(doc["led"].to<JsonObject>());
+  hid::describe(doc["hid"].to<JsonObject>());
   doc["armed"] = armed != nullptr;
-  usb_link::send(doc);
+  ble_link::send(doc);
+}
+
+void sendHidState() {
+  JsonDocument doc;
+  doc["t"] = "hid.state";
+  hid::describe(doc.as<JsonObject>());
+  ble_link::send(doc);
 }
 
 void replyRaw(int id, const char *type, const std::vector<uint32_t> &raw) {
@@ -64,7 +82,7 @@ void replyRaw(int id, const char *type, const std::vector<uint32_t> &raw) {
   if (id >= 0) doc["id"] = id;
   auto arr = doc["raw"].to<JsonArray>();
   for (uint32_t us : raw) arr.add(us);
-  usb_link::send(doc);
+  ble_link::send(doc);
 }
 
 // Signal from the message, or the armed one when it has none.
@@ -108,6 +126,25 @@ void onMessage(JsonDocument &doc) {
     } else {
       ir_rx::stop();
     }
+  } else if (type == "hid.mode") {
+    if (!doc["on"].is<bool>()) {
+      error = "bad_mode";
+    } else if (doc["on"].as<bool>() != usb_role::isInput()) {
+      restart = doc["on"].as<bool>() ? Restart::kInput : Restart::kSerial;
+      restartAt = millis() + 60;  // After the answer went out.
+    }
+  } else if (type == "hid.keys") {
+    error = hid::keys(doc.as<JsonObjectConst>());
+  } else if (type == "hid.mouse") {
+    error = hid::mouse(doc.as<JsonObjectConst>());
+  } else if (type == "hid.media") {
+    error = hid::media(doc.as<JsonObjectConst>());
+  } else if (type == "hid.type") {
+    error = hid::type(doc.as<JsonObjectConst>());
+  } else if (type == "hid.keep") {
+    return hid::keepAlive();
+  } else if (type == "hid.release") {
+    hid::releaseAll();
   } else if (type == "test.loopback") {
     if (auto signal = signalFor(doc, error)) {
       // On an unconnected pin, so nothing in the room reacts.
@@ -124,25 +161,64 @@ void onMessage(JsonDocument &doc) {
     error = "unknown_type";
   }
 
-  if (error) usb_link::error(id, error);
-  else usb_link::ack(id);
+  if (error) ble_link::error(id, error);
+  else ble_link::ack(id);
 }
 
-void onBadLine(const char *code) { usb_link::error(-1, code); }
+void onBadLine(const char *code) { ble_link::error(-1, code); }
+
+void onConnection(bool connected) {
+  if (connected) return sendInfo(-1);
+  // The phone is gone: nothing it holds down may stay down.
+  ir_tx::release(ir_tx::Source::kApp);
+  ir_rx::stop();
+  hid::releaseAll();
+}
+
+#ifdef DEV_SERIAL
+// Test builds only: a "p" opens pairing without a finger on the button. Straight from the hardware buffer.
+void pollDevSerial() {
+  uint8_t data[64];
+  if (!usb_serial_jtag_ll_rxfifo_data_available()) return;
+  const uint32_t size = usb_serial_jtag_ll_read_rxfifo(data, sizeof(data));
+  if (!memchr(data, 'p', size)) return;
+  ble_link::openPairing();
+  usb_serial_jtag_ll_write_txfifo(reinterpret_cast<const uint8_t *>("pairing open\n"), 13);
+  usb_serial_jtag_ll_txfifo_flush();
+}
+#endif
 }  // namespace
 
 void setup() {
   pinMode(board::kButton, INPUT_PULLUP);
+  usb_role::begin();
   led::begin();
   ir_tx::begin();
-  usb_link::begin(onMessage, onBadLine);
-  sendInfo(-1);
+  ble_link::begin(onMessage, onBadLine, onConnection);
+  delay(5);
+  // For another phone: hold the button while plugging in.
+  if (digitalRead(board::kButton) == LOW) ble_link::openPairing();
 }
 
 void loop() {
-  usb_link::poll();
+  ble_link::poll();
   pollButton();
   ir_rx::poll();
-  led::poll();
+  hid::poll();
+  if (hid::takeChange()) sendHidState();
+  if (hid::takeTypingDone()) {
+    JsonDocument doc;
+    doc["t"] = "hid.typed";
+    ble_link::send(doc);
+  }
+#ifdef DEV_SERIAL
+  if (!usb_role::isInput()) pollDevSerial();
+#endif
+  led::poll(ble_link::pairingOpen());
+  if (restart != Restart::kNone && static_cast<int32_t>(millis() - restartAt) >= 0) {
+    led::flush();
+    ble_link::disconnect();
+    usb_role::restartAs(restart == Restart::kInput);
+  }
   delay(1);
 }
