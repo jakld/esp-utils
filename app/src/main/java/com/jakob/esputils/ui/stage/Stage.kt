@@ -103,7 +103,7 @@ fun DeviceStage(stage: StageState, led: LedConfig, sending: Boolean, buttonDown:
         val move = spring<Float>(0.78f, 170f)
         val centre by animateFloatAsState(
             when (scene) {
-                Scene.HOME -> 0.665f
+                Scene.HOME -> 0.655f
                 Scene.LED -> LED_CENTRE
                 Scene.HIDDEN -> 1.02f
             },
@@ -129,6 +129,7 @@ fun DeviceStage(stage: StageState, led: LedConfig, sending: Boolean, buttonDown:
             )
         }
         if (alpha > 0.01f) {
+            LightLink(stage, scene == Scene.HOME)
             Box(
                 Modifier
                     .size(canvas)
@@ -151,6 +152,30 @@ fun DeviceStage(stage: StageState, led: LedConfig, sending: Boolean, buttonDown:
 }
 
 const val LED_CENTRE = 0.335f
+
+/** The connection made visible: light running between the device's port and the phone's. */
+@Composable
+private fun LightLink(stage: StageState, visible: Boolean) {
+    val accent = LocalAccent.current
+    val motion = LocalMotion.current
+    val shown by animateFloatAsState(if (visible) 1f else 0f, tween(200), label = "link")
+    Canvas(Modifier.fillMaxSize()) {
+        val strength = shown * stage.power.value * (1f - stage.dive.value.coerceIn(0f, 1f))
+        if (strength <= 0.01f) return@Canvas
+        val top = size.height * 0.74f
+        val bottom = size.height - (DomeRadius - 10.dp).toPx()
+        val x = size.width / 2
+        fun line(width: Float, alpha: Float) = drawLine(accent.copy(alpha = alpha * strength), Offset(x, top), Offset(x, bottom), width, StrokeCap.Round)
+        line(14.dp.toPx(), 0.10f)
+        line(6.dp.toPx(), 0.22f)
+        line(2.dp.toPx(), 0.9f)
+        if (motion) repeat(2) { i ->
+            val phase = (stage.time * 0.55f + i / 2f) % 1f
+            val y = bottom + (top - bottom) * phase
+            drawCircle(Color.White.copy(alpha = sin(phase * PI.toFloat()) * strength), 2.5.dp.toPx(), Offset(x, y))
+        }
+    }
+}
 
 /** Shown around the port while nothing is connected: this is where the device goes. */
 @Composable

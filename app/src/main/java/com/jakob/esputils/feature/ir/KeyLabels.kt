@@ -8,10 +8,17 @@ import com.jakob.esputils.R
 import com.jakob.esputils.ir.IrKey
 import com.jakob.esputils.ui.components.Icons
 
+private val digits = listOf(
+    IrKey.DIGIT_0, IrKey.DIGIT_1, IrKey.DIGIT_2, IrKey.DIGIT_3, IrKey.DIGIT_4,
+    IrKey.DIGIT_5, IrKey.DIGIT_6, IrKey.DIGIT_7, IrKey.DIGIT_8, IrKey.DIGIT_9,
+).withIndex().associate { (value, key) -> key to value.toString() }
+
 /** A readable name for a button, translated where the meaning is known. */
 @Composable
 fun labelFor(button: String): String {
-    val id = when (IrKey.of(button)) {
+    val key = IrKey.of(button)
+    digits[key]?.let { return it }
+    val id = when (key) {
         IrKey.POWER -> R.string.key_power
         IrKey.POWER_ON -> R.string.key_on
         IrKey.POWER_OFF -> R.string.key_off

@@ -3,9 +3,9 @@ tv	Amazon	FireTV Omni Series 4K	amazon	33	18
 tv	AmazonBasics	TV Remote	amazonbasics	10	10
 tv	Android	TV MXQ	android	18	13
 tv	Apex	APEX LE4643T	apex	12	12
-tv	AWA	MSDV3268O5D0	awa	36	27
+tv	AWA	MSDV3268O5D0	awa	36	29
 tv	Baird	BAIRD T15011DLEDDS RC-6	baird	49	33
-tv	Bauhn	ATV 50FHD4	bauhn	52	27
+tv	Bauhn	ATV 50FHD4	bauhn	52	28
 tv	Bauhn	tv	bauhn	12	12
 tv	BBK	TV LEM-1071	bbk	13	13
 tv	BGH	BLE2814D	bgh	9	8
@@ -17,9 +17,9 @@ tv	Boulanger	Essentiel B TV	boulanger	11	11
 tv	Brandt	B3228HD	brandt	19	19
 tv	Brandt	B3230HD TV	brandt	1	1
 tv	Bush	BUSH TV VL32HDLED	bush	49	30
-tv	Bush	BUSH TV DLED32287HDCNTDFVP	bush	47	30
+tv	Bush	BUSH TV DLED32287HDCNTDFVP	bush	47	32
 tv	Bush	43QT24SB	bush	15	13
-tv	Cadillac	Escalade TV	cadillac	12	8
+tv	Cadillac	Escalade TV	cadillac	12	9
 tv	CCE	RC512 Remote	cce	37	28
 tv	ContinentalEdison	CELED502723	continentaledison	51	32
 tv	ContinentalEdison	CELED32JBL7	continentaledison	25	24
@@ -43,7 +43,7 @@ tv	Element	FullRemote	element	55	28
 tv	Element	TV	element	46	27
 tv	Element	100-Series TV	element	35	24
 tv	Elements	TV	elements	13	13
-tv	Elitelux	L32HD1000	elitelux	38	31
+tv	Elitelux	L32HD1000	elitelux	38	32
 tv	Emerson	EWC13D4	emerson	47	28
 tv	Emerson	remote NH303UD	emerson	32	24
 tv	Emerson	TC0910R	emerson	24	6
@@ -52,7 +52,7 @@ tv	Enseo	full	enseo	28	18
 tv	Enseo	Enseo	enseo	19	14
 tv	Erisson	AL52D B	erisson	29	25
 tv	EssentielB	EssentielB	essentielb	11	11
-tv	Fetch	TV Box AUS	fetch	42	30
+tv	Fetch	TV Box AUS	fetch	42	31
 tv	Ffalcon	SF1 Smart TV	ffalcon	45	34
 tv	FINLUX	FINLUX	finlux	39	31
 tv	FPD	CG40-P3	fpd	48	32
@@ -73,48 +73,48 @@ tv	GuestTek	Marriot Hotel	guesttek	44	29
 tv	GVA	GVA32M7D	gva	20	19
 tv	Haier	L42C1180	haier	48	32
 tv	Hisense	EN3AH39H	hisense	51	29
-tv	Hisense	EN3Y39H	hisense	51	9
+tv	Hisense	EN3Y39H	hisense	51	19
 tv	Hisense	32A4HAU	hisense	48	29
-tv	Hisense	55K3201GUWUS	hisense	44	33
-tv	Hisense	65K3300UW	hisense	44	33
+tv	Hisense	55K3201GUWUS	hisense	44	34
+tv	Hisense	65K3300UW	hisense	44	34
 tv	Hisense	EN 33926A	hisense	38	28
-tv	Hisense	55U6K	hisense	27	15
-tv	Hisense	U7G	hisense	25	16
-tv	Hisense	55E7KQ	hisense	23	17
-tv	Hisense	58R5	hisense	23	18
-tv	Hisense	K321UW	hisense	22	15
+tv	Hisense	55U6K	hisense	27	16
+tv	Hisense	U7G	hisense	25	19
+tv	Hisense	55E7KQ	hisense	23	19
+tv	Hisense	58R5	hisense	23	19
+tv	Hisense	K321UW	hisense	22	18
 tv	Hisense	RokuTV	hisense	19	12
 tv	Hisense	TV ZDB2190126	hisense	16	14
 tv	Hisense	ER22601A	hisense	13	12
 tv	Hitachi	49141	hitachi	48	30
 tv	Hitachi	CLE-1031	hitachi	45	33
 tv	Hitachi	LE46H508	hitachi	44	29
-tv	Hitachi	RC43140	hitachi	43	32
+tv	Hitachi	RC43140	hitachi	43	33
 tv	Hitachi	43140	hitachi	19	14
 tv	Hitachi	SmartTV 43140	hitachi	15	14
-tv	Hotels	Marriott-BONVoY Remote	hotels	32	20
+tv	Hotels	Marriott-BONVoY Remote	hotels	32	21
 tv	Hotels	Hilton Connected Room Remote	hotels	17	12
 tv	Insignia	NS 40D510NA17	insignia	31	24
 tv	Insignia	Insignia	insignia	14	14
 tv	Insignia	NS RCFNA 21	insignia	1	1
-tv	JVC	RMT-JR01	jvc	42	28
+tv	JVC	RMT-JR01	jvc	42	29
 tv	JVC	LT-49HW97U	jvc	27	25
 tv	JVC	4KTV	jvc	14	14
 tv	Kendo	CP20M36VT	kendo	12	7
-tv	Kogan	KALED50XU9210STB	kogan	33	27
+tv	Kogan	KALED50XU9210STB	kogan	33	29
 tv	Kraft	KRAFT KTV	kraft	15	15
 tv	LG	MKJ39170828 Service	lg	65	28
 tv	LG	32LF650V	lg	51	33
-tv	LG	32LW4500	lg	50	27
+tv	LG	32LW4500	lg	50	29
 tv	LG	AKB72914048	lg	49	32
 tv	LG	24LJ4840	lg	48	34
-tv	LG	75UJ6470	lg	48	32
+tv	LG	75UJ6470	lg	48	33
 tv	LG	AKB74915305	lg	48	30
-tv	LG	AKB75375608	lg	48	28
+tv	LG	AKB75375608	lg	48	29
 tv	LG	AKB75675311	lg	48	28
 tv	LG	TV AKB75375604	lg	48	32
-tv	LG	AKB72915206	lg	44	32
-tv	LG	AKB69680401	lg	38	24
+tv	LG	AKB72915206	lg	44	33
+tv	LG	AKB69680401	lg	38	25
 tv	LG	AKB75855501	lg	36	30
 tv	LG	AKB76043102	lg	35	29
 tv	LG	43NANO779PA	lg	33	23
@@ -150,12 +150,12 @@ tv	Medion	MD31802	medion	24	24
 tv	Medion	MD21302	medion	12	10
 tv	Mivar	LCD TV	mivar	14	14
 tv	MontgomeryWard	Montgomery Ward JSA12232	montgomeryward	26	7
-tv	NEC	E425	nec	42	26
+tv	NEC	E425	nec	42	27
 tv	NEC	NEC	nec	26	20
 tv	Neo	TV	neo	14	14
 tv	Nevir	NEVIR NVR-7409-39HD-N	nevir	50	22
 tv	Oky	TV	oky	7	7
-tv	Onn	Roku TV	onn	29	11
+tv	Onn	Roku TV	onn	29	14
 tv	Panasonic	58JX800 Series	panasonic	53	30
 tv	Panasonic	N2QAYB000752 Full	panasonic	53	31
 tv	Panasonic	N2QAYA 152	panasonic	50	32
@@ -163,9 +163,9 @@ tv	Panasonic	TX-40HX800B	panasonic	50	29
 tv	Panasonic	N2QAYB001109 full	panasonic	49	33
 tv	Panasonic	N2QAYB000926	panasonic	49	33
 tv	Panasonic	TX 42AS650E	panasonic	49	32
-tv	Panasonic	N2QAYB000705	panasonic	47	32
+tv	Panasonic	N2QAYB000705	panasonic	47	33
 tv	Panasonic	TC-P50S2	panasonic	46	33
-tv	Panasonic	TH-43HS550K	panasonic	44	30
+tv	Panasonic	TH-43HS550K	panasonic	44	32
 tv	Panasonic	TX 43GXW584	panasonic	42	32
 tv	Panasonic	Viera	panasonic	38	22
 tv	Panasonic	TX29AS10C	panasonic	24	21
@@ -181,10 +181,10 @@ tv	Philips	TV Universal	philips	46	31
 tv	Philips	50PUT6103 79	philips	45	33
 tv	Philips	TV 7956 Series	philips	45	34
 tv	Philips	TV 48OLED806	philips	44	34
-tv	Philips	32PFL4208T	philips	43	32
+tv	Philips	32PFL4208T	philips	43	33
 tv	Philips	32PFL7403S	philips	36	25
 tv	Philips	TV 14PV172 08	philips	32	13
-tv	Philips	TV 7000LED 42PFL7695H	philips	32	24
+tv	Philips	TV 7000LED 42PFL7695H	philips	32	25
 tv	Philips	32PFL7962D12	philips	31	21
 tv	Philips	436M6VBPAB	philips	27	24
 tv	Philips	40HFL3010T12	philips	25	23
@@ -198,10 +198,10 @@ tv	Philips	TV	philips	12	11
 tv	Philips	sf256	philips	5	5
 tv	Philips	generic	philips	1	1
 tv	Pioneer	Kuro PDP LX508A	pioneer	51	17
-tv	Planar	EP5814K raw	planar	38	9
+tv	Planar	EP5814K raw	planar	38	10
 tv	Platinum	PT2020LED	platinum	41	28
 tv	PrismPlus	PrismPlus	prismplus	14	12
-tv	RCA	RCR314WR  RCA313BR	rca	31	27
+tv	RCA	RCR314WR  RCA313BR	rca	31	28
 tv	RCA	CRK50A	rca	28	16
 tv	RCA	RT2471 AC	rca	24	19
 tv	RCA	RokuTV RTR4061-B-CA	rca	20	11
@@ -210,33 +210,33 @@ tv	RCA	RLDED3258A-B	rca	17	11
 tv	RCA	TV 2	rca	14	14
 tv	RCA	P46731AT TV	rca	8	7
 tv	Roku	Standalone	roku	11	9
-tv	Samsung	LE40R87BD	samsung	54	16
+tv	Samsung	LE40R87BD	samsung	54	32
 tv	Samsung	BN59-01179A	samsung	51	27
-tv	Samsung	AA59-00484A	samsung	49	29
+tv	Samsung	AA59-00484A	samsung	49	30
 tv	Samsung	BN59-01081A	samsung	49	23
 tv	Samsung	BN59-01178W	samsung	49	28
 tv	Samsung	UE48JU6490U	samsung	49	29
 tv	Samsung	UN60JU6500	samsung	49	31
-tv	Samsung	AA59-00443A	samsung	48	30
-tv	Samsung	AA59-00580A	samsung	48	29
+tv	Samsung	AA59-00443A	samsung	48	31
+tv	Samsung	AA59-00580A	samsung	48	30
 tv	Samsung	H6300 TV	samsung	48	29
 tv	Samsung	UN40C5000QFXZA	samsung	48	33
 tv	Samsung	AA-00721A	samsung	44	31
-tv	Samsung	AA59-00741A	samsung	44	27
+tv	Samsung	AA59-00741A	samsung	44	28
 tv	Samsung	BN59-01180A	samsung	44	30
 tv	Samsung	BN59-01247A	samsung	44	30
-tv	Samsung	BN59-01301A	samsung	44	30
-tv	Samsung	BN59-01315J	samsung	44	29
+tv	Samsung	BN59-01301A	samsung	44	31
+tv	Samsung	BN59-01315J	samsung	44	30
 tv	Samsung	TV Full	samsung	44	18
 tv	Samsung	UE32F4000	samsung	44	29
 tv	Samsung	BN59-01175N	samsung	43	29
-tv	Samsung	BN59-01303A	samsung	43	28
+tv	Samsung	BN59-01303A	samsung	43	29
 tv	Samsung	BN59-01315B	samsung	43	29
 tv	Samsung	AA59-00714A	samsung	42	19
 tv	Samsung	LW17E34C	samsung	40	18
 tv	Samsung	Royal Caribbean	samsung	39	27
-tv	Samsung	Broadband Hospitality	samsung	37	26
-tv	Samsung	BN59-00511A	samsung	34	26
+tv	Samsung	Broadband Hospitality	samsung	37	27
+tv	Samsung	BN59-00511A	samsung	34	27
 tv	Samsung	UE32F4000AW	samsung	31	25
 tv	Samsung	AA59	samsung	29	25
 tv	Samsung	Samsung	samsung	27	24
@@ -270,7 +270,7 @@ tv	Sankey	TV	sankey	56	29
 tv	Sanyo	UR77EC2703-3	sanyo	32	24
 tv	Sanyo	DP26640	sanyo	32	24
 tv	Sanyo	ds32224	sanyo	24	18
-tv	Sanyo	FW40R49FC	sanyo	20	14
+tv	Sanyo	FW40R49FC	sanyo	20	15
 tv	Sceptre	8142026670003C	sceptre	44	26
 tv	Sceptre	H24	sceptre	42	24
 tv	SEG	MALTA	seg	22	22
@@ -288,17 +288,17 @@ tv	Sharp	tv	sharp	3	3
 tv	Silver	LE410004	silver	15	13
 tv	SkyVue	SKYVUE 03SI-RI	skyvue	43	29
 tv	SkyVue	SkyVue	skyvue	1	1
-tv	Soniq	Z24Z15B	soniq	33	25
+tv	Soniq	Z24Z15B	soniq	33	28
 tv	Soniq	QSP500TV6	soniq	25	24
-tv	Soniq	E32W13B	soniq	21	15
+tv	Soniq	E32W13B	soniq	21	16
 tv	Soniq	E55V13A	soniq	15	14
 tv	Sony	SFRTV5	sony	54	22
 tv	Sony	Bravia KD-55XF80xx-49XF80xx-43XF80xx	sony	53	33
 tv	Sony	RMT TX100D	sony	51	31
 tv	Sony	RM ED045	sony	50	34
-tv	Sony	RM-GD014	sony	49	32
+tv	Sony	RM-GD014	sony	49	33
 tv	Sony	Bravia K-65XR70M2	sony	48	36
-tv	Sony	RMF-TX500U	sony	46	32
+tv	Sony	RMF-TX500U	sony	46	33
 tv	Sony	RMT TB400U	sony	46	31
 tv	Sony	XBR RM-TD017	sony	46	29
 tv	Sony	RM-YD028	sony	39	28
@@ -318,7 +318,7 @@ tv	Sony	XBR	sony	12	12
 tv	Sony	XBR RMT-TX200U	sony	7	7
 tv	Sony	KDL-55HX850	sony	1	1
 tv	Starwind	TV	starwind	16	14
-tv	Strong	RCU-Z400N	strong	57	30
+tv	Strong	RCU-Z400N	strong	57	31
 tv	Strong	32HX4003	strong	33	22
 tv	Strong	TVD221 B1825	strong	16	9
 tv	Strong	STR7004	strong	6	6
@@ -331,7 +331,7 @@ tv	TCL	65C635K	tcl	45	33
 tv	TCL	LED49D2930	tcl	37	28
 tv	TCL	Roku TV	tcl	24	13
 tv	TCL	43S446	tcl	23	12
-tv	TCL	40S615	tcl	22	15
+tv	TCL	40S615	tcl	22	18
 tv	TCL	50S423	tcl	20	13
 tv	TCL	Roku TV 55S405	tcl	20	15
 tv	TCL	UnknownModel1	tcl	16	13
@@ -346,7 +346,7 @@ tv	Telefunken	d32f660x5cwi	telefunken	36	27
 tv	Telefunken	L65F249i3C	telefunken	33	27
 tv	Telefunken	TF-LED19S64T2	telefunken	24	24
 tv	Telefunken	TF-LED32S54T2	telefunken	24	24
-tv	Telekom	Entertain	telekom	40	19
+tv	Telekom	Entertain	telekom	40	20
 tv	Tevion	3221TS	tevion	16	14
 tv	Thomson	40FS3003	thomson	35	28
 tv	Thomson	UnknownModel1	thomson	6	6
@@ -369,7 +369,7 @@ tv	ViewSonic	Viewsonic RC52A 11	viewsonic	5	4
 tv	Viore	TV LC37VF72	viore	36	21
 tv	Vitec	Exterity IPTV	vitec	16	13
 tv	Vizio	V405-H19	vizio	55	26
-tv	Vizio	XRT122	vizio	43	27
+tv	Vizio	XRT122	vizio	43	28
 tv	Vizio	V705-G1	vizio	38	25
 tv	Vizio	XRT136	vizio	38	24
 tv	Vizio	E190VA Razor	vizio	37	25
@@ -394,11 +394,11 @@ audio	Adastra	WA215	adastra	14	9
 audio	Adcom	GTP500II	adcom	24	11
 audio	Aiwa	RC-T506	aiwa	43	13
 audio	Aiwa	AIWA XR-EM300	aiwa	28	17
-audio	Amazon	Firetv EVG487	amazon	12	8
+audio	Amazon	Firetv EVG487	amazon	12	9
 audio	ASR	EMITTER1HD	asr	7	4
 audio	Audac	IMEO2	audac	16	8
 audio	Audioengine	a5	audioengine	4	3
-audio	Auna	AV2 CD508	auna	32	17
+audio	Auna	AV2 CD508	auna	32	19
 audio	Bauhn	MD44055	bauhn	17	10
 audio	Bestisan	7020	bestisan	20	10
 audio	Biseoamz	DY29S	biseoamz	21	5
@@ -415,12 +415,12 @@ audio	Bose	CINEMATE 1 SR	bose	4	4
 audio	Bose	Solo Soundbar	bose	4	4
 audio	Bose	Solo	bose	3	3
 audio	Bowers and Wilkins	Zeppelin Air (with 30-pin connector)	bowers-and-wilkins	7	7
-audio	Bumpboxx	Bumpboxx	bumpboxx	30	15
+audio	Bumpboxx	Bumpboxx	bumpboxx	30	17
 audio	CambridgeAudio	650A	cambridgeaudio	28	13
 audio	Canton	Smart10	canton	17	13
 audio	Clatronic	SLS570	clatronic	16	7
 audio	Comhear	YARRA 3DX	comhear	18	6
-audio	Como Audio	Como audio	como-audio	12	9
+audio	Como Audio	Como audio	como-audio	12	10
 audio	Craig	CHT912	craig	18	5
 audio	Craig	CHT904	craig	15	5
 audio	Craig	CHT729	craig	14	7
@@ -430,8 +430,8 @@ audio	Creative	Soundbar creative stage	creative	19	7
 audio	Creative	z5400	creative	18	6
 audio	Creative	SoundBlaster Katana MF8245	creative	16	8
 audio	Denon	RC1253	denon	41	17
-audio	Denon	AVR-2113CI Main	denon	38	15
-audio	Denon	AVR-2113CI Zone 2	denon	32	15
+audio	Denon	AVR-2113CI Main	denon	38	16
+audio	Denon	AVR-2113CI Zone 2	denon	32	16
 audio	Denon	Home 550	denon	19	7
 audio	Denon	RC-1236	denon	18	5
 audio	Denon	DRA 365R	denon	16	4
@@ -464,7 +464,7 @@ audio	Emotiva	PT100 TA100	emotiva	8	7
 audio	Fluance	AI40	fluance	12	10
 audio	Fosi Audio	ZD3	fosi-audio	13	8
 audio	Fossi Audio	ZH3	fossi-audio	13	8
-audio	Generic Unknown Brand	Dream Aurora AC6923	generic-unknown-brand	29	9
+audio	Generic Unknown Brand	Dream Aurora AC6923	generic-unknown-brand	29	13
 audio	Generic Unknown Brand	Quacker LED Speaker	generic-unknown-brand	21	12
 audio	Generic Unknown Brand	bl-xk01	generic-unknown-brand	21	5
 audio	Geneva	Sound System Model L	geneva	22	10
@@ -503,7 +503,7 @@ audio	Klipsch	r41pm	klipsch	14	6
 audio	Klipsch	Soundbar	klipsch	10	5
 audio	Klipsch	Heritage Three ii	klipsch	10	6
 audio	Kmouk	KM-HSB001	kmouk	13	8
-audio	Kogan	KASBD150HA	kogan	14	8
+audio	Kogan	KASBD150HA	kogan	14	9
 audio	Larksound	L200	larksound	20	10
 audio	LG	NB5541	lg	23	22
 audio	LG	AKB74815321	lg	18	8
@@ -514,7 +514,7 @@ audio	LG	SLM3D	lg	14	8
 audio	LG	LAP340	lg	8	5
 audio	LG	Soundbar	lg	8	5
 audio	Logitech	Z-5500	logitech	16	6
-audio	Logitech	Logi WD216XM	logitech	14	11
+audio	Logitech	Logi WD216XM	logitech	14	12
 audio	Logitech	Z906	logitech	14	5
 audio	Logitech	Z906	logitech	6	3
 audio	Majority	K2 SoundBar	majority	12	7
@@ -524,23 +524,23 @@ audio	MCM Custom Audio	MCM Volume Control 50-8394	mcm-custom-audio	3	3
 audio	Microlab	SOLO11	microlab	13	10
 audio	Microlab	PRO1	microlab	12	6
 audio	Microlab	RC071	microlab	9	6
-audio	NAD	Amp 1	nad	17	8
+audio	NAD	Amp 1	nad	17	10
 audio	NAD	712	nad	14	4
 audio	NAD	DR2 D3020V1	nad	14	8
-audio	Naim	Muso	naim	12	5
+audio	Naim	Muso	naim	12	6
 audio	Nakamichi	NAKAMICHI RM 4TA	nakamichi	42	4
 audio	No name	Amz snd bar	no-name	9	6
 audio	No name	BLAUPUNKT SB1021	no-name	7	5
 audio	No name	Soundblasterx	no-name	7	7
-audio	Onkyo	RC866M Receiver	onkyo	57	20
+audio	Onkyo	RC866M Receiver	onkyo	57	21
 audio	Onkyo	RC898M	onkyo	50	27
 audio	Onkyo	RC627S	onkyo	45	21
-audio	Onkyo	RC972R	onkyo	42	14
-audio	Onkyo	tx nr686	onkyo	32	12
+audio	Onkyo	RC972R	onkyo	42	16
+audio	Onkyo	tx nr686	onkyo	32	14
 audio	Onkyo	Onkyo	onkyo	25	11
 audio	Onn	sound bar and subwoofer	onn	13	7
 audio	Ottolives	ROHS BL XK01	ottolives	17	6
-audio	Panasonic	N2QAYB000210	panasonic	47	25
+audio	Panasonic	N2QAYB000210	panasonic	47	26
 audio	Panasonic	N2QAYB001009	panasonic	47	32
 audio	Panasonic	SC-AK15	panasonic	31	15
 audio	Panasonic	SA PM602	panasonic	20	14
@@ -560,20 +560,20 @@ audio	Philips	HTS8010S	philips	17	16
 audio	Philips	CSS2133B	philips	13	7
 audio	Philips	Soundbar-HTL2060 94	philips	13	8
 audio	Philips	TAB5105 79	philips	12	7
-audio	Philips	FW21	philips	12	6
+audio	Philips	FW21	philips	12	8
 audio	Philips	HTL2161B Soundbar	philips	3	3
-audio	Pioneer	XXD3105	pioneer	61	25
+audio	Pioneer	XXD3105	pioneer	61	26
 audio	Pioneer	XXD3089	pioneer	51	9
-audio	Pioneer	RC-974R	pioneer	43	17
+audio	Pioneer	RC-974R	pioneer	43	18
 audio	Pioneer	SX-Q180	pioneer	33	15
 audio	Pioneer	AXD7741	pioneer	18	9
 audio	Pioneer	VSX-D1-S	pioneer	6	4
 audio	Pioneer	DC-Z72	pioneer	3	3
-audio	PolkAudio	POLK RE9641 1	polkaudio	18	7
+audio	PolkAudio	POLK RE9641 1	polkaudio	18	9
 audio	PolkAudio	Polk Signa S4 RE6214 1	polkaudio	15	6
 audio	Portta	Toslink Audio Switcher	portta	3	0
 audio	Promethean	ActivSoundBar ASB-40	promethean	6	5
-audio	PRORECK	Party 15	proreck	21	5
+audio	PRORECK	Party 15	proreck	21	15
 audio	Pyle	P2203ABTU	pyle	48	20
 audio	Q Acoustics	M40	q-acoustics	11	8
 audio	Quantis	LSW-1	quantis	8	5
@@ -583,13 +583,13 @@ audio	Revo	Superconnect BZAWDFB0315H2	revo	28	21
 audio	Rio	Sonic Blue 059PXC	rio	29	20
 audio	Ruark	MR1	ruark	6	4
 audio	Samsung	AH59-02547B Soundbar	samsung	32	10
-audio	Samsung	HW-FM45	samsung	32	8
+audio	Samsung	HW-FM45	samsung	32	9
 audio	Samsung	Soundbar HW-T400	samsung	17	10
 audio	Samsung	AH59-02758A	samsung	15	9
 audio	Samsung	AH59-02767C	samsung	15	11
 audio	Samsung	AH59002692H	samsung	15	8
 audio	Samsung	SK10Y	samsung	14	5
-audio	Samsung	AH59 Soundbar	samsung	13	7
+audio	Samsung	AH59 Soundbar	samsung	13	8
 audio	Samsung	MX-T50	samsung	12	7
 audio	Samsung	Soundbar	samsung	10	5
 audio	Samsung	Soundbar Q600A	samsung	8	5
@@ -608,17 +608,17 @@ audio	Sony	STR-DN1080	sony	40	20
 audio	Sony	RMT-AA400U	sony	38	15
 audio	Sony	Soundbar HT-XT3	sony	37	22
 audio	Sony	STR-DH590	sony	37	18
-audio	Sony	RMT-AA320U AV	sony	35	14
-audio	Sony	STR-DH550	sony	34	15
+audio	Sony	RMT-AA320U AV	sony	35	15
+audio	Sony	STR-DH550	sony	34	16
 audio	Sony	MHC-GS300AV	sony	33	6
 audio	Sony	RM AMU009 Sony Audio System CMT	sony	29	14
 audio	Sony	CMT-EH10	sony	26	9
-audio	Sony	SONY RMT-AH412U	sony	22	13
+audio	Sony	SONY RMT-AH412U	sony	22	14
 audio	Sony	RM-SC30	sony	22	7
-audio	Sony	Soundbar RMT-AH411U	sony	20	8
+audio	Sony	Soundbar RMT-AH411U	sony	20	10
 audio	Sony	RM-SCU37	sony	17	7
-audio	Sony	HW-T400	sony	16	8
-audio	Sony	MHC GSX75	sony	13	6
+audio	Sony	HW-T400	sony	16	10
+audio	Sony	MHC GSX75	sony	13	9
 audio	Sony	RM-AAP103	sony	12	5
 audio	Sony	SRS-GU10iP	sony	9	8
 audio	Sony	TA-F261R	sony	7	2
@@ -627,17 +627,17 @@ audio	Sony	Amp	sony	5	5
 audio	Sony	Old XBR	sony	4	4
 audio	Sony	I-WXH-80	sony	4	4
 audio	Sony	MHC-EC69	sony	3	3
-audio	Steljes	Desktop Speakers	steljes	4	2
+audio	Steljes	Desktop Speakers	steljes	4	4
 audio	TaoTronics	TT-SK023 Sound Bar	taotronics	13	8
 audio	TaoTronics	Taotronics TT-SK026	taotronics	12	5
 audio	TCL	TS5010	tcl	27	10
-audio	TCL	TS8132	tcl	25	12
+audio	TCL	TS8132	tcl	25	13
 audio	TEAC	RC-1313	teac	20	9
-audio	Technics	EUR646496	technics	44	21
+audio	Technics	EUR646496	technics	44	22
 audio	Terratec	terratec m3po	terratec	18	10
 audio	Teufel	Cinebar 11	teufel	22	7
 audio	Teufel	Cinebase Soundbar	teufel	16	5
-audio	Teufel	3SIXTY	teufel	15	12
+audio	Teufel	3SIXTY	teufel	15	13
 audio	Teufel	CEM500RC	teufel	4	4
 audio	Thonet and Vander	Vertrag BT Optical	thonet-and-vander	8	5
 audio	Toshiba	RM-V329	toshiba	25	18
@@ -648,7 +648,7 @@ audio	V-TAC	Soundor8 VT-6000W	v-tac	21	14
 audio	Vizio	V51x-J6	vizio	57	10
 audio	Vizio	V51-H6	vizio	56	12
 audio	Vizio	SB3651 E6	vizio	45	9
-audio	Vizio	Soundbar	vizio	43	10
+audio	Vizio	Soundbar	vizio	43	12
 audio	Vizio	SB4051-C0	vizio	28	6
 audio	Vizio	SB362An-F6	vizio	13	8
 audio	Vizio	XRS321-C	vizio	10	6
@@ -663,7 +663,7 @@ audio	Yamaha	RAV203 V473170 US	yamaha	29	14
 audio	Yamaha	AX-396	yamaha	27	3
 audio	Yamaha	HTR3063	yamaha	23	21
 audio	Yamaha	RX	yamaha	19	10
-audio	Yamaha	SR-B20A	yamaha	18	4
+audio	Yamaha	SR-B20A	yamaha	18	6
 audio	Yamaha	YAS-108	yamaha	18	6
 audio	Yamaha	A-S201	yamaha	17	7
 audio	Yamaha	RXA860	yamaha	15	4
@@ -772,17 +772,17 @@ projector	Rayfoto	Projector	rayfoto	16	10
 projector	RIF6	cube-projector-raw	rif6	11	10
 projector	SAKAWA	Projector	sakawa	3	3
 projector	Samsung	Freestyle Gen2	samsung	21	10
-projector	Samsung	VG-TM2360E	samsung	18	13
+projector	Samsung	VG-TM2360E	samsung	18	14
 projector	Samsung	SP-LSP3BLAXXU	samsung	16	8
 projector	Sharp	RRMCGA664WJSA Notevision XR-32S-L	sharp	29	8
 projector	SMART	Projectors	smart	13	11
 projector	Sony	RM PJ1000	sony	84	10
 projector	Sony	RM PJ24	sony	37	8
 projector	Sony	RM PJ27	sony	37	12
-projector	Sony	RM-PJ30 ID-1	sony	35	13
-projector	Sony	RM-PJ30 ID-2	sony	35	13
-projector	Sony	RM-PJ30 ID-3	sony	35	13
-projector	Sony	RM-PJ30 ID-4	sony	35	13
+projector	Sony	RM-PJ30 ID-1	sony	35	15
+projector	Sony	RM-PJ30 ID-2	sony	35	15
+projector	Sony	RM-PJ30 ID-3	sony	35	15
+projector	Sony	RM-PJ30 ID-4	sony	35	15
 projector	StereoBoomm	Stereoboomm MMP-250	stereoboomm	15	14
 projector	Thunrlge	X1BQ	thunrlge	15	12
 projector	TOPTRO	TR25	toptro	14	12
@@ -790,13 +790,13 @@ projector	TopVisionTec	TopVision	topvisiontec	12	12
 projector	Vamvo	YG300 Pro Mini	vamvo	13	12
 projector	Vankyo	V630W	vankyo	16	14
 projector	ViewSonic	Projector PA503W-2	viewsonic	28	13
-projector	ViewSonic	X1 Projector	viewsonic	16	15
+projector	ViewSonic	X1 Projector	viewsonic	16	16
 projector	ViewSonic	M1 Mini Plus	viewsonic	12	11
 projector	Vivitek	Vivitek	vivitek	35	16
 projector	Vivitek	2 Projector	vivitek	1	1
 projector	Wanbo	T6 Max	wanbo	14	11
 projector	WeWatch	v10 Projector	wewatch	13	12
-projector	WiMiUS	Wimius K1	wimius	16	14
+projector	WiMiUS	Wimius K1	wimius	16	15
 projector	WiMiUS	s25	wimius	11	11
 projector	Yaber	Y23	yaber	15	12
 projector	Yaber	L2S	yaber	11	10
@@ -805,12 +805,12 @@ light	ADJ	UC-IR	adj	19	11
 light	Airivo	AIRIVO NorthernLights	airivo	20	6
 light	AIRUEEK Sonic LED Lamp	AIRUEEK Sonic LED Lamp	airueek-sonic-led-lamp	12	10
 light	Amazon	LED Lights	amazon	17	8
-light	American Lighting	Neon Flex Light	american-lighting	24	9
+light	American Lighting	Neon Flex Light	american-lighting	24	11
 light	American Lighting	LED	american-lighting	17	4
 light	Antizer Flameless Candles	Antizer Flameless Candles	antizer-flameless-candles	6	4
-light	Aoguerbe	BRSW04	aoguerbe	24	4
+light	Aoguerbe	BRSW04	aoguerbe	24	6
 light	Arlec	LVX964	arlec	12	6
-light	Artika	Europa 21in chrome	artika	13	3
+light	Artika	Europa 21in chrome	artika	13	4
 light	AuraGlow	LED	auraglow	12	12
 light	AuraLED	ColorStrip	auraled	23	12
 light	Baltimore	LED Light Strip	baltimore	14	6
@@ -827,8 +827,8 @@ light	Briloner	Ceiling Light	briloner	9	4
 light	Briloner	leuchten	briloner	2	2
 light	Brizled LED Icicle Lights	Brizled Christmas Icicle Lights	brizled-led-icicle-lights	19	11
 light	Cadrim	Puck Lights	cadrim	19	11
-light	Calex	LED strip	calex	18	9
-light	Cameo	CLPFLAT1REMOTE	cameo	20	5
+light	Calex	LED strip	calex	18	11
+light	Cameo	CLPFLAT1REMOTE	cameo	20	7
 light	CandleChoice LED	CandleChoice	candlechoice-led	8	2
 light	Century	SRSOL509040	century	12	4
 light	Chauvet	DJ IRC6	chauvet	26	15
@@ -857,7 +857,7 @@ light	Govee	TV Backlights	govee	16	7
 light	Govee	Striplights	govee	10	7
 light	HGomx	Saturn LED Lamp	hgomx	24	9
 light	HLKZine	Astronaut Star Projector	hlkzine	12	1
-light	HomeMost LED	HomeMostLight	homemost-led	10	3
+light	HomeMost LED	HomeMostLight	homemost-led	10	4
 light	Hovvida	LED	hovvida	44	15
 light	Hxweiye	HXWEIYE 300LED Fairy Curtain Lights	hxweiye	17	3
 light	iDual	JEDI Lighting LED Light	idual	26	8
@@ -875,9 +875,9 @@ light	Kikilive	Jelly Lamp	kikilive	25	12
 light	Kiwong	333SolarLedLight	kiwong	5	2
 light	KODA	LM030008-1	koda	23	4
 light	Kohree	LED Lights	kohree	10	4
-light	KooPower	Koopower hg4011 LED Light String	koopower	12	3
+light	KooPower	Koopower hg4011 LED Light String	koopower	12	4
 light	L8Star	LED Lights	l8star	20	12
-light	Lethe	RGB LED full	lethe	24	7
+light	Lethe	RGB LED full	lethe	24	9
 light	Lethe	RGB LED	lethe	2	2
 light	LinahiLED	LINAHI NO 80 1200CH	linahiled	10	0
 light	Livarno	HG10508A	livarno	24	17
@@ -903,7 +903,7 @@ light	Neuhaus	Leuchten Direkt sparkle LED	neuhaus	8	3
 light	Nexillumi	LED	nexillumi	22	9
 light	No name	LEDStrip	no-name	256	9
 light	No name	44 LED Strip	no-name	44	8
-light	No name	LED 44Key	no-name	43	10
+light	No name	LED 44Key	no-name	43	12
 light	No name	44 Button LED	no-name	41	11
 light	No name	44 Button Generic LED	no-name	39	6
 light	No name	mlambert rope light	no-name	28	13
@@ -911,13 +911,13 @@ light	No name	Generic LED light strip	no-name	24	17
 light	No name	LED RGB	no-name	24	14
 light	No name	RGB Lightbulb NoName	no-name	24	12
 light	No name	Submersible LED Light	no-name	24	16
-light	No name	Moon Lamp	no-name	23	14
+light	No name	Moon Lamp	no-name	23	15
 light	No name	RGB	no-name	23	16
 light	No name	Practical Series 2	no-name	22	5
 light	No name	Color Change Bulb Remote	no-name	16	15
 light	No name	DMX Light	no-name	16	8
 light	No name	LED Disco Light	no-name	15	4
-light	No name	LED Cat	no-name	13	8
+light	No name	LED Cat	no-name	13	9
 light	No name	LED Curtain	no-name	13	4
 light	No name	Light Strip	no-name	12	8
 light	No name	Conzept LED VoksKogle	no-name	10	2
@@ -932,11 +932,11 @@ light	No name	Christmastree candle	no-name	2	2
 light	No name	Neon LED	no-name	2	0
 light	Noma	NOMA LED STRING LIGHTS	noma	32	12
 light	Northerns Light	Chain	northerns-light	10	4
-light	OLLNY	HG29V212C	ollny	19	3
+light	OLLNY	HG29V212C	ollny	19	6
 light	OLLNY	LED	ollny	13	4
 light	ONN-Lighting	ONN LED	onn-lighting	43	4
 light	Oremi	sunset lamp	oremi	24	15
-light	OShine	Oshine Flameles Candles	oshine	10	3
+light	OShine	Oshine Flameles Candles	oshine	10	4
 light	Osram	24 Button LED	osram	24	11
 light	Ove	Strip Lights	ove	13	12
 light	Panasonic	PBUM11070 RGB Bulb 7w	panasonic	12	12
@@ -950,7 +950,7 @@ light	Power Lighting	Meteor VI	power-lighting	12	2
 light	Prolights	LUMIPARIRCH	prolights	27	16
 light	Puck Button	Sooair Puck LED	puck-button	19	10
 light	Pumpkin Lights	Pumpkin Lights	pumpkin-lights	9	1
-light	QTX	Qtx led par	qtx	16	1
+light	QTX	Qtx led par	qtx	16	3
 light	Rusta Christmas Tree Candle	Rusta Xmas Candle	rusta-christmas-tree-candle	6	2
 light	RY King	Flameless Candles	ry-king	10	4
 light	SIBRILLE	Desk Lamp	sibrille	13	6

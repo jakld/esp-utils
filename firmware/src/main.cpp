@@ -43,7 +43,11 @@ void sendInfo(int id) {
   doc["t"] = "info";
   if (id >= 0) doc["id"] = id;
   doc["proto"] = usb_link::kProtocolVersion;
+#ifdef IR_DRY_RUN
+  doc["fw"] = FW_VERSION "-dry-run";
+#else
   doc["fw"] = FW_VERSION;
+#endif
   doc["board"] = board::kName;
   // Features check these, so an app update can cope with older firmware.
   for (const char *cap : {"button", "led", "ir.tx", "ir.learn"}) doc["caps"].add(cap);

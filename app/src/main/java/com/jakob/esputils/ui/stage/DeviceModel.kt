@@ -174,13 +174,15 @@ half4 main(float2 fragCoord) {
             lit += shine * pow(max(dot(n, h), 0.0), gloss) * ao;
             lit += float3(0.10, 0.11, 0.13) * fresnel;
             lit *= light;
+            // The plastic takes on the colour of the light inside, instead of only getting brighter.
+            if (material < 1.5) lit *= mix(float3(1.0), 0.35 + led, 0.75 * clamp(max(led.r, max(led.g, led.b)), 0.0, 1.0) * exp(-2.4 * length(p.xy - float2(0.0, 0.2))));
 
             // The LED sits below the button: a bright slit, and light that soaks through the white plastic.
             float2 q = p.xy - float2(0.0, 0.2);
             if (material < 1.5) {
                 float r = length(q);
                 float inside = smoothstep(0.02, -0.06, button2(p.xy));
-                float soak = material > 0.5 ? 0.75 * exp(-4.2 * r) + 0.16 * inside : 0.42 * exp(-2.6 * r);
+                float soak = material > 0.5 ? 0.95 * exp(-3.6 * r) + 0.12 * inside : 0.42 * exp(-2.6 * r);
                 float gap = smoothstep(0.045, 0.0, abs(button2(p.xy) - 0.022));
                 lit += led * (soak * (0.4 + 0.6 * max(n.z, 0.0)) + 1.1 * gap * exp(-1.2 * r) * step(0.2, p.z));
             } else {
@@ -192,7 +194,7 @@ half4 main(float2 fragCoord) {
                 float core = smoothstep(0.012, -0.004, slit);
                 float strength = max(led.r, max(led.g, led.b));
                 lit = mix(lit, float3(0.10) * light, core * (1.0 - min(strength * 4.0, 1.0)));
-                lit += core * (led * 2.6 + strength * 0.9) + led * 0.9 * exp(-22.0 * max(slit, 0.0));
+                lit += core * (led * 3.0 + strength * 0.5) + led * 1.3 * exp(-14.0 * max(slit, 0.0));
             }
             color = mix(color, lit, cover);
             alpha = mix(alpha, 1.0, cover);

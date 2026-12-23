@@ -119,4 +119,15 @@ class IrTest {
         assertEquals(power, IrKey.assign(listOf(standby, power))[IrKey.POWER])
         assertEquals(IrKey.entries.sumOf { it.aliases.size }, IrKey.entries.flatMap { it.aliases.toList() }.toSet().size)
     }
+
+    @Test
+    fun `button names of different remotes map to the same key`() {
+        assertEquals(IrKey.DIGIT_1, IrKey.of("Num_1"))
+        assertEquals(IrKey.RED, IrKey.of("Color_red"))
+        assertEquals(IrKey.CH_UP, IrKey.of("P_max"))
+        assertEquals(IrKey.VOL_UP, IrKey.of(" Vol  up "))
+        assertEquals(null, IrKey.of("Color_mode"))
+        val aliases = IrKey.entries.flatMap { it.aliases.toList() }
+        assertEquals("an alias belongs to one key only", emptySet<String>(), aliases.groupBy { it }.filterValues { it.size > 1 }.keys)
+    }
 }

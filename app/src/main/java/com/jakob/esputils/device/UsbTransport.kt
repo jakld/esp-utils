@@ -53,7 +53,8 @@ class UsbTransport(private val context: Context) : DeviceTransport {
             addAction(permissionAction)
         }
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-        rescan(askForPermission = false)
+        // Already plugged in when the app starts. Ask only if starting it did not grant access.
+        worker.postDelayed({ connect(ask = true) }, ATTACH_DELAY_MS)
     }
 
     override fun rescan(askForPermission: Boolean) {

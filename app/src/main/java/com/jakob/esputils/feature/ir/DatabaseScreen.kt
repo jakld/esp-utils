@@ -60,7 +60,7 @@ fun DatabaseScreen(app: AppContainer, onBack: () -> Unit, onOpen: (DbRemote) -> 
                 words.all { it in "${remote.brand} ${remote.model}".lowercase() }
         }
     }
-    val brands = remember(matches) { matches.groupingBy { it.brand }.eachCount().toList() }
+    val brands = remember(matches) { matches.groupBy { it.brand }.toList() }
     val showModels = brand != null || (words.isNotEmpty() && (brands.size == 1 || matches.size <= 30))
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -81,8 +81,13 @@ fun DatabaseScreen(app: AppContainer, onBack: () -> Unit, onOpen: (DbRemote) -> 
                     )
                 }
             } else {
-                items(brands, key = { it.first }) { (name, count) ->
-                    ListRow(name, { brand = name }, detail = pluralStringResource(R.plurals.database_models, count, count))
+                items(brands, key = { it.first }) { (name, remotes) ->
+                    // No detour through a list with a single entry.
+                    val only = remotes.singleOrNull()
+                    ListRow(
+                        name, { if (only != null) onOpen(only) else brand = name },
+                        detail = only?.model ?: pluralStringResource(R.plurals.database_models, remotes.size, remotes.size),
+                    )
                 }
             }
         }
