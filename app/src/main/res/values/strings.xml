@@ -65,7 +65,10 @@
     <string name="search_brand_hint">Find brand</string>
     <string name="search_all_brands">All brands</string>
     <string name="search_start">Start search</string>
-    <string name="search_of">of %1$d codes</string>
+    <plurals name="search_of">
+        <item quantity="one">of %1$d code</item>
+        <item quantity="other">of %1$d codes</item>
+    </plurals>
     <string name="search_instructions">Point the AtomS3 at your device and press the send button or the button on the AtomS3. Every press tries the next code.</string>
     <string name="search_finished">That was the last code. Try another function or all brands.</string>
     <string name="search_reacted">It reacted</string>
@@ -146,4 +149,6 @@
     <string name="key_previous">Previous</string>
     <string name="key_next">Next</string>
     <string name="storage_failed">Could not be saved. Is the storage full?</string>
+    <string name="search_loading">Loading codes</string>
+    <string name="search_none">There are no codes for this button. Go back and try another button or all brands.</string>
 </resources>

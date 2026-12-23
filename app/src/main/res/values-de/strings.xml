@@ -64,7 +64,10 @@
     <string name="search_brand_hint">Marke suchen</string>
     <string name="search_all_brands">Alle Marken</string>
     <string name="search_start">Suche starten</string>
-    <string name="search_of">von %1$d Codes</string>
+    <plurals name="search_of">
+        <item quantity="one">von %1$d Code</item>
+        <item quantity="other">von %1$d Codes</item>
+    </plurals>
     <string name="search_instructions">Richte den AtomS3 auf dein Gerät und drück die Sendetaste oder die Taste am AtomS3. Jeder Druck probiert den nächsten Code.</string>
     <string name="search_finished">Das war der letzte Code. Probier eine andere Funktion oder alle Marken.</string>
     <string name="search_reacted">Hat reagiert</string>
@@ -145,4 +148,6 @@
     <string name="key_previous">Zurückspringen</string>
     <string name="key_next">Vorspringen</string>
     <string name="storage_failed">Speichern hat nicht geklappt. Ist der Speicher voll?</string>
+    <string name="search_loading">Codes werden geladen</string>
+    <string name="search_none">Für diese Taste gibt es keine Codes. Geh zurück und probier eine andere Taste oder alle Marken.</string>
 </resources>

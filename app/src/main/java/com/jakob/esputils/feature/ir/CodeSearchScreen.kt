@@ -74,6 +74,7 @@ data class SearchState(
     val index: Int = 0,
     /** Candidates to choose from once something reacted. */
     val hits: List<Candidate>? = null,
+    val loading: Boolean = false,
 )
 
 /**
@@ -94,7 +95,7 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
     }
 
     fun choose(category: RemoteCategory) {
-        setup { it.copy(category = category, brand = null) }
+        setup { it.copy(category = category, brand = null, key = IrKey.POWER) }
         viewModelScope.launch {
             val brands = app.database.index().filter { it.category == category }.map { it.brand }.distinct()
             _state.update { if (it.category == category) it.copy(brands = brands) else it }
@@ -107,16 +108,17 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
     /** A search that is still being prepared would belong to the old choice. */
     private fun setup(change: (SearchState) -> SearchState) {
         running?.cancel()
-        _state.update(change)
+        _state.update { change(it).copy(loading = false) }
     }
 
     fun start() {
         running?.cancel()
         running = viewModelScope.launch {
             val (category, brand, key) = _state.value
+            _state.update { it.copy(loading = true) }
             val candidates = app.database.candidates(category, brand, key)
-            _state.update { it.copy(candidates = candidates, index = 0, hits = null) }
-            offer(0)
+            _state.update { it.copy(candidates = candidates, index = 0, hits = null, loading = false) }
+            offerOrNothing(0)
             app.session.events.collect(::onEvent)
         }
     }
@@ -139,6 +141,12 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
         _state.value.candidates?.getOrNull(index)?.let(::test)
     }
 
+    /** Never leaves an older signal on the send button when there is no code to try. */
+    private fun offerOrNothing(index: Int) {
+        offer(index)
+        if (index >= _state.value.candidates.orEmpty().size) select(null)
+    }
+
     private fun select(selection: Selection?) {
         chosen = selection
         app.ir.select(selection)
@@ -158,7 +166,7 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
 
     fun resume() {
         _state.update { it.copy(hits = null) }
-        offer(_state.value.index)
+        offerOrNothing(_state.value.index)
     }
 
     fun stop() {
@@ -169,7 +177,7 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
 
     override fun onCleared() {
         // Something selected since then, such as a key of a found remote, stays.
-        if (_state.value.candidates != null && app.ir.selection.value === chosen) app.ir.select(before)
+        if (_state.value.candidates != null && app.ir.selection.value == chosen) app.ir.select(before)
     }
 }
 
@@ -220,7 +228,10 @@ private fun Setup(state: SearchState, ready: Boolean, model: CodeSearchViewModel
         }
         Column(Modifier.padding(horizontal = 24.dp).padding(top = 12.dp, bottom = DomeSpace), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!ready) Text(stringResource(R.string.needs_device), Modifier.fillMaxWidth(), style = Type.small, color = Ink.muted, textAlign = TextAlign.Center)
-            PrimaryButton(stringResource(R.string.search_start), model::start, Modifier.fillMaxWidth(), enabled = ready)
+            PrimaryButton(
+                stringResource(if (state.loading) R.string.search_loading else R.string.search_start), model::start,
+                Modifier.fillMaxWidth(), enabled = ready && !state.loading,
+            )
         }
     }
 }
@@ -248,11 +259,11 @@ private fun Running(state: SearchState, model: CodeSearchViewModel) {
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$done", style = Type.hero, color = Ink.text)
-                Text(stringResource(R.string.search_of, total), style = Type.small, color = Ink.muted)
+                Text(pluralStringResource(R.plurals.search_of, total, total), style = Type.small, color = Ink.muted)
             }
         }
         Text(
-            stringResource(if (finished) R.string.search_finished else R.string.search_instructions),
+            stringResource(if (total == 0) R.string.search_none else if (finished) R.string.search_finished else R.string.search_instructions),
             Modifier.fillMaxWidth(), style = Type.body, color = Ink.muted, textAlign = TextAlign.Center,
         )
         if (done > 0) {

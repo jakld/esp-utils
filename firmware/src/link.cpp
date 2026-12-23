@@ -1,5 +1,7 @@
 #include "link.h"
 
+#include <hal/usb_serial_jtag_ll.h>
+
 namespace usb_link {
 namespace {
 Handler handler = nullptr;
@@ -29,6 +31,12 @@ void begin(Handler onMessage, void (*onBadLine)(const char *)) {
   Serial.setTxBufferSize(8192);
   Serial.setTxTimeoutMs(30);  // Never stall the button because nobody reads the port.
   Serial.begin(115200);
+  // begin() forgets a packet that arrived while the chip was starting, but leaves it in the hardware buffer.
+  // No further packet would ever be accepted then, so the buffer has to be emptied here.
+  uint8_t stale[64];
+  noInterrupts();
+  usb_serial_jtag_ll_read_rxfifo(stale, sizeof(stale));
+  interrupts();
 }
 
 void poll() {
@@ -38,7 +46,6 @@ void poll() {
   for (int budget = 16; budget > 0; budget--) {
     const size_t n = Serial.read(chunk, sizeof(chunk));
     if (n == 0 || n > sizeof(chunk)) break;
-    lastByteAt = millis();
     for (size_t i = 0; i < n; i++) {
       const char c = static_cast<char>(chunk[i]);
       if (c == '\n') {
@@ -50,6 +57,7 @@ void poll() {
         else overflow = true;
       }
     }
+    lastByteAt = millis();  // Handling a message may have taken long, that is not the sender's fault.
   }
   // The driver drops bytes when its buffer is full, also a line end. Without this the next message would be lost too.
   if ((length > 0 || overflow) && millis() - lastByteAt > kLineTimeoutMs) {

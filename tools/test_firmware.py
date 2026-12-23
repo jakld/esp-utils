@@ -6,6 +6,7 @@ import serial
 port = sys.argv[1] if len(sys.argv) > 1 else (glob.glob("/dev/serial/by-id/*Espressif*") or ["/dev/ttyACM0"])[0]
 s = serial.Serial()
 s.port, s.baudrate, s.timeout, s.dtr, s.rts = port, 115200, 0.05, False, False
+s.write_timeout = 3
 s.open()
 buf, next_id, failed = b"", 0, 0
 
@@ -57,6 +58,22 @@ def close(a, b, tol=90):
 TEST = {"hz": 38000, "frames": [{"once": nec(0x5A, 0xC3), "rep": [9000, 2250, 560, 96190]}]}
 time.sleep(0.5)
 s.reset_input_buffer()
+
+# Talking to the chip while it is still starting must not make it deaf.
+for i in range(4):
+    s.rts = True
+    s.rts = False
+    time.sleep(0.05 * i)
+    answered = False
+    try:
+        for _ in range(12):
+            r, _ = call("hello", wait=0.25)
+            answered = answered or bool(r)
+    except serial.SerialTimeoutException:
+        pass
+    check(f"hello during start {i}", answered)
+    if not answered:
+        sys.exit("The chip does not listen any more.")
 
 info, _ = call("hello")
 check("hello", bool(info) and info["t"] == "info" and info["proto"] == 1 and "ir.tx" in info["caps"], info)
