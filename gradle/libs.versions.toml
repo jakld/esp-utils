@@ -9,6 +9,7 @@ androidx-navigation = "2.10.2"
 datastore = "1.2.1"
 kotlinx-coroutines = "1.11.0"
 junit = "4.13.2"
+json = "20250517"
 usb-serial = "3.12.0"
 
 android-compileSdk = "37"
@@ -31,6 +32,7 @@ androidx-datastore-preferences = { module = "androidx.datastore:datastore-prefer
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 usb-serial = { module = "com.github.mik3y:usb-serial-for-android", version.ref = "usb-serial" }
+json = { module = "org.json:json", version.ref = "json" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]

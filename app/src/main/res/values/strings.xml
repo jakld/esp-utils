@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">EspUtils</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="selected">Selected</string>
+    <string name="needs_device">Connect your AtomS3 first.</string>
+
+    <string name="home_plug_in">Plug in your AtomS3</string>
+    <string name="home_plug_in_detail">At the bottom, into the USB-C port.</string>
+    <string name="home_connecting">Connecting</string>
+    <string name="home_connecting_detail">The AtomS3 is starting up.</string>
+    <string name="home_permission">Access needed</string>
+    <string name="home_permission_detail">Android asks before an app may use a USB device.</string>
+    <string name="home_allow">Allow access</string>
+    <string name="home_firmware">Different firmware</string>
+    <string name="home_firmware_detail">This device does not run a matching EspUtils firmware. Flash it from the firmware folder.</string>
+    <string name="home_retry">Try again</string>
+    <string name="home_ready">Connected</string>
+    <string name="home_ready_detail">AtomS3 Lite, firmware %1$s</string>
+    <string name="home_unsupported">Needs newer firmware</string>
+
+    <string name="dome_send">Send %1$s, %2$s</string>
+    <string name="dome_empty">Choose a signal</string>
+
+    <string name="led_title">Light</string>
+    <string name="led_hue">Colour</string>
+    <string name="led_saturation">Saturation</string>
+    <string name="led_brightness">Brightness</string>
+    <string name="led_mode_on">Always on</string>
+    <string name="led_mode_dip">Off while sending</string>
+    <string name="led_mode_flash">On while sending</string>
+
+    <string name="ir_title">Infrared</string>
+    <string name="ir_status_empty">Add your first remote</string>
+    <plurals name="ir_status_remotes">
+        <item quantity="one">%d remote</item>
+        <item quantity="other">%d remotes</item>
+    </plurals>
+    <plurals name="ir_buttons">
+        <item quantity="one">%d button</item>
+        <item quantity="other">%d buttons</item>
+    </plurals>
+    <string name="ir_first_remote">Your first remote</string>
+    <string name="ir_add_remote">Add another</string>
+    <string name="ir_database">Database</string>
+    <string name="ir_database_detail">Pick brand and model</string>
+    <string name="ir_search">Code search</string>
+    <string name="ir_search_detail">Try codes until your device reacts</string>
+    <string name="ir_learn">Learn</string>
+    <string name="ir_learn_detail">Record a remote, needs an IR receiver</string>
+    <string name="ir_import">Import file</string>
+    <string name="ir_import_detail">.ir files, as used by the Flipper Zero</string>
+    <string name="ir_import_failed">No usable signals in this file.</string>
+
+    <string name="database_hint">Brand or model</string>
+    <string name="database_empty">Nothing found. Try the code search, it does not need the model.</string>
+    <plurals name="database_models">
+        <item quantity="one">%d remote</item>
+        <item quantity="other">%d remotes</item>
+    </plurals>
+
+    <string name="search_brand_hint">Find brand</string>
+    <string name="search_all_brands">All brands</string>
+    <string name="search_start">Start search</string>
+    <string name="search_of">of %1$d codes</string>
+    <string name="search_instructions">Point the AtomS3 at your device and press the send button or the button on the AtomS3. Every press tries the next code.</string>
+    <string name="search_finished">That was the last code. Try another function or all brands.</string>
+    <string name="search_reacted">It reacted</string>
+    <string name="search_previous">One code back</string>
+    <string name="search_which">Which one was it?</string>
+    <string name="search_which_detail">Devices react with a delay. Press send to check the chosen code again.</string>
+    <string name="search_last">Last code</string>
+    <plurals name="search_remotes">
+        <item quantity="one">Used by this remote</item>
+        <item quantity="other">Used by these %d remotes</item>
+    </plurals>
+
+    <string name="learn_headline">Record your own remote</string>
+    <string name="learn_needs_receiver">The AtomS3 Lite can only send. To listen it needs an IR receiver on its Grove port, for example the M5Stack Unit IR.</string>
+    <string name="learn_pin">Receiver wire</string>
+    <string name="learn_pin_white">White (G1, Unit IR)</string>
+    <string name="learn_pin_yellow">Yellow (G2)</string>
+    <string name="learn_start">Listen</string>
+    <string name="learn_nothing">Nothing received. Check receiver and wire, then hold the remote close to it.</string>
+    <string name="learn_listening">Listening</string>
+    <string name="learn_listening_detail">Press a button on your remote briefly.</string>
+    <string name="learn_new_signal">New signal</string>
+    <string name="learn_raw">Unknown protocol, %1$d pulses</string>
+    <string name="learn_try">Try it with the send button before you save it.</string>
+    <string name="learn_button_name">Button name</string>
+    <string name="learn_new_remote">New remote</string>
+    <string name="learn_again">Record again</string>
+
+    <string name="remote_menu">Edit remote</string>
+    <string name="remote_name">Name of the remote</string>
+    <string name="remote_edit_buttons">Remove buttons</string>
+    <string name="remote_delete_button">Delete %1$s</string>
+    <string name="remote_share">Share</string>
+    <string name="remote_share_detail">As .ir text</string>
+    <string name="remote_delete">Delete remote</string>
+    <string name="remote_delete_confirm">Delete “%1$s” with all its buttons?</string>
+
+    <string name="category_tv">TV</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_projector">Projector</string>
+    <string name="category_light">Light</string>
+    <string name="category_other">Other</string>
+
+    <string name="keypad_volume">Vol</string>
+    <string name="keypad_channel">Ch</string>
+    <string name="keypad_digits">Numbers</string>
+    <string name="keypad_more">%1$d more</string>
+    <string name="key_power">Power</string>
+    <string name="key_on">On</string>
+    <string name="key_off">Off</string>
+    <string name="key_mute">Mute</string>
+    <string name="key_vol_up">Volume up</string>
+    <string name="key_vol_down">Volume down</string>
+    <string name="key_ch_up">Channel up</string>
+    <string name="key_ch_down">Channel down</string>
+    <string name="key_up">Up</string>
+    <string name="key_down">Down</string>
+    <string name="key_left">Left</string>
+    <string name="key_right">Right</string>
+    <string name="key_red">Red</string>
+    <string name="key_green">Green</string>
+    <string name="key_blue">Blue</string>
+    <string name="key_white">White</string>
+    <string name="key_yellow">Yellow</string>
+    <string name="key_brighter">Brighter</string>
+    <string name="key_darker">Darker</string>
+</resources>

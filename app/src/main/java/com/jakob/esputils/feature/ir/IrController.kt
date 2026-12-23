@@ -1,0 +1,140 @@
+package com.jakob.esputils.feature.ir
+
+import com.jakob.esputils.data.AppPreferences
+import com.jakob.esputils.device.DeviceMessage
+import com.jakob.esputils.device.DeviceSession
+import com.jakob.esputils.device.DeviceState
+import com.jakob.esputils.device.SendSource
+import com.jakob.esputils.device.Wire
+import com.jakob.esputils.ir.IrCode
+import com.jakob.esputils.ir.toWave
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+/** What the send button and the button on the device will send. */
+data class Selection(val button: String, val source: String, val code: IrCode, val remoteId: String? = null)
+
+/** Keeps the device armed with the current selection and sends it. */
+class IrController(
+    private val session: DeviceSession,
+    private val library: RemoteLibrary,
+    private val prefs: AppPreferences,
+    private val scope: CoroutineScope,
+) {
+    private val _selection = MutableStateFlow<Selection?>(null)
+    val selection: StateFlow<Selection?> = _selection.asStateFlow()
+
+    private val _sending = MutableStateFlow<SendSource?>(null)
+
+    /** Who is sending right now, as reported by the device. */
+    val sending: StateFlow<SendSource?> = _sending.asStateFlow()
+
+    private var keepAlive: Job? = null
+
+    fun start() {
+        scope.launch {
+            library.load()
+            // Last choice comes back, so the button on the device works right after plugging in.
+            val (remoteId, name) = prefs.selection() ?: return@launch
+            val remote = library.find(remoteId) ?: return@launch
+            val button = remote.buttons.firstOrNull { it.name == name } ?: return@launch
+            _selection.compareAndSet(null, Selection(button.name, remote.name, button.code, remote.id))
+        }
+        scope.launch {
+            combine(session.state, selection) { state, selection -> (state as? DeviceState.Ready)?.info to selection }
+                .distinctUntilChanged()
+                .collect { (info, selection) -> if (info != null) arm(selection) }
+        }
+        scope.launch {
+            session.events.collect { event ->
+                when (event) {
+                    is DeviceMessage.SendStarted -> _sending.value = event.source
+                    is DeviceMessage.SendEnded -> _sending.value = null
+                    else -> Unit
+                }
+            }
+        }
+        scope.launch {
+            session.state.collect { if (it !is DeviceState.Ready) _sending.value = null }
+        }
+        scope.launch {
+            // A deleted remote must not stay armed.
+            library.remotes.filterNotNull().collect { remotes ->
+                val id = _selection.value?.remoteId ?: return@collect
+                if (remotes.none { it.id == id }) select(null)
+            }
+        }
+    }
+
+    private fun arm(selection: Selection?) {
+        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", Wire.wave(selection.code.toWave())) })
+    }
+
+    /** The new selection reaches the device through the collector in [start]. */
+    fun select(selection: Selection?) {
+        _selection.value = selection
+        val id = selection?.remoteId ?: return
+        scope.launch { prefs.saveSelection(id, selection.button) }
+    }
+
+    /** Sends [selection] and repeats until [release]. */
+    fun press(selection: Selection? = _selection.value) {
+        if (selection == null) return
+        if (selection != _selection.value) select(selection)
+        // Carries the signal itself, so it does not matter whether the device is armed yet.
+        session.post(Wire.message("ir.hold") { put("sig", Wire.wave(selection.code.toWave())) })
+        keepAlive?.cancel()
+        keepAlive = scope.launch {
+            while (true) {
+                delay(KEEP_ALIVE_MS)
+                session.post(Wire.message("ir.keep"))
+            }
+        }
+    }
+
+    fun release() {
+        keepAlive?.cancel()
+        keepAlive = null
+        session.post(Wire.message("ir.release"))
+    }
+
+    /** One short press, for accessibility services. */
+    fun tap(selection: Selection? = _selection.value) {
+        press(selection)
+        release()
+    }
+
+    /** Waits for one signal from a receiver on [pin]. Null if none came or the device refused. */
+    suspend fun learn(pin: Int, timeoutMs: Int): List<Int>? = coroutineScope {
+        // Listen first, the answer may come right after the request.
+        val event = async(start = CoroutineStart.UNDISPATCHED) {
+            session.events.first { it is DeviceMessage.Learned || it is DeviceMessage.LearnTimeout }
+        }
+        if (!session.request(Wire.message("ir.learn") { put("pin", pin).put("timeout", timeoutMs) })) {
+            event.cancel()
+            return@coroutineScope null
+        }
+        // The device ends on its own; the extra time is for a lost connection.
+        (withTimeoutOrNull(timeoutMs + 2_000L) { event.await() } as? DeviceMessage.Learned)?.timings
+            .also { event.cancel() }
+    }
+
+    fun stopLearning() = session.post(Wire.message("ir.learn") { put("on", false) })
+
+    private companion object {
+        const val KEEP_ALIVE_MS = 200L
+    }
+}

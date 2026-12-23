@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waves rising from a port. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M45,70h18a3.5,3.5 0,0 1,0 7h-18a3.5,3.5 0,0 1,0 -7Z" />
+    <path android:strokeColor="#2BE8C8" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M42,60a12,12 0,0 1,24 0" />
+    <path android:strokeColor="#CC2BE8C8" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M33,58a21,21 0,0 1,42 0" />
+    <path android:strokeColor="#772BE8C8" android:strokeWidth="3.4" android:strokeLineCap="round" android:pathData="M25,56a29,29 0,0 1,58 0" />
+</vector>

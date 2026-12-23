@@ -1,0 +1,87 @@
+package com.jakob.esputils.device
+
+import com.jakob.esputils.ir.IrWave
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+enum class LedMode(val wire: String) { ON("on"), DIP("dip"), FLASH("flash") }
+
+/** [color] is 0xRRGGBB, [brightness] 0..255. */
+data class LedConfig(val mode: LedMode = LedMode.ON, val color: Int = 0x2BE8C8, val brightness: Int = 90)
+
+data class DeviceInfo(val protocol: Int, val firmware: String, val board: String, val capabilities: Set<String>, val led: LedConfig)
+
+enum class SendSource { APP, BUTTON }
+
+sealed interface DeviceMessage {
+    data class Info(val info: DeviceInfo) : DeviceMessage
+    data class Reply(val id: Int, val error: String?) : DeviceMessage
+    data class Button(val down: Boolean) : DeviceMessage
+    data class SendStarted(val source: SendSource) : DeviceMessage
+    data class SendEnded(val source: SendSource, val frames: Int) : DeviceMessage
+    data class Learned(val timings: List<Int>) : DeviceMessage
+    data object LearnTimeout : DeviceMessage
+}
+
+object Wire {
+    const val PROTOCOL = 1
+
+    /** Null for anything that is not a known message, such as boot output of the chip. */
+    fun parse(line: String): DeviceMessage? {
+        if (!line.startsWith("{")) return null
+        return try {
+            val json = JSONObject(line)
+            when (json.getString("t")) {
+                "info" -> DeviceMessage.Info(info(json))
+                "ack" -> DeviceMessage.Reply(json.getInt("id"), null)
+                "err" -> DeviceMessage.Reply(json.optInt("id", -1), json.optString("code", "unknown"))
+                "button" -> DeviceMessage.Button(json.getBoolean("down"))
+                "ir.sent" -> {
+                    val source = if (json.getString("src") == "button") SendSource.BUTTON else SendSource.APP
+                    if (json.getString("phase") == "start") DeviceMessage.SendStarted(source)
+                    else DeviceMessage.SendEnded(source, json.optInt("n", 1))
+                }
+                "ir.learned" -> json.getJSONArray("raw").let { raw -> DeviceMessage.Learned(List(raw.length()) { raw.getInt(it) }) }
+                "ir.learn_timeout" -> DeviceMessage.LearnTimeout
+                else -> null
+            }
+        } catch (_: JSONException) {
+            null
+        }
+    }
+
+    private fun info(json: JSONObject): DeviceInfo {
+        val caps = json.optJSONArray("caps") ?: JSONArray()
+        val led = json.optJSONObject("led") ?: JSONObject()
+        return DeviceInfo(
+            protocol = json.getInt("proto"),
+            firmware = json.optString("fw"),
+            board = json.optString("board"),
+            capabilities = (0 until caps.length()).mapTo(mutableSetOf()) { caps.getString(it) },
+            led = LedConfig(
+                mode = LedMode.entries.firstOrNull { it.wire == led.optString("mode") } ?: LedMode.ON,
+                color = led.optString("color").toIntOrNull(16) ?: LedConfig().color,
+                brightness = led.optInt("bri", LedConfig().brightness).coerceIn(0, 255),
+            ),
+        )
+    }
+
+    fun message(type: String, build: JSONObject.() -> Unit = {}): JSONObject = JSONObject().put("t", type).apply(build)
+
+    fun led(config: LedConfig): JSONObject = message("led.set") {
+        put("mode", config.mode.wire)
+        put("color", "%06X".format(config.color and 0xFFFFFF))
+        put("bri", config.brightness)
+    }
+
+    fun wave(wave: IrWave): JSONObject = JSONObject()
+        .put("hz", wave.carrierHz)
+        .put("duty", wave.dutyPercent)
+        .put("min", wave.minRepeats)
+        .put("frames", JSONArray(wave.frames.map { frame ->
+            JSONObject().put("once", JSONArray(frame.once)).apply {
+                if (frame.repeat.isNotEmpty()) put("rep", JSONArray(frame.repeat))
+            }
+        }))
+}

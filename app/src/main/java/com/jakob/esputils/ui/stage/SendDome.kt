@@ -1,0 +1,200 @@
+package com.jakob.esputils.ui.stage
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.jakob.esputils.R
+import com.jakob.esputils.feature.ir.Selection
+import com.jakob.esputils.feature.ir.iconFor
+import com.jakob.esputils.feature.ir.labelFor
+import com.jakob.esputils.ui.theme.Ink
+import com.jakob.esputils.ui.theme.LocalAccent
+import com.jakob.esputils.ui.theme.LocalMotion
+import com.jakob.esputils.ui.theme.Type
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+val DomeRadius = 112.dp
+
+/** Space screens keep free at the bottom. */
+val DomeSpace = 138.dp
+
+private val DomeShape = GenericShape { size, _ ->
+    addArc(Rect(0f, 0f, size.width, size.height * 2), 180f, 180f)
+    close()
+}
+
+/**
+ * The send button: a half circle around the phone's USB-C port, where the device is plugged in.
+ * Pressing sends, holding repeats. The button on the device looks the same from here ([active]).
+ */
+@Composable
+fun SendDome(
+    stage: StageState,
+    selection: Selection?,
+    active: Boolean,
+    onPress: () -> Unit,
+    onRelease: () -> Unit,
+    onTap: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val accent = LocalAccent.current
+    val motion = LocalMotion.current
+    val haptics = LocalHapticFeedback.current
+    var touched by remember { mutableStateOf(false) }
+    val down = touched || active
+    val fill by animateFloatAsState(if (down) 1f else 0f, tween(if (down) 60 else 320), label = "fill")
+    val scale by animateFloatAsState(if (down) 0.95f else 1f, spring(0.45f, 700f), label = "scale")
+    val ready by animateFloatAsState(if (selection != null) 1f else 0f, tween(300), label = "ready")
+    val press by rememberUpdatedState(onPress)
+    val release by rememberUpdatedState(onRelease)
+    val label = selection?.let { stringResource(R.string.dome_send, labelFor(it.button), it.source) } ?: stringResource(R.string.dome_empty)
+
+    Box(
+        modifier
+            .size(DomeRadius * 2, DomeRadius)
+            .graphicsLayer {
+                val shown = stage.docked.value
+                alpha = shown.coerceIn(0f, 1f)
+                translationY = size.height * 0.5f * (1f - shown)
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
+            },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val r = size.width / 2
+            val port = Offset(r, size.height)
+            fun arc(radius: Float) = Offset(port.x - radius, port.y - radius) to Size(radius * 2, radius * 2)
+            // Glass body with light from the port.
+            drawCircle(
+                Brush.radialGradient(
+                    0f to lerp(Ink.raised, accent, 0.30f * ready + 0.55f * fill), 1f to lerp(Ink.surface, accent, 0.05f + 0.45f * fill),
+                    center = port, radius = r,
+                ),
+                r - 10.dp.toPx(), port,
+            )
+            val breath = if (motion && ready > 0f && !down) 0.5f + 0.5f * sin(stage.time * 2f * PI.toFloat() / 3.2f) else 1f
+            val (edgeAt, edgeSize) = arc(r - 10.dp.toPx())
+            drawArc(accent.copy(alpha = 0.25f + ready * (0.35f + 0.35f * breath)), 180f, 180f, false, edgeAt, edgeSize, style = Stroke(1.75.dp.toPx()))
+            // Fine ticks outside, lit from the middle outwards while sending.
+            val ticks = 41
+            for (i in 0 until ticks) {
+                val angle = PI.toFloat() * (1f + i / (ticks - 1f))
+                val fromTop = kotlin.math.abs(i - ticks / 2) / (ticks / 2f)
+                val glow = if (down) 0.5f + 0.5f * sin(stage.time * 14f - fromTop * 7f) else 0f
+                val direction = Offset(cos(angle), sin(angle))
+                drawLine(
+                    accent.copy(alpha = (0.16f + 0.14f * ready * breath + 0.6f * glow * fill) * (1f - 0.4f * fromTop)),
+                    port + direction * (r - 6.dp.toPx()), port + direction * (r - (1.5f + if (i % 5 == 0) 0f else 2f).dp.toPx()),
+                    1.5.dp.toPx(), StrokeCap.Round,
+                )
+            }
+        }
+        Box(
+            Modifier
+                .size((DomeRadius - 10.dp) * 2, DomeRadius - 10.dp)
+                .clip(DomeShape)
+                .semantics(mergeDescendants = true) {
+                    role = Role.Button
+                    contentDescription = label
+                    onClick {
+                        onTap()
+                        true
+                    }
+                }
+                .pointerInput(selection != null) {
+                    if (selection == null) return@pointerInput
+                    awaitEachGesture {
+                        awaitFirstDown().consume()
+                        touched = true
+                        haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                        press()
+                        try {
+                            waitForUpOrCancellation()
+                        } finally {
+                            touched = false
+                            release()
+                        }
+                    }
+                },
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            AnimatedContent(
+                selection,
+                Modifier.padding(top = 18.dp),
+                transitionSpec = {
+                    (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { -it / 3 })
+                },
+                contentKey = { it?.button to it?.source },
+                contentAlignment = Alignment.Center,
+                label = "signal",
+            ) { current ->
+                Column(
+                    Modifier.widthIn(max = 138.dp),
+                    verticalArrangement = Arrangement.spacedBy(1.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(iconFor(current?.button), null, Modifier.size(24.dp), if (current == null) Ink.faint else lerp(accent, Ink.text, fill))
+                    if (current == null) {
+                        Text(stringResource(R.string.dome_empty), style = Type.small, color = Ink.muted, textAlign = TextAlign.Center)
+                    } else {
+                        Text(labelFor(current.button), style = Type.item, color = Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(current.source, Modifier.widthIn(max = 124.dp), style = Type.small, color = lerp(Ink.muted, Ink.text, fill), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zurück</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="selected">Ausgewählt</string>
+    <string name="needs_device">Steck zuerst deinen AtomS3 an.</string>
+
+    <string name="home_plug_in">Steck deinen AtomS3 an</string>
+    <string name="home_plug_in_detail">Unten, in den USB-C-Port.</string>
+    <string name="home_connecting">Verbinde</string>
+    <string name="home_connecting_detail">Der AtomS3 startet gerade.</string>
+    <string name="home_permission">Zugriff nötig</string>
+    <string name="home_permission_detail">Android fragt nach, bevor eine App ein USB-Gerät benutzen darf.</string>
+    <string name="home_allow">Zugriff erlauben</string>
+    <string name="home_firmware">Andere Firmware</string>
+    <string name="home_firmware_detail">Auf dem Gerät läuft keine passende EspUtils-Firmware. Flashe sie aus dem Ordner „firmware“.</string>
+    <string name="home_retry">Nochmal versuchen</string>
+    <string name="home_ready">Verbunden</string>
+    <string name="home_ready_detail">AtomS3 Lite, Firmware %1$s</string>
+    <string name="home_unsupported">Braucht neuere Firmware</string>
+
+    <string name="dome_send">%1$s senden, %2$s</string>
+    <string name="dome_empty">Signal auswählen</string>
+
+    <string name="led_title">Licht</string>
+    <string name="led_hue">Farbe</string>
+    <string name="led_saturation">Sättigung</string>
+    <string name="led_brightness">Helligkeit</string>
+    <string name="led_mode_on">Dauernd an</string>
+    <string name="led_mode_dip">Beim Senden aus</string>
+    <string name="led_mode_flash">Beim Senden an</string>
+
+    <string name="ir_title">Infrarot</string>
+    <string name="ir_status_empty">Erste Fernbedienung hinzufügen</string>
+    <plurals name="ir_status_remotes">
+        <item quantity="one">%d Fernbedienung</item>
+        <item quantity="other">%d Fernbedienungen</item>
+    </plurals>
+    <plurals name="ir_buttons">
+        <item quantity="one">%d Taste</item>
+        <item quantity="other">%d Tasten</item>
+    </plurals>
+    <string name="ir_first_remote">Deine erste Fernbedienung</string>
+    <string name="ir_add_remote">Weitere hinzufügen</string>
+    <string name="ir_database">Datenbank</string>
+    <string name="ir_database_detail">Marke und Modell auswählen</string>
+    <string name="ir_search">Codesuche</string>
+    <string name="ir_search_detail">Codes probieren, bis dein Gerät reagiert</string>
+    <string name="ir_learn">Anlernen</string>
+    <string name="ir_learn_detail">Fernbedienung aufnehmen, braucht einen IR-Empfänger</string>
+    <string name="ir_import">Datei importieren</string>
+    <string name="ir_import_detail">.ir-Dateien, wie beim Flipper Zero</string>
+    <string name="ir_import_failed">In dieser Datei sind keine brauchbaren Signale.</string>
+
+    <string name="database_hint">Marke oder Modell</string>
+    <string name="database_empty">Nichts gefunden. Probier die Codesuche, sie braucht kein Modell.</string>
+    <plurals name="database_models">
+        <item quantity="one">%d Fernbedienung</item>
+        <item quantity="other">%d Fernbedienungen</item>
+    </plurals>
+
+    <string name="search_brand_hint">Marke suchen</string>
+    <string name="search_all_brands">Alle Marken</string>
+    <string name="search_start">Suche starten</string>
+    <string name="search_of">von %1$d Codes</string>
+    <string name="search_instructions">Richte den AtomS3 auf dein Gerät und drück die Sendetaste oder die Taste am AtomS3. Jeder Druck probiert den nächsten Code.</string>
+    <string name="search_finished">Das war der letzte Code. Probier eine andere Funktion oder alle Marken.</string>
+    <string name="search_reacted">Hat reagiert</string>
+    <string name="search_previous">Einen Code zurück</string>
+    <string name="search_which">Welcher war es?</string>
+    <string name="search_which_detail">Geräte reagieren verzögert. Mit der Sendetaste prüfst du den gewählten Code nochmal.</string>
+    <string name="search_last">Letzter Code</string>
+    <plurals name="search_remotes">
+        <item quantity="one">Gehört zu dieser Fernbedienung</item>
+        <item quantity="other">Gehört zu diesen %d Fernbedienungen</item>
+    </plurals>
+
+    <string name="learn_headline">Eigene Fernbedienung aufnehmen</string>
+    <string name="learn_needs_receiver">Der AtomS3 Lite kann nur senden. Zum Zuhören braucht er einen IR-Empfänger am Grove-Port, zum Beispiel das M5Stack Unit IR.</string>
+    <string name="learn_pin">Kabel des Empfängers</string>
+    <string name="learn_pin_white">Weiß (G1, Unit IR)</string>
+    <string name="learn_pin_yellow">Gelb (G2)</string>
+    <string name="learn_start">Zuhören</string>
+    <string name="learn_nothing">Nichts empfangen. Prüf Empfänger und Kabel und halte die Fernbedienung nah davor.</string>
+    <string name="learn_listening">Ich höre zu</string>
+    <string name="learn_listening_detail">Drück kurz eine Taste auf deiner Fernbedienung.</string>
+    <string name="learn_new_signal">Neues Signal</string>
+    <string name="learn_raw">Unbekanntes Protokoll, %1$d Pulse</string>
+    <string name="learn_try">Probier es mit der Sendetaste aus, bevor du speicherst.</string>
+    <string name="learn_button_name">Name der Taste</string>
+    <string name="learn_new_remote">Neue Fernbedienung</string>
+    <string name="learn_again">Nochmal aufnehmen</string>
+
+    <string name="remote_menu">Fernbedienung bearbeiten</string>
+    <string name="remote_name">Name der Fernbedienung</string>
+    <string name="remote_edit_buttons">Tasten entfernen</string>
+    <string name="remote_delete_button">%1$s löschen</string>
+    <string name="remote_share">Teilen</string>
+    <string name="remote_share_detail">Als .ir-Text</string>
+    <string name="remote_delete">Fernbedienung löschen</string>
+    <string name="remote_delete_confirm">„%1$s“ mit allen Tasten löschen?</string>
+
+    <string name="category_tv">Fernseher</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_projector">Beamer</string>
+    <string name="category_light">Licht</string>
+    <string name="category_other">Andere</string>
+
+    <string name="keypad_volume">Vol</string>
+    <string name="keypad_channel">Prog</string>
+    <string name="keypad_digits">Ziffern</string>
+    <string name="keypad_more">%1$d weitere</string>
+    <string name="key_power">Ein/Aus</string>
+    <string name="key_on">An</string>
+    <string name="key_off">Aus</string>
+    <string name="key_mute">Stumm</string>
+    <string name="key_vol_up">Lauter</string>
+    <string name="key_vol_down">Leiser</string>
+    <string name="key_ch_up">Programm +</string>
+    <string name="key_ch_down">Programm −</string>
+    <string name="key_up">Hoch</string>
+    <string name="key_down">Runter</string>
+    <string name="key_left">Links</string>
+    <string name="key_right">Rechts</string>
+    <string name="key_red">Rot</string>
+    <string name="key_green">Grün</string>
+    <string name="key_blue">Blau</string>
+    <string name="key_white">Weiß</string>
+    <string name="key_yellow">Gelb</string>
+    <string name="key_brighter">Heller</string>
+    <string name="key_darker">Dunkler</string>
+</resources>
