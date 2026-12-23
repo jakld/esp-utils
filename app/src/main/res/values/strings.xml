@@ -149,7 +149,7 @@
     <string name="storage_failed">Could not be saved. Is the storage full?</string>
     <string name="search_loading">Loading codes</string>
     <string name="search_none">There are no codes for this button. Go back and try another button or all brands.</string>
-    <string name="home_search">Looking for your AtomS3</string>
+    <string name="home_search">Searching</string>
     <string name="home_search_detail">Plug it in anywhere, it only needs power and has to be nearby.</string>
     <string name="home_bluetooth">Bluetooth is off</string>
     <string name="home_bluetooth_detail">EspUtils talks to the AtomS3 over Bluetooth.</string>

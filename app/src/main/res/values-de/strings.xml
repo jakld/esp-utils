@@ -147,7 +147,7 @@
     <string name="storage_failed">Speichern hat nicht geklappt. Ist der Speicher voll?</string>
     <string name="search_loading">Codes werden geladen</string>
     <string name="search_none">Für diese Taste gibt es keine Codes. Geh zurück und probier eine andere Taste oder alle Marken.</string>
-    <string name="home_search">Suche deinen AtomS3</string>
+    <string name="home_search">Suche AtomS3</string>
     <string name="home_search_detail">Steck ihn irgendwo an. Er braucht nur Strom und muss in der Nähe sein.</string>
     <string name="home_bluetooth">Bluetooth ist aus</string>
     <string name="home_bluetooth_detail">EspUtils spricht über Bluetooth mit dem AtomS3.</string>
