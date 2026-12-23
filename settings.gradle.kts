@@ -18,4 +18,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "EspUtils"
-include(":app", ":ir", ":tools:irdb")
+include(":app", ":hid", ":ir", ":tools:irdb")
