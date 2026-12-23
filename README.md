@@ -1,19 +1,24 @@
 # EspUtils
 
-An Android app for an [M5Stack AtomS3 Lite](https://docs.m5stack.com/en/core/AtomS3%20Lite) on the phone's USB-C port. Its first feature turns the AtomS3 into a universal infrared remote.
+An Android app for an [M5Stack AtomS3 Lite](https://docs.m5stack.com/en/core/AtomS3%20Lite). It turns the AtomS3 into a universal infrared remote, and into a wireless keyboard and mouse for any computer you plug it into.
 
-No internet permission, no account. The app talks to the device over USB only.
+No internet permission, no account. The app talks to the device over Bluetooth, so it can be plugged in anywhere: a computer, a TV, a charger, or the phone itself.
 
 <p>
-  <img src="docs/images/home.png" width="24%" alt="Start screen with the connected device">
-  <img src="docs/images/remote.png" width="24%" alt="A TV remote">
-  <img src="docs/images/send.png" width="24%" alt="Sending a signal">
-  <img src="docs/images/light.png" width="24%" alt="LED settings">
+  <img src="docs/images/home.png" width="32%" alt="Start screen with the connected device">
+  <img src="docs/images/touchpad.png" width="32%" alt="Touchpad with a light trail">
+  <img src="docs/images/keyboard.png" width="32%" alt="Keyboard with the keys a phone does not have">
+</p>
+<p>
+  <img src="docs/images/remote.png" width="32%" alt="A TV remote">
+  <img src="docs/images/send.png" width="32%" alt="Sending a signal">
+  <img src="docs/images/light.png" width="32%" alt="LED settings">
 </p>
 
 ## Features
 
-- **Send button around the USB-C port.** Press to send, hold to repeat. The button on the AtomS3 sends the same signal.
+- **Keyboard and mouse:** the AtomS3 becomes a USB input device for whatever it is plugged into, without software on that computer. Touchpad, live typing with German or US layout, slide control, media keys and saved texts. It is off after plugging in, until you turn it on in the app.
+- **Send button for infrared.** Press to send, hold to repeat. The button on the AtomS3 sends the same signal.
 - **Remotes**, from four sources:
   - **Database:** 976 remotes for TVs, audio, projectors and LED lights, all offline.
   - **Code search:** tries the codes of a brand one by one until your device reacts.
@@ -25,11 +30,26 @@ No internet permission, no account. The app talks to the device over USB only.
 
 ## Install
 
-You need an AtomS3 Lite, a phone with Android 8.0 or newer and USB host support, and a USB-C to USB-C cable or adapter.
+You need an AtomS3 Lite, a phone with Android 8.0 or newer and Bluetooth 4.2, and a USB-C port that powers the AtomS3.
 
 1. [Set up the AtomS3](#set-up-the-atoms3). This is needed once.
 2. Download `EspUtils-<version>.apk` from the [latest release](https://github.com/jakld/esp-utils/releases/latest) and open it on the phone.
-3. Plug the AtomS3 into the phone and allow USB access.
+3. Plug the AtomS3 in anywhere nearby, open the app and allow it to find Bluetooth devices.
+4. Press the button on the AtomS3 when the app asks for it, and confirm the pairing.
+
+**Coming from version 1?** App and firmware 2 only work with each other. Install the new firmware the same way as the first time.
+
+## Who can control it
+
+The AtomS3 can type on your computer, so it only listens to paired phones over an encrypted connection. Pairing needs someone at the device:
+
+- **First phone:** press the button. Pairing is open for 60 seconds, the light pulses blue.
+- **Another phone:** hold the button while plugging in. Up to three phones are remembered.
+- **Forget all phones:** hold the button for 10 seconds while plugging in, until the light flashes white.
+
+If the phone goes out of range, all keys are released. Whoever pairs within the 60 seconds has access, so watch that it is your phone.
+
+Up to Android 11, the system only lets apps search for Bluetooth devices with location access. EspUtils does not use your location.
 
 ## Set up the AtomS3
 
@@ -48,7 +68,7 @@ esptool --chip esp32s3 write-flash 0x0 EspUtils-firmware-<version>.bin
 cd firmware && pio run -t upload
 ```
 
-If the device does not show up, hold its reset button for about 2 seconds until the green light comes on, then try again.
+If the device does not show up, turn off keyboard and mouse in the app or replug it. If that does not help, hold its reset button for about 2 seconds until the green light comes on, then try again.
 
 ## Build the app
 
@@ -66,11 +86,12 @@ Add a section to `CHANGELOG.md` and push a tag such as `v1.2.3`. GitHub Actions 
 
 | Folder | Content |
 | --- | --- |
-| `firmware/` | PlatformIO, Arduino. Sends pulse timings, knows no protocols, so new remotes never need a new firmware. |
+| `firmware/` | PlatformIO, Arduino. Sends pulse timings, key codes and mouse movement. It knows no remotes and no keyboard layouts, so new ones never need a new firmware. |
+| `hid/` | Plain Kotlin: key codes, keyboard layouts, text to key presses. |
 | `ir/` | Plain Kotlin: protocol encoders, decoder for recordings, `.ir` files. |
-| `app/` | The app. `device/` is the USB connection, `feature/` has one package per feature, `ui/stage/` draws the device, the send button and the waves. |
-| `tools/` | Database converter, hardware test, emulator script. |
-| `docs/PROTOCOL.md` | The USB protocol. |
+| `app/` | The app. `device/` is the Bluetooth connection, `feature/` has one package per feature, `ui/stage/` draws the device, the send button and the waves. |
+| `tools/` | Database converter, hardware test, emulator scripts. |
+| `docs/PROTOCOL.md` | The Bluetooth protocol. |
 
 **Adding a feature:** implement `Feature` in its own package below `app/.../feature/` and add it to the `features` list in `Feature.kt`. In the firmware, handle the new messages in `main.cpp` and add the capability to `caps`. The start screen picks it up from there.
 
@@ -80,19 +101,17 @@ Add a section to `CHANGELOG.md` and push a tag such as `v1.2.3`. GitHub Actions 
 ./gradlew test lint
 ```
 
-The firmware is tested on the real device (needs `pyserial`). It only sends a made-up code:
+The firmware is tested on the real device, plugged into a Linux computer with Bluetooth (needs `python3-dbus` and `python3-serial`, and access to `/dev/input`). Flash the `dry-run` environment first: its IR LED stays dark, and the test may open pairing over USB. The input of the device is caught, so nothing is typed on the desktop:
 
 ```bash
-python3 tools/test_firmware.py
+cd firmware && pio run -e dry-run -t upload && cd .. && python3 tools/test_firmware.py
 ```
 
-`tools/emulator.sh` starts an emulator that uses the real AtomS3 from the computer's USB port. It needs an AVD named `EspUtils_API_36` with the "default" system image, and write access to the device:
+An emulator has no Bluetooth. `tools/emulator.sh` starts one (it needs an AVD named `EspUtils_API_36`), and this lends the debug app the Bluetooth of the computer:
 
 ```bash
-echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="303a", ATTR{idProduct}=="1001", MODE="0660", GROUP="plugdev", ENV{ID_MM_DEVICE_IGNORE}="1"' | sudo tee /etc/udev/rules.d/71-esp-utils.rules
+python3 tools/emulator_bridge.py
 ```
-
-Run `tools/usb_release.py` after closing the emulator to get the serial port back. To test with real codes without switching anything in the room, flash the `dry-run` environment (`pio run -e dry-run -t upload`): everything works, but the IR LED stays dark.
 
 To update the code database:
 
@@ -103,12 +122,11 @@ To update the code database:
 ## Credits
 
 - IR codes: [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) (CC0), commit 677dcea
-- USB: [usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android) (MIT)
 - Fonts: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [Inter](https://github.com/rsms/inter) (OFL)
 - App: AndroidX, Jetpack Compose and Kotlin (Apache 2.0)
-- Firmware: [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (MIT), [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) (LGPL 2.1), ESP-IDF (Apache 2.0)
+- Firmware: [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (MIT), [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) (LGPL 2.1), ESP-IDF and NimBLE (Apache 2.0), TinyUSB (MIT)
 
-The licence texts of the fonts and the USB library are in `app/src/main/assets/licenses/` and in the APK.
+The licence texts of the fonts are in `app/src/main/assets/licenses/` and in the APK.
 
 ## License
 

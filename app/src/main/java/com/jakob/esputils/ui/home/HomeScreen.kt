@@ -69,6 +69,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun HomeScreen(app: AppContainer, state: DeviceState, onOpen: (Feature) -> Unit) {
     val atPhone by app.usb.atPhone.collectAsStateWithLifecycle()
+    val switching by app.input.switching.collectAsStateWithLifecycle()
     // Plugged in here, but silent on the radio: most likely it still runs the firmware for USB.
     var silent by remember { mutableStateOf(false) }
     LaunchedEffect(atPhone, state) {
@@ -81,20 +82,20 @@ fun HomeScreen(app: AppContainer, state: DeviceState, onOpen: (Feature) -> Unit)
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp)) {
         Spacer(Modifier.height(16.dp))
         AnimatedContent(
-            Headline(state, silent),
+            Headline(state, silent, switching != null),
             contentKey = { it.key },
             transitionSpec = { (fadeIn(tween(320, 90)) + slideInVertically(tween(420, 60)) { it / 4 }) togetherWith fadeOut(tween(140)) },
             label = "headline",
         ) { current ->
             Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-                val ready = current.state as? DeviceState.Ready
+                val ready = (current.state as? DeviceState.Ready)?.takeIf { !current.switching }
                 val (title, detail) = current.texts()
                 Text(stringResource(title), Modifier.semantics { heading() }, style = Type.hero, color = Ink.text)
                 Text(
                     if (ready != null) stringResource(detail, ready.info.firmware) else stringResource(detail),
                     Modifier.padding(top = 6.dp), style = Type.body, color = Ink.muted,
                 )
-                HelpButton(app, current.state)
+                if (!current.switching) HelpButton(app, current.state)
             }
         }
         Spacer(Modifier.height(18.dp))
@@ -108,11 +109,11 @@ fun HomeScreen(app: AppContainer, state: DeviceState, onOpen: (Feature) -> Unit)
     }
 }
 
-private data class Headline(val state: DeviceState, val silent: Boolean) {
+private data class Headline(val state: DeviceState, val silent: Boolean, val switching: Boolean) {
     /** Another firmware version is no reason to animate the text. */
-    val key: Any get() = if (state is DeviceState.Ready) "ready" else this
+    val key: Any get() = if (switching) "switching" else if (state is DeviceState.Ready) "ready" else this
 
-    fun texts(): Pair<Int, Int> = when (state) {
+    fun texts(): Pair<Int, Int> = if (switching) R.string.input_switching to R.string.input_switching_detail else when (state) {
         is DeviceState.Ready -> R.string.home_ready to R.string.home_ready_detail
         DeviceState.WrongFirmware -> R.string.home_firmware to R.string.home_firmware_detail
         is DeviceState.Offline -> when (state.reason) {
