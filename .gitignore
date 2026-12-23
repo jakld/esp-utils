@@ -1,0 +1,11 @@
+/backup/
+.pio/
+.pio-core/
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+*.jks
+.idea/
+__pycache__/
