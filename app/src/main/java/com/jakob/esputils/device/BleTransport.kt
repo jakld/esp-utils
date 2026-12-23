@@ -59,6 +59,9 @@ class BleTransport(private val context: Context) : DeviceTransport {
     private var link: Link? = null
     private var refusals = 0
 
+    /** First connections that never came about. */
+    private var misses = 0
+
     /** Set after a failure that needs the user, until [retry]. */
     private var stuck: LinkState? = null
 
@@ -87,6 +90,12 @@ class BleTransport(private val context: Context) : DeviceTransport {
     override fun setVisible(visible: Boolean) {
         worker.post {
             this.visible = visible
+            if (visible) {
+                // Coming back, maybe from the settings, is a new chance.
+                stuck = null
+                refusals = 0
+                misses = 0
+            }
             update()
         }
     }
@@ -95,6 +104,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
         worker.post {
             stuck = null
             refusals = 0
+            misses = 0
             update()
         }
     }
@@ -136,6 +146,14 @@ class BleTransport(private val context: Context) : DeviceTransport {
     }
 
     private val restartScan = Runnable { update() }
+
+    /** Android may ignore a search without telling. A fresh one from time to time gets out of that. */
+    private val renewScan = Runnable {
+        if (scan != null) {
+            stopScan()
+            update()
+        }
+    }
     private val outOfSight = Runnable {
         if (state.value == LinkState.PRESS_BUTTON || state.value == LinkState.HOLD_BUTTON) state.value = LinkState.SEARCHING
     }
@@ -169,6 +187,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
             )
             scanStarts.addLast(now)
             scan = callback
+            worker.postDelayed(renewScan, RENEW_SCAN_MS)
         } catch (e: RuntimeException) {  // Bluetooth or the permission went away just now.
             Log.w(TAG, "search did not start", e)
             worker.postDelayed(restartScan, RETRY_MS)
@@ -177,6 +196,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
 
     private fun stopScan() {
         worker.removeCallbacks(restartScan)
+        worker.removeCallbacks(renewScan)
         val running = scan ?: return
         scan = null
         runCatching { adapter?.bluetoothLeScanner?.stopScan(running) }
@@ -244,6 +264,11 @@ class BleTransport(private val context: Context) : DeviceTransport {
             fail(if (paired) null else LinkState.PAIRING_FAILED)
         }
 
+        private val writeTimeout = Runnable {
+            Log.w(TAG, "a write got no answer")
+            fail()
+        }
+
         fun start(): Boolean {
             worker.postDelayed(timeout, if (paired) CONNECT_TIMEOUT_MS else PAIRING_TIMEOUT_MS)
             gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE, BluetoothDevice.PHY_LE_1M_MASK, worker)
@@ -252,6 +277,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
 
         fun close() {
             worker.removeCallbacks(timeout)
+            worker.removeCallbacks(writeTimeout)
             open = false
             queue.clear()
             gatt?.disconnect()
@@ -265,7 +291,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
 
         fun onPaired() {
             paired = true
-            if (connected && !ready) prepare()
+            if (connected && !ready) prepare() else if (!connected) fail()  // Lost meanwhile. Now it is found as a known one.
         }
 
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
@@ -277,8 +303,12 @@ class BleTransport(private val context: Context) : DeviceTransport {
                 return
             }
             Log.i(TAG, "disconnected: $status")
+            val wasConnected = connected
+            connected = false
             // During pairing the result comes from onBond(), some phones reconnect in between.
             if (!paired && device.bondState == BluetoothDevice.BOND_BONDING) return
+            // Radio trouble at the very start says nothing about pairing.
+            if (!paired && !wasConnected && ++misses < MAX_MISSES) return fail()
             if (!paired) return fail(LinkState.PAIRING_FAILED)
             if (status in REFUSED && ++refusals >= MAX_REFUSALS) return fail(LinkState.FORGOTTEN)
             fail()
@@ -340,7 +370,8 @@ class BleTransport(private val context: Context) : DeviceTransport {
                 target.value = packet.bytes
                 gatt.writeCharacteristic(target)
             }
-            if (!writing) {
+            if (writing) worker.postDelayed(writeTimeout, WRITE_TIMEOUT_MS)
+            else {
                 queue.addFirst(packet)
                 worker.postDelayed({ if (link === this && !writing) writeNext() }, WRITE_RETRY_MS)
             }
@@ -349,6 +380,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
         override fun onCharacteristicWrite(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
             if (link !== this) return
             if (status != BluetoothGatt.GATT_SUCCESS) Log.w(TAG, "write failed: $status")
+            worker.removeCallbacks(writeTimeout)
             writing = false
             writeNext()
         }
@@ -383,6 +415,7 @@ class BleTransport(private val context: Context) : DeviceTransport {
         /** Reasons for a disconnect that mean the keys do not match: refused, key missing, ended by this side, bad code. */
         val REFUSED = setOf(0x05, 0x06, 0x16, 0x3D)
         const val MAX_REFUSALS = 3
+        const val MAX_MISSES = 3
 
         const val MAX_MTU = 517
         const val MAX_VALUE = 512
@@ -391,7 +424,9 @@ class BleTransport(private val context: Context) : DeviceTransport {
         const val SCAN_WINDOW_MS = 30_000L
         const val RETRY_MS = 1_500L
         const val OUT_OF_SIGHT_MS = 6_000L
+        const val RENEW_SCAN_MS = 45_000L
         const val WRITE_RETRY_MS = 10L
+        const val WRITE_TIMEOUT_MS = 5_000L
         const val CONNECT_TIMEOUT_MS = 12_000L
         const val PAIRING_TIMEOUT_MS = 45_000L
     }

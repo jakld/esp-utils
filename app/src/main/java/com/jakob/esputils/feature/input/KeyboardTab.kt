@@ -66,6 +66,8 @@ fun KeyboardTab(input: InputController) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
+    LaunchedEffect(input) { input.cursorMoved.collect { field = emptyField } }
+
     // After any other key the cursor on the computer is somewhere else, so the text here is history.
     fun press(key: Int) {
         field = emptyField
@@ -159,7 +161,7 @@ fun KeyboardTab(input: InputController) {
             IconKey(Icons.Down, R.string.key_down, Key.DOWN, ::press, input)
             IconKey(Icons.Right, R.string.key_right, Key.RIGHT, ::press, input)
             IconKey(Icons.Backspace, R.string.key_backspace, Key.BACKSPACE, ::press, input)
-            LatchKey(stringResource(R.string.key_more), if (more) Latch.ONCE else null, { more = !more }, { more = !more }, Modifier.weight(1f))
+            LatchKey(stringResource(R.string.key_more), if (more) Latch.ONCE else null, { more = !more }, { more = !more }, Modifier.weight(1f), state = stringResource(if (more) R.string.key_more_open else R.string.key_more_closed))
         }
     }
 }

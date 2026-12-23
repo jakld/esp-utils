@@ -61,6 +61,12 @@ class InputController(private val session: DeviceSession, private val prefs: App
     /** The device still has text to type. */
     val typing: StateFlow<Boolean> = _typing.asStateFlow()
 
+    private val _cursorMoved = MutableSharedFlow<Unit>(extraBufferCapacity = 8)
+
+    /** What was typed before is no longer in front of the cursor, or never arrived. It must not be corrected any more. */
+    val cursorMoved: SharedFlow<Unit> = _cursorMoved.asSharedFlow()
+
+    private var switchJob: Job? = null
     private val pressed = linkedSetOf<Stroke>()
     private val buttonsBySource = mutableMapOf<Any, Int>()
     private var keepAlive: Job? = null
@@ -73,6 +79,10 @@ class InputController(private val session: DeviceSession, private val prefs: App
 
     private val text = ArrayDeque<Stroke>()
     private val textAdded = Channel<Unit>(Channel.CONFLATED)
+
+    /** Counts up when waiting text is dropped, so a part that is being sent does not come back. */
+    private var textRun = 0
+    private var textOnItsWay = false
 
     fun start() {
         scope.launch { _layout.value = prefs.layout() }
@@ -92,7 +102,8 @@ class InputController(private val session: DeviceSession, private val prefs: App
                         _hid.value = event.state
                         if (!event.state.on || !event.state.host) forget()
                     }
-                    DeviceMessage.Typed -> if (text.isEmpty()) _typing.value = false
+                    // While a part waits for its answer, this is still about the one before.
+                    DeviceMessage.Typed -> if (text.isEmpty() && !textOnItsWay) _typing.value = false
                     else -> Unit
                 }
             }
@@ -109,6 +120,7 @@ class InputController(private val session: DeviceSession, private val prefs: App
 
     fun setLayout(layout: KeyboardLayout) {
         _layout.value = layout
+        _cursorMoved.tryEmit(Unit)  // How many characters are there was counted with the other layout.
         scope.launch { prefs.saveLayout(layout) }
     }
 
@@ -118,7 +130,7 @@ class InputController(private val session: DeviceSession, private val prefs: App
         if (_switching.value != null || session.state.value !is DeviceState.Ready) return
         releaseAll()
         _switching.value = on
-        scope.launch {
+        switchJob = scope.launch {
             val refused = session.ask(Wire.message("hid.mode") { put("on", on) })?.error != null
             val done = !refused && withTimeoutOrNull(SWITCH_WAIT_MS) {
                 session.state.first { it is DeviceState.Ready && it.info.hid.on == on }
@@ -129,9 +141,27 @@ class InputController(private val session: DeviceSession, private val prefs: App
         }
     }
 
+    /** The app is no longer visible: nothing stays down, and nobody waits for a device that is not searched for. */
+    fun pause() {
+        releaseAll()
+        switchJob?.cancel()
+        _switching.value = null
+        _hid.value = (session.state.value as? DeviceState.Ready)?.info?.hid ?: HidState()
+    }
+
     // Keys
 
     fun press(key: Int, modifiers: Int = 0) {
+        _cursorMoved.tryEmit(Unit)
+        if (_typing.value) {
+            // Enter must not overtake the text before it, so it waits in the same line.
+            type(listOf(Stroke(key, _latches.value.keys.fold(modifiers) { all, one -> all or one })))
+            if (_latches.value.containsValue(Latch.ONCE)) {
+                endOnce()
+                sendKeys()
+            }
+            return
+        }
         if (pressed.add(Stroke(key, modifiers))) sendKeys()
     }
 
@@ -190,6 +220,7 @@ class InputController(private val session: DeviceSession, private val prefs: App
         if (bits == 0) buttonsBySource -= source else buttonsBySource[source] = bits
         val now = buttons()
         if (now == before) return
+        if (down) _cursorMoved.tryEmit(Unit)
         sendMotion(before)  // What was moved before the click belongs before it.
         post("hid.mouse") { put("b", now) }
         updateKeepAlive()
@@ -222,26 +253,26 @@ class InputController(private val session: DeviceSession, private val prefs: App
     }
 
     fun stopTyping() {
-        text.clear()
-        _typing.value = false
         releaseAll()
     }
 
     private suspend fun sendText() {
         while (text.isNotEmpty()) {
             val part = List(minOf(text.size, MAX_STROKES)) { text.removeFirst() }
+            val run = textRun
             val keys = JSONArray(part.flatMap { listOf(it.modifiers, it.key) })
             while (true) {
+                textOnItsWay = true
                 val reply = session.ask(Wire.message("hid.type") { put("keys", keys) })
-                if (reply?.error == "busy" && _typing.value) {
+                textOnItsWay = false
+                if (run != textRun) break
+                if (reply?.error == "busy") {
                     delay(BUSY_WAIT_MS)
+                    if (run != textRun) break
                     continue
                 }
                 // Without an answer it may or may not have arrived. Typing it twice would be worse than stopping.
-                if (reply == null || reply.error != null) {
-                    text.clear()
-                    _typing.value = false
-                }
+                if (reply == null || reply.error != null) dropText()
                 break
             }
         }
@@ -259,10 +290,16 @@ class InputController(private val session: DeviceSession, private val prefs: App
         pressed.clear()
         buttonsBySource.clear()
         _latches.value = emptyMap()
-        text.clear()
-        _typing.value = false
+        dropText()
         listOf(moveX, moveY, wheel, pan).forEach { it.reset() }
         updateKeepAlive()
+    }
+
+    private fun dropText() {
+        if (_typing.value) _cursorMoved.tryEmit(Unit)
+        textRun++
+        text.clear()
+        _typing.value = false
     }
 
     /** The device lets go of everything by itself when it hears nothing for a second. */

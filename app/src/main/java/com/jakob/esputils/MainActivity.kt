@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        app.input.releaseAll()
+        app.input.pause()
         app.session.setVisible(false)
     }
 }

@@ -113,6 +113,11 @@ fun Touchpad(input: InputController, modifier: Modifier = Modifier) {
                             gestures.onTime(SystemClock.uptimeMillis())
                             continue
                         }
+                        // The system took the touch away, e.g. for a call. That is no tap.
+                        if (event.changes.any { !it.pressed && it.isConsumed }) {
+                            gestures.cancel()
+                            continue
+                        }
                         val time = event.changes.maxOf { it.uptimeMillis }
                         val down = event.changes.filter { it.pressed }
                         down.forEach { change ->

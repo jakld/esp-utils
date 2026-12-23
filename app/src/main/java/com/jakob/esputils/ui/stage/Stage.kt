@@ -116,7 +116,7 @@ fun DeviceStage(
         val move = spring<Float>(0.78f, 170f)
         val centre by animateFloatAsState(
             when (scene) {
-                Scene.HOME -> 0.655f
+                Scene.HOME -> 0.675f
                 Scene.LED -> LED_CENTRE
                 Scene.HIDDEN -> 1.02f
             },
@@ -124,7 +124,7 @@ fun DeviceStage(
         )
         val scale by animateFloatAsState(
             when (scene) {
-                Scene.HOME -> 1f
+                Scene.HOME -> 0.88f
                 Scene.LED -> 0.80f
                 Scene.HIDDEN -> 0.25f
             },
@@ -195,7 +195,7 @@ private fun LightLink(stage: StageState, visible: Boolean) {
 
 private fun DrawScope.radio(stage: StageState, accent: Color, strength: Float, motion: Boolean) {
     if (strength <= 0.01f) return
-    val from = Offset(size.width / 2, size.height * 0.665f)
+    val from = Offset(size.width / 2, size.height * 0.672f)
     val reach = size.height - (DomeRadius - 14.dp).toPx() - from.y
     arcs(from, 62f, 56f, reach * 0.34f, reach, accent, strength, if (motion) stage.time * 0.42f else 0.2f)
 }
@@ -218,7 +218,7 @@ private fun PressRings(stage: StageState, centre: Float) {
     val accent = LocalAccent.current
     val motion = LocalMotion.current
     Canvas(Modifier.fillMaxSize()) {
-        val at = Offset(size.width / 2, size.height * (centre - 0.098f))
+        val at = Offset(size.width / 2, size.height * (centre - 0.09f))
         repeat(2) { i ->
             val phase = if (motion) (stage.time * 0.55f + i / 2f) % 1f else 0.3f + 0.3f * i
             drawCircle(accent.copy(alpha = 0.9f * (1f - phase)), size.width * (0.07f + 0.24f * phase), at, style = Stroke(2.dp.toPx()))

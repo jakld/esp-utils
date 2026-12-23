@@ -51,6 +51,7 @@ import com.jakob.esputils.ui.stage.domeArea
 import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.Type
+import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** The half circle while the keyboard and mouse screen is open: switches the mode on, then does what fits the open tab. */
@@ -62,6 +63,12 @@ fun InputDome(app: AppContainer, stage: StageState, modifier: Modifier = Modifie
     val tab by input.tab.collectAsStateWithLifecycle()
     val typing by input.typing.collectAsStateWithLifecycle()
     val atPhone by app.usb.atPhone.collectAsStateWithLifecycle()
+    // "Stop" stays for a moment after the end. A tap that comes too late must not become Enter.
+    var stoppable by remember { mutableStateOf(false) }
+    LaunchedEffect(typing) {
+        if (!typing) delay(STOP_STAYS_MS)
+        stoppable = typing
+    }
     when {
         switching != null || !hid.on -> HoldDome(stage, enabled = !atPhone, busy = switching != null, { input.setMode(true) }, modifier)
         tab == InputTab.TOUCHPAD -> MouseDome(stage, input, modifier)
@@ -69,7 +76,7 @@ fun InputDome(app: AppContainer, stage: StageState, modifier: Modifier = Modifie
         tab == InputTab.PRESENTATION ->
             KeyDome(stage, Icons.Right, stringResource(R.string.slides_next), { input.press(SlideKey.NEXT) }, { input.release(SlideKey.NEXT) }, modifier)
         tab == InputTab.MEDIA -> KeyDome(stage, Icons.PlayPause, stringResource(R.string.media_play), { input.media(Media.PLAY_PAUSE) }, {}, modifier)
-        typing -> KeyDome(stage, Icons.Stop, stringResource(R.string.text_stop), input::stopTyping, {}, modifier)
+        typing || stoppable -> KeyDome(stage, Icons.Stop, stringResource(R.string.text_stop), input::stopTyping, {}, modifier)
         else -> KeyDome(stage, Icons.Enter, stringResource(R.string.input_enter), { input.press(Key.ENTER) }, { input.release(Key.ENTER) }, modifier)
     }
 }
@@ -186,3 +193,4 @@ private fun MouseHalf(label: String, down: Boolean, modifier: Modifier, onChange
 }
 
 private const val HOLD_MS = 900f
+private const val STOP_STAYS_MS = 1_000L

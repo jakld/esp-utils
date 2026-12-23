@@ -171,7 +171,6 @@
     <string name="home_silent_detail">The AtomS3 is plugged in, but silent on Bluetooth. It needs firmware 2.0 from github.com/jakld/esp-utils.</string>
     <string name="input_title">Keyboard and mouse</string>
     <string name="input_title_on">Active</string>
-    <string name="input_status_off">Control a computer with your phone</string>
     <string name="input_status_on">Active as keyboard and mouse</string>
     <string name="input_turn_on">Turn on keyboard and mouse</string>
     <string name="input_turn_off">Turn off</string>
@@ -228,4 +227,7 @@
     <string name="text_stop">Stop</string>
     <string name="text_note">A tap types the text at the cursor of the computer, with the %1$s layout.</string>
     <string name="text_storage">Stored unencrypted on this phone and not backed up. Do not keep passwords here.</string>
+    <string name="input_status_off">Control a computer</string>
+    <string name="key_more_open">Extra keys shown</string>
+    <string name="key_more_closed">Extra keys hidden</string>
 </resources>

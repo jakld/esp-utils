@@ -106,12 +106,15 @@ fun HoldKey(
     }
 }
 
+@Composable
+private fun latchState(latch: Latch?) =
+    stringResource(if (latch == null) R.string.key_state_up else if (latch == Latch.ONCE) R.string.key_state_once else R.string.key_state_locked)
+
 /** Strg, Alt and so on: a tap is for the next key, a long press keeps it down. */
 @Composable
-fun LatchKey(label: String, latch: Latch?, onToggle: () -> Unit, onLock: () -> Unit, modifier: Modifier = Modifier) {
+fun LatchKey(label: String, latch: Latch?, onToggle: () -> Unit, onLock: () -> Unit, modifier: Modifier = Modifier, state: String = latchState(latch)) {
     val haptics = LocalHapticFeedback.current
     val accent = LocalAccent.current
-    val state = stringResource(if (latch == null) R.string.key_state_up else if (latch == Latch.ONCE) R.string.key_state_once else R.string.key_state_locked)
     val shape = RoundedCornerShape(14.dp)
     KeyFace(
         latch == Latch.LOCKED, shape,

@@ -8,6 +8,7 @@ import com.jakob.esputils.hid.Key
 import com.jakob.esputils.hid.Mod
 import com.jakob.esputils.hid.Stroke
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
@@ -129,6 +130,69 @@ class InputControllerTest {
         transport.lines.tryEmit("""{"t":"hid.typed","ok":true}""")
         runCurrent()
         assertFalse(input.typing.value)
+    }
+
+    @Test
+    fun `a key waits for the text before it`() = runTest {
+        val input = controller()
+        input.type(List(300) { Stroke(Key.A) })
+        input.tap(Key.ENTER)
+        advanceTimeBy(500)
+        assertTrue(sent("hid.keys").isEmpty())
+        val last = sent("hid.type").last().getJSONArray("keys")
+        assertEquals(Key.ENTER, last.getInt(last.length() - 1))
+        transport.lines.tryEmit("""{"t":"hid.typed","ok":true}""")
+        runCurrent()
+        input.tap(Key.ENTER)
+        assertEquals(2, sent("hid.keys").size)
+    }
+
+    @Test
+    fun `stopped text does not come back with the next one`() = runTest {
+        val input = controller()
+        transport.rejected["hid.type"] = "busy"
+        input.type(List(10) { Stroke(Key.A) })
+        advanceTimeBy(150)
+        input.stopTyping()
+        transport.rejected.clear()
+        transport.sent.clear()
+        input.type(listOf(Stroke(Key.B)))
+        advanceTimeBy(1_000)
+        assertEquals(listOf("[0,${Key.B}]"), sent("hid.type").map { it.getJSONArray("keys").toString() })
+    }
+
+    @Test
+    fun `reports when earlier text must not be corrected any more`() = runTest {
+        val input = controller()
+        var moved = 0
+        backgroundScope.launch { input.cursorMoved.collect { moved++ } }
+        runCurrent()
+        input.type(listOf(Stroke(Key.A)))
+        runCurrent()
+        assertEquals(0, moved)
+        transport.rejected["hid.type"] = "no_host"
+        input.type(listOf(Stroke(Key.A)))
+        runCurrent()
+        assertEquals("dropped text", 1, moved)
+        input.tap(Key.ENTER)
+        input.button("pad", MouseButton.LEFT, true)
+        runCurrent()
+        assertEquals("key and click", 3, moved)
+    }
+
+    @Test
+    fun `leaving the app while switching is no failure`() = runTest {
+        val input = controller(on = false)
+        var failures = 0
+        backgroundScope.launch { input.switchFailed.collect { failures++ } }
+        input.setMode(true)
+        runCurrent()
+        transport.state.value = LinkState.SEARCHING
+        runCurrent()
+        input.pause()
+        advanceTimeBy(30_000)
+        assertNull(input.switching.value)
+        assertEquals(0, failures)
     }
 
     @Test

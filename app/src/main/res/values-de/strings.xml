@@ -31,7 +31,6 @@
     <string name="led_mode_flash">Beim Senden an</string>
 
     <string name="ir_title">Infrarot</string>
-    <string name="ir_status_empty">Erste Fernbedienung hinzufügen</string>
     <plurals name="ir_status_remotes">
         <item quantity="one">%d Fernbedienung</item>
         <item quantity="other">%d Fernbedienungen</item>
@@ -170,7 +169,6 @@
     <string name="home_silent_detail">Der AtomS3 steckt am Handy, meldet sich aber nicht über Bluetooth. Er braucht Firmware 2.0 von github.com/jakld/esp-utils.</string>
     <string name="input_title">Tastatur und Maus</string>
     <string name="input_title_on">Aktiv</string>
-    <string name="input_status_off">Einen Computer mit dem Handy steuern</string>
     <string name="input_status_on">Als Tastatur und Maus aktiv</string>
     <string name="input_turn_on">Tastatur und Maus einschalten</string>
     <string name="input_turn_off">Ausschalten</string>
@@ -227,4 +225,8 @@
     <string name="text_stop">Stopp</string>
     <string name="text_note">Ein Tipp schreibt den Text dort, wo am Computer der Cursor steht, mit dem Layout %1$s.</string>
     <string name="text_storage">Unverschlüsselt auf diesem Handy gespeichert, ohne Backup. Leg hier keine Passwörter ab.</string>
+    <string name="input_status_off">Einen Computer steuern</string>
+    <string name="ir_status_empty">Noch keine Fernbedienung</string>
+    <string name="key_more_open">Zusatztasten sichtbar</string>
+    <string name="key_more_closed">Zusatztasten verborgen</string>
 </resources>
