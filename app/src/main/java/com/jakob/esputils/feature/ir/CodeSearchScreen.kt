@@ -59,7 +59,6 @@ import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.Type
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -87,41 +86,62 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
     private val before = app.ir.selection.value
     private var running: Job? = null
 
+    /** What this search selected last. */
+    private var chosen: Selection? = null
+
     init {
         choose(RemoteCategory.TV)
     }
 
     fun choose(category: RemoteCategory) {
-        _state.update { it.copy(category = category, brand = null) }
+        setup { it.copy(category = category, brand = null) }
         viewModelScope.launch {
             val brands = app.database.index().filter { it.category == category }.map { it.brand }.distinct()
             _state.update { if (it.category == category) it.copy(brands = brands) else it }
         }
     }
 
-    fun choose(brand: String?) = _state.update { it.copy(brand = brand) }
-    fun choose(key: IrKey) = _state.update { it.copy(key = key) }
+    fun choose(brand: String?) = setup { it.copy(brand = brand) }
+    fun choose(key: IrKey) = setup { it.copy(key = key) }
+
+    /** A search that is still being prepared would belong to the old choice. */
+    private fun setup(change: (SearchState) -> SearchState) {
+        running?.cancel()
+        _state.update(change)
+    }
 
     fun start() {
         running?.cancel()
         running = viewModelScope.launch {
             val (category, brand, key) = _state.value
-            _state.update { it.copy(candidates = app.database.candidates(category, brand, key), index = 0, hits = null) }
+            val candidates = app.database.candidates(category, brand, key)
+            _state.update { it.copy(candidates = candidates, index = 0, hits = null) }
             offer(0)
-            app.session.events.collect { event ->
-                val now = _state.value
-                if (event is DeviceMessage.SendEnded && now.hits == null) {
-                    delay(STEP_DELAY_MS)
-                    offer(now.index + 1)
-                }
-            }
+            app.session.events.collect(::onEvent)
+        }
+    }
+
+    private fun onEvent(event: DeviceMessage) {
+        val now = _state.value
+        if (now.hits != null) return
+        val current = now.candidates?.getOrNull(now.index)
+        when (event) {
+            // On the start already, so a quick second press gets the next code. The tag tells which one really went out.
+            is DeviceMessage.SendStarted ->
+                if (current != null && event.tag == Selection.tagOf(current.code)) offer(now.index + 1)
+            is DeviceMessage.SendEnded -> if (current == null) select(null)
+            else -> Unit
         }
     }
 
     private fun offer(index: Int) {
         _state.update { it.copy(index = index.coerceAtMost(it.candidates.orEmpty().size)) }
-        val candidate = _state.value.candidates?.getOrNull(index)
-        if (candidate != null) test(candidate) else app.ir.select(null)
+        _state.value.candidates?.getOrNull(index)?.let(::test)
+    }
+
+    private fun select(selection: Selection?) {
+        chosen = selection
+        app.ir.select(selection)
     }
 
     fun back() = offer((_state.value.index - 1).coerceAtLeast(0))
@@ -134,7 +154,7 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
         hits.firstOrNull()?.let(::test)
     }
 
-    fun test(candidate: Candidate) = app.ir.select(Selection(candidate.buttonName, candidate.remotes.first().brand, candidate.code))
+    fun test(candidate: Candidate) = select(Selection(candidate.buttonName, candidate.remotes.first().brand, candidate.code))
 
     fun resume() {
         _state.update { it.copy(hits = null) }
@@ -148,13 +168,8 @@ class CodeSearchViewModel(private val app: AppContainer) : ViewModel() {
     }
 
     override fun onCleared() {
-        // Leaving for the preview of a found remote selects something new, that stays.
-        val candidates = _state.value.candidates ?: return
-        if (candidates.any { it.code == app.ir.selection.value?.code } || app.ir.selection.value == null) app.ir.select(before)
-    }
-
-    private companion object {
-        const val STEP_DELAY_MS = 120L
+        // Something selected since then, such as a key of a found remote, stays.
+        if (_state.value.candidates != null && app.ir.selection.value === chosen) app.ir.select(before)
     }
 }
 

@@ -36,6 +36,7 @@ std::shared_ptr<IrSignal> IrSignal::parse(JsonObjectConst in, const char *&error
   if (frames.size() < 1 || frames.size() > 4) return nullptr;
   signal->duty = duty / 100.0f;
   signal->minRepeats = minRepeats;
+  signal->tag = in["tag"] | 0u;
   size_t budget = kMaxEntries;
   for (JsonObjectConst f : frames) {
     IrFrame frame;

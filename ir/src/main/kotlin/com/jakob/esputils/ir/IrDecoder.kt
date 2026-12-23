@@ -12,8 +12,25 @@ object IrDecoder {
         // NEC and Pioneer are close enough to both match, so the smallest deviation wins.
         candidates(timings).mapNotNull { code -> deviation(code, timings)?.let { code to it } }.minByOrNull { it.second }?.first
 
-    /** Decoded if possible, otherwise the recording itself. Receivers remove the carrier, so 38 kHz is assumed. */
-    fun fromRecording(timings: List<Int>): IrCode = decode(timings) ?: IrCode.Raw(38_000, 33, timings)
+    /**
+     * Decoded if possible, otherwise the recording itself. Receivers remove the carrier, so 38 kHz is assumed.
+     * A key that was held too long gives several frames in one recording: one is enough to recognise it, and
+     * an unknown signal is cut to as many whole frames as can be sent. Null if there is nothing to send.
+     */
+    fun fromRecording(timings: List<Int>): IrCode? {
+        val gaps = timings.indices.filter { it % 2 == 1 && timings[it] >= FRAME_GAP }
+        decode(timings)?.let { return it }
+        gaps.firstOrNull()?.let { decode(timings.take(it)) }?.let { return it }
+        return (listOf(timings.size) + gaps.reversed()).asSequence()
+            .filter { it in 1..<MAX_RECORDING }.map { IrCode.Raw(38_000, 33, timings.take(it)) }
+            .firstOrNull { WaveLimits.accepts(it.toWave()) }
+    }
+
+    /** Longer than any space inside a frame. */
+    private const val FRAME_GAP = 6_000
+
+    /** The device stops recording here, in the middle of a frame. */
+    private const val MAX_RECORDING = 1_190
 
     private fun candidates(t: List<Int>): Sequence<IrCode.Parsed> = sequence {
         pulseBits(t, NEC_TIMING)?.let { (bits, count) ->

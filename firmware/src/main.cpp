@@ -19,7 +19,7 @@ void sendButton(bool down) {
 
 void onButton(bool down) {
   sendButton(down);
-  if (!down) ir_tx::release();
+  if (!down) ir_tx::release(ir_tx::Source::kButton);
   else if (armed) ir_tx::press(armed, ir_tx::Source::kButton, true);
 }
 
@@ -49,6 +49,8 @@ void sendInfo(int id) {
   doc["fw"] = FW_VERSION;
 #endif
   doc["board"] = board::kName;
+  static const uint32_t boot = esp_random();  // Tells the app that the chip restarted and forgot the armed signal.
+  doc["boot"] = boot;
   // Features check these, so an app update can cope with older firmware.
   for (const char *cap : {"button", "led", "ir.tx", "ir.learn"}) doc["caps"].add(cap);
   led::describe(doc["led"].to<JsonObject>());
@@ -83,10 +85,11 @@ void onMessage(JsonDocument &doc) {
   if (type == "led.set") {
     error = led::apply(doc.as<JsonObjectConst>());
   } else if (type == "ir.arm") {
-    if (doc["sig"].isNull()) error = "bad_signal";
-    else if (auto signal = signalFor(doc, error)) armed = signal;
+    // A refused signal also disarms: the button must never send something other than what the app shows.
+    armed = doc["sig"].isNull() ? nullptr : signalFor(doc, error);
+    if (!armed && !error) error = "bad_signal";
   } else if (type == "ir.disarm") {
-    ir_tx::release();
+    ir_tx::releaseAll();
     armed = nullptr;
   } else if (type == "ir.send" || type == "ir.hold") {
     auto signal = signalFor(doc, error);
@@ -94,7 +97,7 @@ void onMessage(JsonDocument &doc) {
   } else if (type == "ir.keep") {
     return ir_tx::keepAlive();
   } else if (type == "ir.release") {
-    ir_tx::release();
+    ir_tx::release(ir_tx::Source::kApp);
   } else if (type == "ir.learn") {
     if (doc["on"] | true) {
       const int pin = doc["pin"] | static_cast<int>(board::kIrRx);

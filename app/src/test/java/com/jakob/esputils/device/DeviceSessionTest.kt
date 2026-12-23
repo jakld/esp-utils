@@ -47,6 +47,22 @@ class DeviceSessionTest {
     }
 
     @Test
+    fun `keeps trying after a failure`() = runTest {
+        val transport = FakeTransport()
+        val session = DeviceSession(transport, backgroundScope).apply { start() }
+        runCurrent()
+        transport.state.value = LinkState.FAILED
+        advanceTimeBy(5_000)
+        assertTrue(transport.rescans >= 3)
+        transport.state.value = LinkState.OPEN
+        advanceTimeBy(100)
+        assertTrue(session.state.value is DeviceState.Ready)
+        val rescans = transport.rescans
+        advanceTimeBy(5_000)
+        assertEquals(rescans, transport.rescans)
+    }
+
+    @Test
     fun `requests report success, refusal and a lost connection`() = runTest {
         val transport = FakeTransport()
         val session = DeviceSession(transport, backgroundScope).apply { start() }

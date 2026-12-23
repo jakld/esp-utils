@@ -10,7 +10,8 @@ enum class Source : uint8_t { kApp, kButton };
 void begin();
 // Sends once, then repeats until release() if `hold` is set. A new press ends the previous hold.
 bool press(std::shared_ptr<const IrSignal> signal, Source source, bool hold);
-void release();
+void release(Source source);  // Ends the hold if it came from `source`, a newer one of the other side goes on.
+void releaseAll();
 void keepAlive();  // The app must call this while holding, a lost connection then ends the hold.
 
 // Sends on `pin` with internal loopback and returns what the receiver saw. Blocks.

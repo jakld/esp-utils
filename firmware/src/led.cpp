@@ -54,7 +54,8 @@ void poll() {
     rgbLedWrite(board::kLed, want >> 16 & 0xFF, want >> 8 & 0xFF, want & 0xFF);
     shown = want;
   }
-  if (dirty && now - changedAt > kSaveDelayMs) {
+  // Not while sending: writing flash holds up the interrupt that feeds the IR LED.
+  if (dirty && !sending && now - changedAt > kSaveDelayMs) {
     Preferences prefs;
     if (prefs.begin("led", false)) {
       prefs.putBytes("cfg", &config, sizeof(config));

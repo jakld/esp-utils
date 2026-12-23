@@ -77,11 +77,10 @@ class LearnViewModel(private val app: AppContainer) : ViewModel() {
         job?.cancel()
         _state.value = LearnState.Listening
         job = viewModelScope.launch {
-            val timings = app.ir.learn(pin, TIMEOUT_MS)
-            if (timings == null) {
+            val code = app.ir.learn(pin, TIMEOUT_MS)?.let(IrDecoder::fromRecording)
+            if (code == null) {
                 _state.value = LearnState.Idle(nothingHeard = true)
             } else {
-                val code = IrDecoder.fromRecording(timings)
                 // Selected at once, so it can be tried with the send button before it is saved.
                 app.ir.select(Selection(testName, source, code))
                 _state.value = LearnState.Heard(code)
@@ -199,11 +198,12 @@ private fun Heard(app: AppContainer, code: IrCode, onAgain: () -> Unit, onSaved:
             saving = true
             scope.launch {
                 val learned = IrButton(button.trim(), code)
-                val existing = target?.let(app.library::find)
-                val saved = existing?.copy(buttons = RemoteLibrary.unique(existing.buttons + learned))?.also { app.library.save(it) }
-                    ?: app.library.add(newName, RemoteCategory.OTHER, listOf(learned))
-                val name = saved.buttons.last()
-                app.ir.select(Selection(name.name, saved.name, name.code, saved.id))
+                val saved = target?.let { id -> app.library.update(id) { it.copy(buttons = it.buttons + learned) } }
+                    ?: if (target == null) app.library.add(newName, RemoteCategory.OTHER, listOf(learned)) else null
+                saving = false
+                if (saved == null) return@launch
+                val added = saved.buttons.last()
+                app.ir.select(Selection(added.name, saved.name, added.code, saved.id))
                 onSaved(saved)
             }
         }

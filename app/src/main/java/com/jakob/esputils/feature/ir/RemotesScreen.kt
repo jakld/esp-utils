@@ -61,7 +61,7 @@ fun RemotesScreen(
         if (uri != null) scope.launch {
             val file = withContext(Dispatchers.IO) { runCatching { read(context.contentResolver, uri) }.getOrNull() }
             importFailed = file == null
-            if (file != null) onImported(app.library.add(file.first, RemoteCategory.OTHER, file.second))
+            if (file != null) app.library.add(file.first, RemoteCategory.OTHER, file.second)?.let(onImported)
         }
     }
 

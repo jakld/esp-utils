@@ -9,7 +9,7 @@ USB=(-usb-passthrough "vendorid=0x303a,productid=0x1001"); [ "${NO_USB:-}" ] && 
 nohup "$SDK/emulator/emulator" -avd "$AVD" -no-window -no-audio -no-boot-anim -no-snapshot -gpu host \
   -port "$PORT" -writable-system "${USB[@]}" >"$LOG" 2>&1 &
 wait_boot
-if ! "${ADB[@]}" shell pm list features | grep -q android.hardware.usb.host; then
+if ! "${ADB[@]}" shell pm list features | grep android.hardware.usb.host >/dev/null; then
   # The stock image ships without the USB host feature, so UsbManager would never report a device.
   "${ADB[@]}" root; sleep 2; "${ADB[@]}" wait-for-device
   "${ADB[@]}" remount || true

@@ -81,7 +81,7 @@ for i, sig in enumerate(bad):
     check(f"bad signal {i}", r and r.get("code") == "bad_signal", r)
 r, _ = call("nope")
 check("unknown type", r and r.get("code") == "unknown_type", r)
-for name, raw, code in (("garbage", b"\x00\xff{{{\n", "bad_json"), ("nesting", b"[" * 200 + b"\n", "bad_json"), ("no type", b'{"a":1}\n', "bad_json"), ("too long", b"x" * 40000 + b"\n", "too_long")):
+for name, raw, code in (("garbage", b"\x00\xff{{{\n", "bad_json"), ("nesting", b"[" * 200 + b"\n", "bad_json"), ("no type", b'{"a":1}\n', "bad_json"), ("too long", b"x" * 40000 + b"\n", "too_long"), ("lost line end", b'{"t":"hel', "bad_json")):
     for i in range(0, len(raw), 2048):
         s.write(raw[i:i + 2048])
     seen = read(1.5, lambda m: m.get("t") == "err")

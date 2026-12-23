@@ -13,8 +13,8 @@ object IrFile {
 
         fun flush() {
             if ("name" !in fields) return
-            val code = runCatching { code(fields) }.getOrNull()
-            if (code != null && WaveLimits.accepts(code.toWave()) && buttons.size < MAX_BUTTONS) {
+            val code = runCatching { code(fields)?.takeIf { WaveLimits.accepts(it.toWave()) } }.getOrNull()
+            if (code != null && buttons.size < MAX_BUTTONS) {
                 buttons += IrButton(fields.getValue("name").ifBlank { "?" }.take(40), code)
             } else {
                 skipped++
@@ -58,7 +58,7 @@ object IrFile {
                 is IrCode.Parsed -> append("type: parsed\nprotocol: ${code.protocol.label}\n")
                     .append("address: ${bytes(code.address)}\ncommand: ${bytes(code.command)}\n")
                 is IrCode.Raw -> append("type: raw\nfrequency: ${code.carrierHz}\n")
-                    .append("duty_cycle: 0.%02d0000\n".format(code.dutyPercent))
+                    .append("duty_cycle: 0.${code.dutyPercent.toString().padStart(2, '0')}0000\n")
                     .append("data: ${code.timings.joinToString(" ")}\n")
             }
         }

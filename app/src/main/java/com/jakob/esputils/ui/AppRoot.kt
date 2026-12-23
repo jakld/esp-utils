@@ -1,5 +1,6 @@
 package com.jakob.esputils.ui
 
+import android.widget.Toast
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -24,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -44,6 +46,7 @@ import com.jakob.esputils.ui.stage.Scene
 import com.jakob.esputils.ui.stage.SendDome
 import com.jakob.esputils.ui.stage.Waves
 import com.jakob.esputils.ui.stage.rememberStageState
+import com.jakob.esputils.R
 import com.jakob.esputils.ui.stage.rippled
 import com.jakob.esputils.ui.theme.EspUtilsTheme
 import com.jakob.esputils.ui.theme.Ink
@@ -81,6 +84,10 @@ fun AppRoot(app: AppContainer) {
             }
         }
         LaunchedEffect(ready) { if (!ready) buttonDown = false }
+        val context = LocalContext.current
+        LaunchedEffect(Unit) {
+            app.library.failures.collect { Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show() }
+        }
         LaunchedEffect(sending != null) {
             if (sending == null || !motion) return@LaunchedEffect
             while (true) {

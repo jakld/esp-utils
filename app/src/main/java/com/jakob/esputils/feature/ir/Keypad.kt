@@ -193,6 +193,7 @@ private fun KeySurface(
     shape: Shape,
     modifier: Modifier = Modifier,
     fill: Color = Ink.surface,
+    label: String = spokenLabelFor(button.name),
     content: @Composable (tint: Color) -> Unit,
 ) {
     val current by rememberUpdatedState(actions)
@@ -202,7 +203,6 @@ private fun KeySurface(
     val glow by animateFloatAsState(if (down) 1f else 0f, spring(stiffness = 900f), label = "glow")
     val scale by animateFloatAsState(if (down) 0.93f else 1f, spring(0.5f, 900f), label = "scale")
     val isSelected = actions.selected == button.name
-    val label = labelFor(button.name)
     Box(
         modifier
             .graphicsLayer {
@@ -277,7 +277,7 @@ private fun ColorKey(button: IrButton, color: Color, actions: KeypadActions, siz
 
 @Composable
 private fun TextKey(button: IrButton, actions: KeypadActions) {
-    KeySurface(button, actions, RoundedCornerShape(16.dp), Modifier.heightIn(min = 48.dp).widthIn(min = 56.dp, max = 200.dp)) { tint ->
+    KeySurface(button, actions, RoundedCornerShape(16.dp), Modifier.heightIn(min = 48.dp).widthIn(min = 56.dp, max = 200.dp), label = labelFor(button.name)) { tint ->
         Text(labelFor(button.name), Modifier.padding(horizontal = 16.dp), style = Type.small, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

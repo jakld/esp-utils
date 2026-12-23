@@ -16,6 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -46,10 +47,14 @@ import kotlinx.coroutines.launch
 @Composable
 fun SavedRemoteScreen(app: AppContainer, id: String, onBack: () -> Unit) {
     val remotes by app.library.remotes.collectAsStateWithLifecycle()
-    val remote = remotes?.firstOrNull { it.id == id } ?: return
+    val stored = remotes?.firstOrNull { it.id == id }
+    // Once deleted, the last version stays visible while the screen moves away.
+    var shown by remember { mutableStateOf(stored) }
+    LaunchedEffect(stored, remotes == null) { if (stored != null) shown = stored else if (remotes != null) onBack() }
+    val remote = stored ?: shown ?: return
     var menu by rememberSaveable { mutableStateOf(false) }
     RemoteLayout(app, remote, saved = true, onBack) { IconButton(Icons.More, stringResource(R.string.remote_menu), { menu = true }) }
-    if (menu) RemoteMenu(app, remote, onDismiss = { menu = false }, onDeleted = onBack)
+    if (menu && stored != null) RemoteMenu(app, remote) { menu = false }
 }
 
 /** A remote from the database: everything works, but it is only kept when saved. */
@@ -65,7 +70,17 @@ fun PreviewScreen(app: AppContainer, category: RemoteCategory, file: String, mod
         PrimaryButton(stringResource(R.string.save), {
             if (!saving) {
                 saving = true
-                scope.launch { remote?.let { onSaved(app.library.add(it.name, it.category, it.buttons)) } }
+                scope.launch {
+                    val saved = remote?.let { app.library.add(it.name, it.category, it.buttons) }
+                    saving = false
+                    if (saved != null) {
+                        // What was tried here stays selected, now as part of the saved remote.
+                        val current = app.ir.selection.value
+                        val button = saved.buttons.filter { it.code == current?.code }.let { same -> same.firstOrNull { it.name == current?.button } ?: same.firstOrNull() }
+                        if (button != null) app.ir.select(Selection(button.name, saved.name, button.code, saved.id))
+                        onSaved(saved)
+                    }
+                }
             }
         })
     }
@@ -76,7 +91,7 @@ private fun RemoteLayout(app: AppContainer, remote: Remote, saved: Boolean, onBa
     val selection by app.ir.selection.collectAsStateWithLifecycle()
     fun selectionFor(button: IrButton) = Selection(button.name, remote.name, button.code, remote.id.takeIf { saved })
     val actions = KeypadActions(
-        selected = selection?.takeIf { it.source == remote.name }?.button,
+        selected = selection?.takeIf { if (saved) it.remoteId == remote.id else it.remoteId == null && it.source == remote.name }?.button,
         press = { app.ir.press(selectionFor(it)) },
         release = app.ir::release,
         tap = { app.ir.tap(selectionFor(it)) },
@@ -93,7 +108,7 @@ private fun RemoteLayout(app: AppContainer, remote: Remote, saved: Boolean, onBa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RemoteMenu(app: AppContainer, remote: Remote, onDismiss: () -> Unit, onDeleted: () -> Unit) {
+private fun RemoteMenu(app: AppContainer, remote: Remote, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var name by rememberSaveable { mutableStateOf(remote.name) }
@@ -109,7 +124,7 @@ private fun RemoteMenu(app: AppContainer, remote: Remote, onDismiss: () -> Unit,
                 remote.buttons.forEach { button ->
                     ListRow(labelFor(button.name), {}, end = {
                         IconButton(Icons.Trash, stringResource(R.string.remote_delete_button, button.name), {
-                            scope.launch { app.library.save(remote.copy(buttons = remote.buttons - button)) }
+                            scope.launch { app.library.update(remote.id) { it.copy(buttons = it.buttons - button) } }
                         }, tint = Ink.muted)
                     })
                 }
@@ -119,12 +134,12 @@ private fun RemoteMenu(app: AppContainer, remote: Remote, onDismiss: () -> Unit,
             if (name.trim() != remote.name && name.isNotBlank()) {
                 PrimaryButton(stringResource(R.string.save), {
                     scope.launch {
-                        app.library.save(remote.copy(name = name.trim()))
+                        app.library.update(remote.id) { it.copy(name = name) }
                         onDismiss()
                     }
                 }, Modifier.fillMaxWidth())
             }
-            RemoteCategoryChips(remote.category, RemoteCategory.entries) { scope.launch { app.library.save(remote.copy(category = it)) } }
+            RemoteCategoryChips(remote.category, RemoteCategory.entries) { category -> scope.launch { app.library.update(remote.id) { it.copy(category = category) } } }
             ListRow(stringResource(R.string.remote_edit_buttons), { editing = true }, icon = Icons.Edit)
             ListRow(stringResource(R.string.remote_share), {
                 val send = Intent(Intent.ACTION_SEND).setType("text/plain")
@@ -136,11 +151,8 @@ private fun RemoteMenu(app: AppContainer, remote: Remote, onDismiss: () -> Unit,
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     QuietButton(stringResource(R.string.cancel), { deleting = false }, Modifier.weight(1f))
                     QuietButton(stringResource(R.string.delete), {
-                        scope.launch {
-                            onDismiss()
-                            onDeleted()
-                            app.library.delete(remote.id)
-                        }
+                        // The screen closes itself when the remote is gone.
+                        scope.launch { app.library.delete(remote.id) }
                     }, Modifier.weight(1f), color = Ink.danger)
                 }
             } else {

@@ -19,13 +19,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** What the send button and the button on the device will send. */
-data class Selection(val button: String, val source: String, val code: IrCode, val remoteId: String? = null)
+data class Selection(val button: String, val source: String, val code: IrCode, val remoteId: String? = null) {
+    /** Recognises the signal in what the device reports. */
+    val tag: Int get() = tagOf(code)
+
+    companion object {
+        fun tagOf(code: IrCode): Int = code.hashCode() and Int.MAX_VALUE
+    }
+}
 
 /** Keeps the device armed with the current selection and sends it. */
 class IrController(
@@ -68,20 +78,27 @@ class IrController(
             }
         }
         scope.launch {
-            session.state.collect { if (it !is DeviceState.Ready) _sending.value = null }
+            // Unplugged, or started again: whatever it was sending is over.
+            session.state.collect { _sending.value = null }
         }
         scope.launch {
-            // A deleted remote must not stay armed.
+            // What was deleted must not stay armed, what was renamed shows its new name.
             library.remotes.filterNotNull().collect { remotes ->
-                val id = _selection.value?.remoteId ?: return@collect
-                if (remotes.none { it.id == id }) select(null)
+                val current = _selection.value ?: return@collect
+                val id = current.remoteId ?: return@collect
+                val remote = remotes.firstOrNull { it.id == id }
+                val button = remote?.buttons?.firstOrNull { it.name == current.button }
+                val updated = button?.let { Selection(it.name, remote.name, it.code, id) }
+                if (updated != current) select(updated)
             }
         }
     }
 
     private fun arm(selection: Selection?) {
-        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", Wire.wave(selection.code.toWave())) })
+        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", wave(selection)) })
     }
+
+    private fun wave(selection: Selection) = Wire.wave(selection.code.toWave(), selection.tag)
 
     /** The new selection reaches the device through the collector in [start]. */
     fun select(selection: Selection?) {
@@ -95,7 +112,7 @@ class IrController(
         if (selection == null) return
         if (selection != _selection.value) select(selection)
         // Carries the signal itself, so it does not matter whether the device is armed yet.
-        session.post(Wire.message("ir.hold") { put("sig", Wire.wave(selection.code.toWave())) })
+        session.post(Wire.message("ir.hold") { put("sig", wave(selection)) })
         keepAlive?.cancel()
         keepAlive = scope.launch {
             while (true) {
@@ -121,7 +138,10 @@ class IrController(
     suspend fun learn(pin: Int, timeoutMs: Int): List<Int>? = coroutineScope {
         // Listen first, the answer may come right after the request.
         val event = async(start = CoroutineStart.UNDISPATCHED) {
-            session.events.first { it is DeviceMessage.Learned || it is DeviceMessage.LearnTimeout }
+            merge(
+                session.events.filter { it is DeviceMessage.Learned || it is DeviceMessage.LearnTimeout },
+                session.state.filter { it !is DeviceState.Ready }.map { DeviceMessage.LearnTimeout },
+            ).first()
         }
         if (!session.request(Wire.message("ir.learn") { put("pin", pin).put("timeout", timeoutMs) })) {
             event.cancel()

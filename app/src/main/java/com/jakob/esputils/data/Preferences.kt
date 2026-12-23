@@ -2,20 +2,24 @@ package com.jakob.esputils.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
+import java.io.IOException
 
 val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 /** Small things to remember between starts. */
 class AppPreferences(private val store: DataStore<Preferences>) {
-    suspend fun led(): LedConfig = store.data.first().let { p ->
+    suspend fun led(): LedConfig = read().let { p ->
         val default = LedConfig()
         LedConfig(
             mode = LedMode.entries.firstOrNull { it.wire == p[LED_MODE] } ?: default.mode,
@@ -25,7 +29,7 @@ class AppPreferences(private val store: DataStore<Preferences>) {
     }
 
     suspend fun saveLed(led: LedConfig) {
-        store.edit {
+        edit {
             it[LED_MODE] = led.mode.wire
             it[LED_COLOR] = led.color
             it[LED_BRIGHTNESS] = led.brightness
@@ -33,14 +37,24 @@ class AppPreferences(private val store: DataStore<Preferences>) {
     }
 
     /** Remote id and button name of the last chosen signal. */
-    suspend fun selection(): Pair<String, String>? = store.data.first().let { p ->
+    suspend fun selection(): Pair<String, String>? = read().let { p ->
         p[REMOTE]?.let { remote -> p[BUTTON]?.let { remote to it } }
     }
 
     suspend fun saveSelection(remoteId: String, button: String) {
-        store.edit {
+        edit {
             it[REMOTE] = remoteId
             it[BUTTON] = button
+        }
+    }
+
+    // Nothing in here is worth a crash: a full or broken storage only means that defaults come back.
+    private suspend fun read(): Preferences = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }.first()
+
+    private suspend fun edit(change: (MutablePreferences) -> Unit) {
+        try {
+            store.edit { change(it) }
+        } catch (_: IOException) {
         }
     }
 

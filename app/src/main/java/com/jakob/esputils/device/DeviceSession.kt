@@ -50,8 +50,11 @@ class DeviceSession(private val transport: DeviceTransport, private val scope: C
                     LinkState.FAILED -> {
                         disconnected(DeviceState.Connecting)
                         // Usually the chip is restarting. Opening again after a moment is enough.
-                        delay(RETRY_MS)
-                        transport.rescan(askForPermission = false)
+                        // A loop, because a try that fails at once never shows up as a new state here.
+                        while (true) {
+                            delay(RETRY_MS)
+                            transport.rescan(askForPermission = false)
+                        }
                     }
                 }
             }

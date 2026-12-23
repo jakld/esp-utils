@@ -132,4 +132,18 @@
     <string name="key_yellow">Yellow</string>
     <string name="key_brighter">Brighter</string>
     <string name="key_darker">Darker</string>
+    <string name="key_orange">Orange</string>
+    <string name="key_pink">Pink</string>
+    <string name="key_purple">Purple</string>
+    <string name="key_cyan">Cyan</string>
+    <string name="key_ok">OK</string>
+    <string name="key_home">Home</string>
+    <string name="key_menu">Menu</string>
+    <string name="key_source">Source</string>
+    <string name="key_play_pause">Play or pause</string>
+    <string name="key_pause">Pause</string>
+    <string name="key_stop">Stop</string>
+    <string name="key_previous">Previous</string>
+    <string name="key_next">Next</string>
+    <string name="storage_failed">Could not be saved. Is the storage full?</string>
 </resources>

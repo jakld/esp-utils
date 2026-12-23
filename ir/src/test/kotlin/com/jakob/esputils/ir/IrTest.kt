@@ -130,4 +130,43 @@ class IrTest {
         val aliases = IrKey.entries.flatMap { it.aliases.toList() }
         assertEquals("an alias belongs to one key only", emptySet<String>(), aliases.groupBy { it }.filterValues { it.size > 1 }.keys)
     }
+
+    @Test
+    fun `a key held while learning still gives one code`() {
+        val code = IrCode.Parsed(IrProtocol.SIRC20, 0x1A5A, 0x15)
+        val frame = code.toWave().frames[0].once.dropLast(1)
+        val held = List(28) { frame + 12_000 }.flatten()
+        assertEquals(code, IrDecoder.fromRecording(held))
+        assertEquals(code, IrDecoder.fromRecording(held.take(1_200)))
+    }
+
+    @Test
+    fun `an unknown signal is cut to whole frames that can be sent`() {
+        val frame = listOf(1000, 2000, 300, 700, 300, 1500, 900, 400, 300)
+        assertEquals(IrCode.Raw(38_000, 33, frame), IrDecoder.fromRecording(frame))
+        val long = IrDecoder.fromRecording(List(200) { frame + 10_000 }.flatten().take(1_200)) as IrCode.Raw
+        assertTrue(WaveLimits.accepts(long.toWave()))
+        assertEquals(9, long.timings.size % 10)
+        assertEquals(null, IrDecoder.fromRecording(listOf(31_000, 500, 500)))
+    }
+
+    @Test
+    fun `raw signals survive any phone language`() {
+        val button = IrButton("A", IrCode.Raw(38_000, 33, listOf(900, 450, 560)))
+        val before = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
+            assertEquals(listOf(button), IrFile.parse(IrFile.write(listOf(button))).buttons)
+        } finally {
+            java.util.Locale.setDefault(before)
+        }
+    }
+
+    @Test
+    fun `an empty entry does not spoil the file`() {
+        val text = "name: Bad\ntype: raw\nfrequency: 38000\ndata:\nname: Good\ntype: parsed\nprotocol: NEC\naddress: 01 00 00 00\ncommand: 02 00 00 00\n"
+        val result = IrFile.parse(text)
+        assertEquals(listOf("Good"), result.buttons.map { it.name })
+        assertEquals(1, result.skipped)
+    }
 }

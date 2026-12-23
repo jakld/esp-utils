@@ -20,7 +20,7 @@ for d in glob.glob("/sys/bus/usb/devices/*"):
             print(f"interface {interface}: {e}", file=sys.stderr)
     os.close(fd)
     for _ in range(50):
-        if glob.glob("/dev/ttyACM*"):
+        if glob.glob(f"{d}/*/tty/*"):
             sys.exit(0)
         time.sleep(0.1)
 sys.exit("no serial port")

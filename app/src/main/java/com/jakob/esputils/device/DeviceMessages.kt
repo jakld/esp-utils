@@ -10,7 +10,15 @@ enum class LedMode(val wire: String) { ON("on"), DIP("dip"), FLASH("flash") }
 /** [color] is 0xRRGGBB, [brightness] 0..255. */
 data class LedConfig(val mode: LedMode = LedMode.ON, val color: Int = 0x2BE8C8, val brightness: Int = 90)
 
-data class DeviceInfo(val protocol: Int, val firmware: String, val board: String, val capabilities: Set<String>, val led: LedConfig)
+data class DeviceInfo(
+    val protocol: Int,
+    val firmware: String,
+    val board: String,
+    val capabilities: Set<String>,
+    val led: LedConfig,
+    /** Differs after every start of the chip, which forgets the armed signal. */
+    val boot: Long = 0,
+)
 
 enum class SendSource { APP, BUTTON }
 
@@ -18,7 +26,7 @@ sealed interface DeviceMessage {
     data class Info(val info: DeviceInfo) : DeviceMessage
     data class Reply(val id: Int, val error: String?) : DeviceMessage
     data class Button(val down: Boolean) : DeviceMessage
-    data class SendStarted(val source: SendSource) : DeviceMessage
+    data class SendStarted(val source: SendSource, val tag: Int = 0) : DeviceMessage
     data class SendEnded(val source: SendSource, val frames: Int) : DeviceMessage
     data class Learned(val timings: List<Int>) : DeviceMessage
     data object LearnTimeout : DeviceMessage
@@ -39,7 +47,7 @@ object Wire {
                 "button" -> DeviceMessage.Button(json.getBoolean("down"))
                 "ir.sent" -> {
                     val source = if (json.getString("src") == "button") SendSource.BUTTON else SendSource.APP
-                    if (json.getString("phase") == "start") DeviceMessage.SendStarted(source)
+                    if (json.getString("phase") == "start") DeviceMessage.SendStarted(source, json.optInt("tag"))
                     else DeviceMessage.SendEnded(source, json.optInt("n", 1))
                 }
                 "ir.learned" -> json.getJSONArray("raw").let { raw -> DeviceMessage.Learned(List(raw.length()) { raw.getInt(it) }) }
@@ -64,6 +72,7 @@ object Wire {
                 color = led.optString("color").toIntOrNull(16) ?: LedConfig().color,
                 brightness = led.optInt("bri", LedConfig().brightness).coerceIn(0, 255),
             ),
+            boot = json.optLong("boot"),
         )
     }
 
@@ -75,7 +84,9 @@ object Wire {
         put("bri", config.brightness)
     }
 
-    fun wave(wave: IrWave): JSONObject = JSONObject()
+    /** [tag] comes back in [DeviceMessage.SendStarted]. */
+    fun wave(wave: IrWave, tag: Int = 0): JSONObject = JSONObject()
+        .put("tag", tag)
         .put("hz", wave.carrierHz)
         .put("duty", wave.dutyPercent)
         .put("min", wave.minRepeats)

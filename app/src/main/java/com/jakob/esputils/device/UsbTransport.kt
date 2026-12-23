@@ -101,10 +101,12 @@ class UsbTransport(private val context: Context) : DeviceTransport {
             return
         }
         state.value = LinkState.OPENING
+        var opened: UsbSerialPort? = null
         try {
             val connection = manager.openDevice(device) ?: error("openDevice returned null")
             val port = CdcAcmSerialDriver(device).ports.first()
             port.open(connection)
+            opened = port
             port.setParameters(115_200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE)
             // One request with both lines off. RTS without DTR would reset the chip.
             port.dtr = false
@@ -114,6 +116,7 @@ class UsbTransport(private val context: Context) : DeviceTransport {
             state.value = LinkState.OPEN
         } catch (e: Exception) {
             Log.w(TAG, "open failed", e)
+            if (link == null) runCatching { opened?.close() }
             close(LinkState.FAILED)
         }
     }

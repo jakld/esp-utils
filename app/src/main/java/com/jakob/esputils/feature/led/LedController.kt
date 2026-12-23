@@ -13,11 +13,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-/** The device keeps the LED settings itself; the app mirrors them and remembers them for its own colours. */
+/**
+ * The device keeps the LED settings itself; the app mirrors them and remembers them for its own colours.
+ * What was changed while nothing was plugged in is sent as soon as a device is there.
+ */
 class LedController(private val session: DeviceSession, private val prefs: AppPreferences, private val scope: CoroutineScope) {
     private val _config = MutableStateFlow(LedConfig())
     val config: StateFlow<LedConfig> = _config.asStateFlow()
 
+    private var changedOffline: LedConfig? = null
     private val outgoing = MutableStateFlow<LedConfig?>(null)
 
     fun start() {
@@ -25,6 +29,11 @@ class LedController(private val session: DeviceSession, private val prefs: AppPr
             _config.value = prefs.led()
             session.state.collect { state ->
                 if (state is DeviceState.Ready) {
+                    changedOffline?.let { config ->
+                        changedOffline = null
+                        session.post(Wire.led(config))
+                        return@collect
+                    }
                     outgoing.value = null
                     _config.value = state.info.led
                     prefs.saveLed(state.info.led)
@@ -51,6 +60,7 @@ class LedController(private val session: DeviceSession, private val prefs: AppPr
     fun update(config: LedConfig) {
         _config.value = config
         outgoing.value = config
+        if (session.state.value !is DeviceState.Ready) changedOffline = config
     }
 
     private companion object {

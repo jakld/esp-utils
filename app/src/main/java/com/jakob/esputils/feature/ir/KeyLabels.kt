@@ -36,6 +36,10 @@ fun labelFor(button: String): String {
         IrKey.BLUE -> R.string.key_blue
         IrKey.WHITE -> R.string.key_white
         IrKey.YELLOW -> R.string.key_yellow
+        IrKey.ORANGE -> R.string.key_orange
+        IrKey.PINK -> R.string.key_pink
+        IrKey.PURPLE -> R.string.key_purple
+        IrKey.CYAN -> R.string.key_cyan
         IrKey.BRIGHTER -> R.string.key_brighter
         IrKey.DARKER -> R.string.key_darker
         else -> null
@@ -43,6 +47,22 @@ fun labelFor(button: String): String {
     // Several names can mean the same key ("Exit", "Return"), those keep their own.
     return if (id != null) stringResource(id) else button.replace('_', ' ').trim().ifEmpty { button }
 }
+
+/** For keys that only show an icon. Names the function where [labelFor] keeps the name from the file. */
+@Composable
+fun spokenLabelFor(button: String): String = when (IrKey.of(button)) {
+    IrKey.OK -> R.string.key_ok
+    IrKey.BACK -> R.string.back
+    IrKey.HOME -> R.string.key_home
+    IrKey.MENU -> R.string.key_menu
+    IrKey.SOURCE -> R.string.key_source
+    IrKey.PLAY_PAUSE -> R.string.key_play_pause
+    IrKey.PAUSE -> R.string.key_pause
+    IrKey.STOP -> R.string.key_stop
+    IrKey.PREVIOUS -> R.string.key_previous
+    IrKey.NEXT -> R.string.key_next
+    else -> null
+}?.let { stringResource(it) } ?: labelFor(button)
 
 fun iconFor(button: String?): ImageVector = button?.let { keyIcon(IrKey.of(it)) } ?: Icons.Waves
 

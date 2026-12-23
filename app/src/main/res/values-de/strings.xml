@@ -131,4 +131,18 @@
     <string name="key_yellow">Gelb</string>
     <string name="key_brighter">Heller</string>
     <string name="key_darker">Dunkler</string>
+    <string name="key_orange">Orange</string>
+    <string name="key_pink">Rosa</string>
+    <string name="key_purple">Lila</string>
+    <string name="key_cyan">Türkis</string>
+    <string name="key_ok">OK</string>
+    <string name="key_home">Startseite</string>
+    <string name="key_menu">Menü</string>
+    <string name="key_source">Quelle</string>
+    <string name="key_play_pause">Wiedergabe oder Pause</string>
+    <string name="key_pause">Pause</string>
+    <string name="key_stop">Stopp</string>
+    <string name="key_previous">Zurückspringen</string>
+    <string name="key_next">Vorspringen</string>
+    <string name="storage_failed">Speichern hat nicht geklappt. Ist der Speicher voll?</string>
 </resources>

@@ -58,7 +58,7 @@ class IrControllerTest {
     @Test
     fun `arms the device with the last selection, also after plugging in again`() = runTest {
         val setup = Setup(this)
-        val remote = setup.library.add("TV", RemoteCategory.TV, buttons)
+        val remote = setup.library.add("TV", RemoteCategory.TV, buttons)!!
         setup.prefs.saveSelection(remote.id, "Mute")
         setup.start()
         plugIn(setup.transport)
@@ -88,7 +88,7 @@ class IrControllerTest {
     @Test
     fun `a deleted remote is no longer armed`() = runTest {
         val setup = Setup(this)
-        val remote = setup.library.add("TV", RemoteCategory.TV, buttons)
+        val remote = setup.library.add("TV", RemoteCategory.TV, buttons)!!
         setup.start()
         plugIn(setup.transport)
         setup.controller.select(Selection("Power", "TV", buttons[0].code, remote.id))
@@ -97,6 +97,47 @@ class IrControllerTest {
         runCurrent()
         assertNull(setup.controller.selection.value)
         assertEquals("ir.disarm", setup.transport.types.last())
+    }
+
+    @Test
+    fun `follows changes of the remote`() = runTest {
+        val setup = Setup(this)
+        val remote = setup.library.add("TV", RemoteCategory.TV, buttons)!!
+        setup.start()
+        plugIn(setup.transport)
+        setup.controller.select(Selection("Power", "TV", buttons[0].code, remote.id))
+        setup.library.update(remote.id) { it.copy(name = "Beamer") }
+        runCurrent()
+        assertEquals("Beamer", setup.controller.selection.value?.source)
+        setup.library.update(remote.id) { it.copy(buttons = it.buttons.drop(1)) }
+        runCurrent()
+        assertNull(setup.controller.selection.value)
+    }
+
+    @Test
+    fun `arms again when the chip restarted on its own`() = runTest {
+        val setup = Setup(this)
+        setup.start()
+        plugIn(setup.transport)
+        setup.controller.select(Selection("Power", "TV", buttons[0].code))
+        runCurrent()
+        setup.transport.sent.clear()
+        setup.transport.lines.tryEmit("""{"t":"info","proto":1,"fw":"1.0.0","board":"atoms3-lite","caps":[],"boot":77}""")
+        runCurrent()
+        assertEquals(listOf("ir.arm"), setup.transport.types)
+    }
+
+    @Test
+    fun `learning ends when the device is unplugged`() = runTest {
+        val setup = Setup(this)
+        setup.start()
+        plugIn(setup.transport)
+        val result = async { setup.controller.learn(1, 60_000) }
+        advanceTimeBy(100)
+        setup.transport.state.value = LinkState.ABSENT
+        advanceTimeBy(100)
+        assertTrue(result.isCompleted)
+        assertNull(result.await())
     }
 
     @Test

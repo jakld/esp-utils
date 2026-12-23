@@ -13,6 +13,7 @@ struct IrFrame {
 struct IrSignal {
   uint32_t carrierHz = 38000;
   float duty = 0.33f;
+  uint32_t tag = 0;             // Chosen by the app, comes back in ir.sent.
   uint8_t minRepeats = 0;       // Repeats that belong to every press (Sony expects three frames).
   std::vector<IrFrame> frames;  // Cycled per press, for protocols with a toggle bit.
 

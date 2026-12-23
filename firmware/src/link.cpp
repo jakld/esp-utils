@@ -8,6 +8,7 @@ SemaphoreHandle_t txLock;
 char *line;
 size_t length = 0;
 bool overflow = false;
+constexpr uint32_t kLineTimeoutMs = 300;
 
 void dispatch() {
   if (overflow) return badLine("too_long");
@@ -32,17 +33,29 @@ void begin(Handler onMessage, void (*onBadLine)(const char *)) {
 
 void poll() {
   // Bounded per call so a flood of input cannot starve the button and the hold watchdog.
-  for (int budget = 2048; budget > 0 && Serial.available() > 0; budget--) {
-    const int c = Serial.read();
-    if (c < 0) break;
-    if (c == '\n') {
-      dispatch();
-      length = 0;
-      overflow = false;
-    } else if (c != '\r') {
-      if (length < kMaxLine) line[length++] = static_cast<char>(c);
-      else overflow = true;
+  static uint32_t lastByteAt = 0;
+  static uint8_t chunk[256];
+  for (int budget = 16; budget > 0; budget--) {
+    const size_t n = Serial.read(chunk, sizeof(chunk));
+    if (n == 0 || n > sizeof(chunk)) break;
+    lastByteAt = millis();
+    for (size_t i = 0; i < n; i++) {
+      const char c = static_cast<char>(chunk[i]);
+      if (c == '\n') {
+        dispatch();
+        length = 0;
+        overflow = false;
+      } else if (c != '\r') {
+        if (length < kMaxLine) line[length++] = c;
+        else overflow = true;
+      }
     }
+  }
+  // The driver drops bytes when its buffer is full, also a line end. Without this the next message would be lost too.
+  if ((length > 0 || overflow) && millis() - lastByteAt > kLineTimeoutMs) {
+    badLine(overflow ? "too_long" : "bad_json");
+    length = 0;
+    overflow = false;
   }
 }
 

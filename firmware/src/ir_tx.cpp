@@ -24,9 +24,10 @@ struct Job {
 
 QueueHandle_t queue;
 rmt_channel_handle_t channel;
-rmt_encoder_handle_t encoder;
+rmt_encoder_handle_t encoder;  // Only for `channel`: an encoder remembers its position.
 std::atomic<uint32_t> latestJob{0};  // Bumped by press() and release(): older holds end.
 std::atomic<uint32_t> heldJob{0};
+Source heldBy = Source::kApp;  // Main loop only.
 std::atomic<uint32_t> lastAlive{0};
 uint8_t nextVariant = 0;
 
@@ -64,11 +65,26 @@ std::vector<rmt_symbol_word_t> toSymbols(const std::vector<uint32_t> &timings) {
   return symbols;
 }
 
-void transmit(rmt_channel_handle_t ch, const std::vector<uint32_t> &timings) {
+bool transmit(rmt_channel_handle_t ch, rmt_encoder_handle_t enc, const std::vector<uint32_t> &timings) {
   const auto symbols = toSymbols(timings);
   rmt_transmit_config_t cfg{};
-  rmt_transmit(ch, encoder, symbols.data(), symbols.size() * sizeof(symbols[0]), &cfg);
-  rmt_tx_wait_all_done(ch, 3000);
+  if (rmt_transmit(ch, enc, symbols.data(), symbols.size() * sizeof(symbols[0]), &cfg) == ESP_OK &&
+      rmt_tx_wait_all_done(ch, 3000) == ESP_OK) {
+    return true;
+  }
+  // Stop the hardware before the symbols it reads from are freed.
+  rmt_disable(ch);
+  rmt_enable(ch);
+  return false;
+}
+
+// For the test commands, which may run while the IR task is sending.
+void transmitOnce(rmt_channel_handle_t ch, const std::vector<uint32_t> &timings) {
+  rmt_copy_encoder_config_t cfg{};
+  rmt_encoder_handle_t own = nullptr;
+  if (rmt_new_copy_encoder(&cfg, &own) != ESP_OK) return;
+  transmit(ch, own, timings);
+  rmt_del_encoder(own);
 }
 
 rmt_channel_handle_t makeChannel(gpio_num_t pin, bool loopback, bool emulateReceiver) {
@@ -93,11 +109,12 @@ void setCarrier(rmt_channel_handle_t ch, uint32_t hz, float duty) {
   rmt_apply_carrier(ch, &cfg);
 }
 
-void report(Source source, const char *phase, int frames) {
+void report(Source source, uint32_t tag, const char *phase, int frames) {
   JsonDocument doc;
   doc["t"] = "ir.sent";
   doc["src"] = source == Source::kButton ? "button" : "app";
   doc["phase"] = phase;
+  doc["tag"] = tag;
   if (frames) doc["n"] = frames;
   usb_link::send(doc);
 }
@@ -127,16 +144,16 @@ void run(void *) {
       duty = signal.duty;
     }
     led::setSending(true);
-    report(job->source, "start", 0);
+    report(job->source, signal.tag, "start", 0);
     const uint32_t startedAt = millis();
-    transmit(channel, frame.once);
+    bool ok = transmit(channel, encoder, frame.once);
     int sent = 1;
-    while (sent <= signal.minRepeats || stillHeld(item.number, *job, startedAt)) {
-      transmit(channel, repeat);
+    while (ok && (sent <= signal.minRepeats || stillHeld(item.number, *job, startedAt))) {
+      ok = transmit(channel, encoder, repeat);
       sent++;
     }
     led::setSending(false);
-    report(job->source, "end", sent);
+    report(job->source, signal.tag, "end", sent);
   }
 }
 
@@ -167,6 +184,7 @@ void begin() {
 bool press(std::shared_ptr<const IrSignal> signal, Source source, bool hold) {
   const uint32_t number = ++latestJob;
   lastAlive = millis();
+  heldBy = source;
   heldJob = hold ? number : 0;
   QueueItem item{new Job{std::move(signal), source, nextVariant++}, number};
   if (xQueueSend(queue, &item, 0) == pdTRUE) return true;
@@ -174,7 +192,10 @@ bool press(std::shared_ptr<const IrSignal> signal, Source source, bool hold) {
   return false;
 }
 
-void release() { heldJob = 0; }
+void release(Source source) {
+  if (heldBy == source) heldJob = 0;
+}
+void releaseAll() { heldJob = 0; }
 void keepAlive() { lastAlive = millis(); }
 
 std::vector<uint32_t> loopback(const IrSignal &signal, gpio_num_t pin) {
@@ -202,7 +223,7 @@ std::vector<uint32_t> loopback(const IrSignal &signal, gpio_num_t pin) {
     receive.signal_range_min_ns = 1000;
     receive.signal_range_max_ns = 30000000;
     rmt_receive(rx, buffer.data(), buffer.size() * sizeof(buffer[0]), &receive);
-    transmit(tx, signal.frames[0].once);
+    transmitOnce(tx, signal.frames[0].once);
     RxResult result{};
     if (xQueueReceive(done, &result, pdMS_TO_TICKS(200)) == pdTRUE) {
       for (size_t i = 0; i < result.count; i++) {
@@ -225,7 +246,7 @@ void emulateReceiver(const std::vector<uint32_t> &timings, gpio_num_t pin) {
   if (!tx) return;
   gpio_pullup_en(pin);
   rmt_enable(tx);
-  transmit(tx, timings);
+  transmitOnce(tx, timings);
   delay(60);  // Let the learner see the closing silence before the pin is released.
   rmt_disable(tx);
   rmt_del_channel(tx);

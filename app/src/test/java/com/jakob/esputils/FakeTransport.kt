@@ -11,12 +11,15 @@ class FakeTransport(private val answers: Boolean = true, private val protocol: I
     override val state = MutableStateFlow(LinkState.ABSENT)
     override val lines = MutableSharedFlow<String>(extraBufferCapacity = 64)
     val sent = mutableListOf<JSONObject>()
+    var rescans = 0
     val rejected = mutableSetOf<String>()
 
     val types get() = sent.map { it.getString("t") }
 
     override fun start() = Unit
-    override fun rescan(askForPermission: Boolean) = Unit
+    override fun rescan(askForPermission: Boolean) {
+        rescans++
+    }
 
     override fun send(line: String) {
         val message = JSONObject(line)
