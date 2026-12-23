@@ -15,7 +15,7 @@
     <string name="home_permission_detail">Android fragt nach, bevor eine App ein USB-Gerät benutzen darf.</string>
     <string name="home_allow">Zugriff erlauben</string>
     <string name="home_firmware">Andere Firmware</string>
-    <string name="home_firmware_detail">Auf dem Gerät läuft keine passende EspUtils-Firmware. Flashe sie aus dem Ordner „firmware“.</string>
+    <string name="home_firmware_detail">Auf dem Gerät läuft keine passende EspUtils-Firmware. Du findest sie auf github.com/jakld/esp-utils.</string>
     <string name="home_retry">Nochmal versuchen</string>
     <string name="home_ready">Verbunden</string>
     <string name="home_ready_detail">AtomS3 Lite, Firmware %1$s</string>

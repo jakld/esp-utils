@@ -16,7 +16,7 @@
     <string name="home_permission_detail">Android asks before an app may use a USB device.</string>
     <string name="home_allow">Allow access</string>
     <string name="home_firmware">Different firmware</string>
-    <string name="home_firmware_detail">This device does not run a matching EspUtils firmware. Flash it from the firmware folder.</string>
+    <string name="home_firmware_detail">This device does not run a matching EspUtils firmware. Get it at github.com/jakld/esp-utils.</string>
     <string name="home_retry">Try again</string>
     <string name="home_ready">Connected</string>
     <string name="home_ready_detail">AtomS3 Lite, firmware %1$s</string>

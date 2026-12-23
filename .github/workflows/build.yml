@@ -1,0 +1,147 @@
+# Every push and pull request runs the unit tests and lint and builds the firmware.
+# A tag like v1.2.3 also builds the signed release APK and publishes a GitHub release
+# (versionName 1.2.3, versionCode = run number, text from CHANGELOG.md).
+# "Run workflow" in the Actions tab builds the files as artifacts without releasing.
+#
+# Repository secrets for the signed APK:
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# A release fails without them. "Run workflow" builds an unsigned APK then.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The hosted runner has 7 GB; keep the Gradle and Kotlin daemons small.
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2g -Dkotlin.daemon.jvm.options=-Xmx2g
+  # Tag v1.2.3 -> version 1.2.3 (Gradle strips the "v"), versionCode = run number.
+  VERSION_ARGS: ${{ startsWith(github.ref, 'refs/tags/v') && format('-PappVersion={0} -PappVersionCode={1}', github.ref_name, github.run_number) || '' }}
+  # Used in file names: "1.2.3" for tags, "dev-<short sha>" otherwise.
+  FILE_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('dev-{0}', github.sha) }}
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v4
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew test lint
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: |
+            app/build/reports/
+            ir/build/reports/
+
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install platformio==6.2.0
+      - run: pio run -d firmware -e atoms3-lite
+      - name: Name firmware
+        run: |
+          v=$(sed -n 's/.*DFW_VERSION=\\"\(.*\)\\"$/\1/p' firmware/platformio.ini)
+          test -n "$v"
+          mkdir dist
+          # Bootloader, partition table and firmware in one file, for address 0x0.
+          cp firmware/.pio/build/atoms3-lite/firmware.factory.bin "dist/EspUtils-firmware-$v.bin"
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: dist/*.bin
+
+  android:
+    name: Android
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v4
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Set up release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              echo "::error::The signing secrets are missing. An unsigned APK cannot be installed, so nothing is released."
+              exit 1
+            fi
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+          cat > keystore.properties <<PROPS
+          storeFile=release.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          PROPS
+      - run: ./gradlew assembleRelease ${{ env.VERSION_ARGS }}
+      - name: Name APK
+        run: |
+          v="${FILE_VERSION#v}"; v="${v:0:16}"
+          mkdir dist
+          for f in app/build/outputs/apk/release/*.apk; do
+            case "$f" in
+              *unsigned*) cp "$f" "dist/EspUtils-$v-unsigned.apk" ;;
+              *) "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "$f"
+                 cp "$f" "dist/EspUtils-$v.apk" ;;
+            esac
+          done
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist/*.apk
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, firmware, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: "{android,firmware}"
+          merge-multiple: true
+      - name: Take the release text from the changelog
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "::error::CHANGELOG.md has no section for $GITHUB_REF_NAME"; exit 1; }
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          body_path: notes.md
+          fail_on_unmatched_files: true

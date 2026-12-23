@@ -23,15 +23,32 @@ No internet permission, no account. The app talks to the device over USB only.
 - Protocols: NEC (also extended and 42 bit), Samsung32, RC5, RC5X, RC6, SIRC 12/15/20, Kaseikyo, RCA, Pioneer, and raw timings.
 - English and German. Android 8.0 or newer; the 3D model and the wave distortion need Android 13, older versions get a simpler drawing.
 
+## Install
+
+You need an AtomS3 Lite, a phone with Android 8.0 or newer and USB host support, and a USB-C to USB-C cable or adapter.
+
+1. [Set up the AtomS3](#set-up-the-atoms3). This is needed once.
+2. Download `EspUtils-<version>.apk` from the [latest release](https://github.com/jakld/esp-utils/releases/latest) and open it on the phone.
+3. Plug the AtomS3 into the phone and allow USB access.
+
 ## Set up the AtomS3
 
-Needs [PlatformIO](https://platformio.org). This replaces the firmware on the device:
+This replaces the firmware on the device. Connect it to a computer and use one of these ways:
+
+**With the finished file.** Download `EspUtils-firmware-<version>.bin` from the [latest release](https://github.com/jakld/esp-utils/releases/latest) and write it to address `0x0` with [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/):
+
+```bash
+pip install esptool
+esptool --chip esp32s3 write-flash 0x0 EspUtils-firmware-<version>.bin
+```
+
+**From the source code**, with [PlatformIO](https://platformio.org). The toolchain is downloaded into `firmware/.pio-core`, so other projects are not affected.
 
 ```bash
 cd firmware && pio run -t upload
 ```
 
-If the device does not show up, hold its reset button for about 2 seconds until the green light comes on, then try again. The toolchain is downloaded into `firmware/.pio-core`, so other projects are not affected.
+If the device does not show up, hold its reset button for about 2 seconds until the green light comes on, then try again.
 
 ## Build the app
 
@@ -40,6 +57,10 @@ If the device does not show up, hold its reset button for about 2 seconds until 
 ```
 
 `./gradlew assembleRelease` builds the small release version. It is unsigned unless a `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) is in the project folder.
+
+## Release a version
+
+Add a section to `CHANGELOG.md` and push a tag such as `v1.2.3`. GitHub Actions then runs the tests and publishes the signed APK and the firmware file. The signing key comes from four repository secrets, listed at the top of `.github/workflows/build.yml`. The firmware has its own version, `FW_VERSION` in `firmware/platformio.ini`.
 
 ## How it is built
 
@@ -83,4 +104,14 @@ To update the code database:
 
 - IR codes: [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) (CC0), commit 677dcea
 - USB: [usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android) (MIT)
-- Fonts: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [Inter](https://github.com/rsms/inter) (OFL, see `docs/licenses/`)
+- Fonts: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [Inter](https://github.com/rsms/inter) (OFL)
+- App: AndroidX, Jetpack Compose and Kotlin (Apache 2.0)
+- Firmware: [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (MIT), [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) (LGPL 2.1), ESP-IDF (Apache 2.0)
+
+The licence texts of the fonts and the USB library are in `app/src/main/assets/licenses/` and in the APK.
+
+## License
+
+[GPL-3.0](LICENSE). The IR codes in `app/src/main/assets/irdb/` stay CC0.
+
+EspUtils is not affiliated with M5Stack or any of the brands in the database.
