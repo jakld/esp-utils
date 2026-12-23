@@ -178,6 +178,9 @@ void begin() {
   configASSERT(channel);
   setCarrier(channel, 38000, 0.33f);
   ESP_ERROR_CHECK(rmt_enable(channel));
+#if defined(BOARD_T_EMBED) && defined(IR_DRY_RUN)
+  gpio_reset_pin(board::kIrTx);  // Takes the LED off the channel: there is no spare pin to send on.
+#endif
   xTaskCreatePinnedToCore(run, "ir_tx", 6144, nullptr, 5, nullptr, 1);
 }
 

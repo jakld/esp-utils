@@ -1,5 +1,7 @@
 """Talks to an EspUtils device over this computer's Bluetooth (BlueZ), and reads what it types over USB.
 
+With several devices around, KIND picks one: "atom" (default) or "t-embed", and USB its serial number at the USB port.
+
 Needs python3-dbus and python3-gi, and membership in the group "input"."""
 import fcntl, glob, json, os, select, struct, time
 
@@ -9,6 +11,8 @@ from gi.repository import GLib
 SERVICE = "7e5a0001-9b1f-4c56-a3d2-6d1c4f2b8e10"
 WRITE = "7e5a0002-9b1f-4c56-a3d2-6d1c4f2b8e10"
 NOTIFY = "7e5a0003-9b1f-4c56-a3d2-6d1c4f2b8e10"
+KIND = {"atom": 1, "t-embed": 2}[os.environ.get("KIND", "atom")]
+USB = os.environ.get("USB", "")
 PROPS = "org.freedesktop.DBus.Properties"
 
 dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
@@ -69,10 +73,16 @@ class Device:
         """Path of the device if BlueZ has it in its list."""
         for path, interfaces in self.root.GetManagedObjects().items():
             info = interfaces.get("org.bluez.Device1")
-            if info and (SERVICE in info.get("UUIDs", []) or str(info.get("Name", "")).startswith("EspUtils ")):
+            data = info and info.get("ManufacturerData", {}).get(0xFFFF)
+            if data and self.is_wanted(bytes(data)):
                 self.path = path
                 return info
         return None
+
+    @staticmethod
+    def is_wanted(data):
+        """The third byte is the kind of device, firmware 2.0 for the AtomS3 Lite does not send it."""
+        return data[:1] == b"\xe5" and (data[2] if len(data) > 2 else 1) == KIND
 
     def scan(self, timeout=12, want=lambda info: True):
         """Waits until the device advertises. Returns its flags: 1 pairing open, 2 knows a phone."""
@@ -81,7 +91,7 @@ class Device:
 
         def changed(interface, values, _, path=None):
             data = values.get("ManufacturerData")
-            if data and 0xFFFF in data and bytes(data[0xFFFF])[:1] == b"\xe5":
+            if data and 0xFFFF in data and self.is_wanted(bytes(data[0xFFFF])):
                 seen["flags"], self.path = bytes(data[0xFFFF])[1], path
 
         def added(path, interfaces):
@@ -148,6 +158,17 @@ class Device:
                 try: os.close(fd)
                 except OSError: pass
         self.tx = self.rx = None
+
+    def screenshot(self, path):
+        """What the T-Embed shows right now."""
+        import base64
+        from PIL import Image
+        rows = 10
+        data = b"".join(base64.b64decode(self.call("test.screen", 5, y=y, rows=rows)[0]["data"]) for y in range(0, 170, rows))
+        pixels = [(v >> 11 << 3, (v >> 5 & 63) << 2, (v & 31) << 3) for (v,) in struct.iter_unpack(">H", data)]
+        image = Image.new("RGB", (320, 170))
+        image.putdata(pixels)
+        image.save(path)
 
     def disconnect(self):
         self.close()
@@ -264,6 +285,7 @@ def usb_role():
     for d in glob.glob("/sys/bus/usb/devices/*"):
         try:
             if open(f"{d}/idVendor").read().strip() == "303a":
+                if USB.replace(":", "") not in open(f"{d}/serial").read().replace(":", ""): continue  # As input device without colons.
                 if open(f"{d}/idProduct").read().strip() == "0002" and "EspUtils" not in open(f"{d}/product").read(): continue
                 return {"1001": "serial", "0002": "input"}.get(open(f"{d}/idProduct").read().strip())
         except OSError: pass
@@ -281,7 +303,7 @@ def wait_role(role, timeout=8):
 def open_pairing():
     """Test firmware only."""
     import serial
-    port = glob.glob("/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_*-if00")[0]
+    port = glob.glob(f"/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_{USB}*-if00")[0]
     s = serial.Serial()
     s.port, s.timeout, s.write_timeout, s.dtr, s.rts = port, 0.1, 2, False, False
     s.open()  # Linux restarts the chip with this.

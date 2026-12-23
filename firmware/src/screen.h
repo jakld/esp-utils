@@ -1,0 +1,36 @@
+#pragma once
+#ifdef BOARD_T_EMBED
+#include <Arduino.h>
+#include <ArduinoJson.h>
+
+#include <vector>
+
+// The display. Setters are safe from any task and only leave a note, a task of its own draws.
+namespace screen {
+struct Entry {
+  String name;
+  char kind;  // 'i' infrared, 's' radio.
+};
+// What the device is busy with. Shown instead of the normal page. The microphone never runs without it.
+enum class Activity : uint8_t { kNone, kSubListen, kSubScan, kNfc, kNfcEmulate, kNrf, kWifi, kMic, kRecord, kSound };
+
+void begin();
+void off();
+void setLink(bool connected, bool pairing);
+void setInput(bool on, const char *knobMode);
+void setFavourites(std::vector<Entry> list);
+void select(int index, int direction);
+void setArmed(const char *name);  // nullptr: nothing armed.
+void setSending(bool sending);
+void setMenu(int index);  // -1: closed.
+void setAccent(uint8_t r, uint8_t g, uint8_t b);
+void setActivity(Activity activity, const char *detail = "");
+void clearActivity(Activity activity);  // Only if it is still the one shown.
+void setBars(const uint8_t *values, size_t n);  // 0–255 each, at most 160.
+
+void describe(JsonObject out);
+const char *apply(JsonObjectConst in);
+bool copyRows(int y, int rows, uint8_t *out);  // RGB565, big endian. For tests.
+constexpr int kWidth = 320, kHeight = 170;
+}  // namespace screen
+#endif

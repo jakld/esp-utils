@@ -11,6 +11,8 @@
 
 #include <atomic>
 
+#include "board.h"
+
 extern "C" void ble_store_config_init(void);  // Keeps bonds in flash. Has no header.
 
 // The Arduino core frees the Bluetooth memory at startup unless this says otherwise.
@@ -75,8 +77,8 @@ void advertise() {
   ble_gap_adv_stop();
   // While pairing is open a new phone gets its chance, even if a known one was faster.
   if (stranger != kNone || (owner != kNone && !pairingOpen())) return;
-  // Tells the app what to ask for: bit 0 pairing is open, bit 1 knows a phone. 0xFFFF: no company.
-  const uint8_t info[] = {0xFF, 0xFF, 0xE5, static_cast<uint8_t>((pairingOpen() ? 1 : 0) | (bondCount() ? 2 : 0))};
+  // Tells the app what to ask for: bit 0 pairing is open, bit 1 knows a phone, then the kind of device. 0xFFFF: no company.
+  const uint8_t info[] = {0xFF, 0xFF, 0xE5, static_cast<uint8_t>((pairingOpen() ? 1 : 0) | (bondCount() ? 2 : 0)), board::kKind};
   ble_hs_adv_fields fields{};
   fields.flags = BLE_HS_ADV_F_DISC_GEN | BLE_HS_ADV_F_BREDR_UNSUP;
   fields.uuids128 = &kService;

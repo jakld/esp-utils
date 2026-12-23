@@ -4,6 +4,7 @@
 #endif
 
 #include "board.h"
+#include "extras.h"
 #include "hid.h"
 #include "ir_rx.h"
 #include "ir_signal.h"
@@ -29,6 +30,7 @@ void onButton(bool down) {
   // A new device: whoever holds it may connect a phone.
   if (down && !ble_link::hasBonds()) return ble_link::openPairing();
   sendButton(down);
+  if (extras::onButton(down, armed != nullptr)) return;
   if (!down) ir_tx::release(ir_tx::Source::kButton);
   else if (armed) ir_tx::press(armed, ir_tx::Source::kButton, true);
 }
@@ -48,6 +50,7 @@ void pollButton() {
   }
 }
 
+#ifndef BOARD_T_EMBED
 // Held since plugging in: another phone may connect. Held for much longer: all phones are forgotten.
 void pollHeldAtStart() {
   constexpr uint32_t kForgetMs = 10000;
@@ -62,6 +65,7 @@ void pollHeldAtStart() {
     led::confirm();
   }
 }
+#endif
 
 void sendInfo(int id) {
   JsonDocument doc;
@@ -81,6 +85,7 @@ void sendInfo(int id) {
   led::describe(doc["led"].to<JsonObject>());
   hid::describe(doc["hid"].to<JsonObject>());
   doc["armed"] = armed != nullptr;
+  extras::describe(doc.as<JsonObject>());
   ble_link::send(doc);
 }
 
@@ -121,9 +126,11 @@ void onMessage(JsonDocument &doc) {
     // A refused signal also disarms: the button must never send something other than what the app shows.
     armed = doc["sig"].isNull() ? nullptr : signalFor(doc, error);
     if (!armed && !error) error = "bad_signal";
+    extras::setArmed(armed ? doc["name"] | "" : nullptr);
   } else if (type == "ir.disarm") {
     ir_tx::releaseAll();
     armed = nullptr;
+    extras::setArmed(nullptr);
   } else if (type == "ir.send" || type == "ir.hold") {
     auto signal = signalFor(doc, error);
     if (signal && !ir_tx::press(signal, ir_tx::Source::kApp, type == "ir.hold")) error = "busy";
@@ -175,7 +182,9 @@ void onMessage(JsonDocument &doc) {
   } else if (type == "test.button") {
     onButton(doc["down"] | false);
   } else {
-    error = "unknown_type";
+    bool replied = false;
+    if (!extras::handle(type.c_str(), id, doc, error, replied)) error = "unknown_type";
+    if (replied) return;
   }
 
   if (error) ble_link::error(id, error);
@@ -185,6 +194,7 @@ void onMessage(JsonDocument &doc) {
 void onBadLine(const char *code) { ble_link::error(-1, code); }
 
 void onConnection(bool connected) {
+  extras::onConnection(connected);
   if (connected) return sendInfo(-1);
   // The phone is gone: nothing it holds down may stay down.
   ir_tx::release(ir_tx::Source::kApp);
@@ -209,18 +219,24 @@ void pollDevSerial() {
 void setup() {
   pinMode(board::kButton, INPUT_PULLUP);
   usb_role::begin();
+  extras::begin();
   led::begin();
   ir_tx::begin();
   ble_link::begin(onMessage, onBadLine, onConnection);
+#ifndef BOARD_T_EMBED  // There the button selects the flash mode, its menu opens the pairing instead.
   delay(5);
   // For another phone: hold the button while plugging in. See also pollHeldAtStart().
   if (digitalRead(board::kButton) == LOW) ble_link::openPairing();
+#endif
 }
 
 void loop() {
   ble_link::poll();
   pollButton();
+#ifndef BOARD_T_EMBED
   pollHeldAtStart();
+#endif
+  extras::poll();
   ir_rx::poll();
   hid::poll();
   if (hid::takeChange()) sendHidState();
