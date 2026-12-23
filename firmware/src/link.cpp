@@ -153,7 +153,10 @@ int onGap(ble_gap_event *event, void *) {
       return 0;
     case BLE_GAP_EVENT_REPEAT_PAIRING: {
       // The phone forgot us. Its old key goes only if someone at the device wants that.
-      if (!pairingOpen()) return BLE_GAP_REPEAT_PAIRING_IGNORE;
+      if (!pairingOpen()) {
+        ble_gap_terminate(event->repeat_pairing.conn_handle, BLE_ERR_AUTH_FAIL);  // Ignoring alone lets the phone wait.
+        return BLE_GAP_REPEAT_PAIRING_IGNORE;
+      }
       ble_gap_conn_desc desc;
       if (ble_gap_conn_find(event->repeat_pairing.conn_handle, &desc) == 0) ble_store_util_delete_peer(&desc.peer_id_addr);
       return BLE_GAP_REPEAT_PAIRING_RETRY;
