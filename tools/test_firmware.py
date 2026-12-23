@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercises the firmware on a real AtomS3 Lite, over this computer's Bluetooth and its USB port.
+"""Exercises the firmware on a real AtomS3 Lite or T-Embed (see esplink.py for choosing), over this computer's Bluetooth and its USB port.
 
 Emits only a made-up infrared code. Takes the device's keyboard and mouse away from the desktop before
 anything is typed. Run it with the "dry-run" firmware first: only that one can open pairing without a finger
@@ -105,7 +105,7 @@ for mode in ("dip", "flash", "on"):
     r, _ = call("led.set", mode=mode, color="FF6A3D", bri=40)
     check(f"led {mode}", r and r["t"] == "ack", r)
 info, _ = call("hello")
-check("led state", info["led"] == {"mode": "on", "color": "FF6A3D", "bri": 40}, info["led"])
+check("led state", {**info["led"], "fx": 0} == {"mode": "on", "color": "FF6A3D", "bri": 40, "fx": 0}, info["led"])
 for kw, code in (({"mode": "x"}, "bad_mode"), ({"color": "GG0000"}, "bad_color"), ({"bri": 256}, "bad_brightness"), ({"bri": -1}, "bad_brightness")):
     r, _ = call("led.set", **kw)
     check(f"led rejects {kw}", r and r.get("code") == code, r)

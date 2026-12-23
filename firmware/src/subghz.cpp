@@ -389,7 +389,7 @@ void runListen() {
         if (millis() - levelAt > 100) {
           levelAt = millis();
           memmove(history, history + 1, sizeof(history) - 1);
-          history[sizeof(history) - 1] = constrain((receiver.peak + 110) * 4, 0, 255);
+          history[sizeof(history) - 1] = constrain((receiver.peak + 100) * 4, 0, 255);
           screen::setBars(history, sizeof(history));
           JsonDocument doc;
           doc["t"] = "sub.level";
@@ -437,7 +437,7 @@ void runScan() {
       delayMicroseconds(1100);
       const int level = rssi();
       levels.add(level);
-      bars[i] = constrain((level + 110) * 4, 0, 255);
+      bars[i] = constrain((level + 100) * 4, 0, 255);
       if (i % 8 == 7) vTaskDelay(1);
     }
     if (revision != started) break;

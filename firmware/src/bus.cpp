@@ -23,6 +23,7 @@ void begin() {
   digitalWrite(board::kPower, HIGH);
   delay(10);
   SPI.begin(board::kSck, board::kMiso, board::kMosi, -1);
+  Wire.setBufferSize(300);  // Frames of the NFC chip are longer than the default.
   Wire.begin(board::kSda, board::kScl, 100000);
 }
 

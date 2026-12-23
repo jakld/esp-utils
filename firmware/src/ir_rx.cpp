@@ -11,6 +11,12 @@ namespace ir_rx {
 namespace {
 constexpr size_t kMaxSymbols = 600;
 constexpr size_t kMinSymbols = 6;  // Shorter captures are ambient noise.
+constexpr uint32_t kMinMarkUs = 150;  // Sensors of phones and vacuum robots flash shorter than any remote.
+#ifdef BOARD_T_EMBED
+constexpr uint32_t kSilenceUs = 14000;  // The open receiver sees such sensors every 15 ms, a frame must end between them.
+#else
+constexpr uint32_t kSilenceUs = 20000;
+#endif
 rmt_channel_handle_t channel = nullptr;
 QueueHandle_t done = nullptr;
 std::vector<rmt_symbol_word_t> buffer;
@@ -27,8 +33,25 @@ bool IRAM_ATTR onReceived(rmt_channel_handle_t, const rmt_rx_done_event_data_t *
 void listen() {
   rmt_receive_config_t cfg{};
   cfg.signal_range_min_ns = 3000;
-  cfg.signal_range_max_ns = 20000000;  // 20 ms of silence ends a frame.
+  cfg.signal_range_max_ns = kSilenceUs * 1000;  // Ends a frame.
   rmt_receive(channel, buffer.data(), buffer.size() * sizeof(buffer[0]), &cfg);
+}
+
+// Marks and spaces in turn, without the flashes that are too short to be part of a signal.
+std::vector<uint32_t> clean(size_t count) {
+  std::vector<uint32_t> out;
+  auto add = [&](bool mark, uint32_t us) {
+    if (us == 0) return;
+    if (mark && us < kMinMarkUs) mark = false;
+    if (out.empty() && !mark) return;
+    if (mark == (out.size() % 2 == 0)) out.push_back(us);
+    else out.back() += us;
+  };
+  for (size_t i = 0; i < count; i++) {
+    add(true, buffer[i].duration0);
+    add(false, buffer[i].duration1);
+  }
+  return out;
 }
 
 void finish(const char *type) {
@@ -77,16 +100,14 @@ void poll() {
   if (!channel) return;
   size_t count;
   if (xQueueReceive(done, &count, 0) == pdTRUE) {
-    if (count < kMinSymbols) {
+    const auto timings = clean(count);
+    if (timings.size() < kMinSymbols * 2 - 1) {
       listen();
     } else {
       JsonDocument doc;
       doc["t"] = "ir.learned";
       auto raw = doc["raw"].to<JsonArray>();
-      for (size_t i = 0; i < count; i++) {
-        if (buffer[i].duration0) raw.add(static_cast<uint32_t>(buffer[i].duration0));
-        if (buffer[i].duration1) raw.add(static_cast<uint32_t>(buffer[i].duration1));
-      }
+      for (uint32_t us : timings) raw.add(us);
       stop();
       ble_link::send(doc);
       return;

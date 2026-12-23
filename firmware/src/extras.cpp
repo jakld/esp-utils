@@ -4,16 +4,21 @@
 #include <Preferences.h>
 #include <mbedtls/base64.h>
 
+#include "audio.h"
 #include "bus.h"
 #include "favourites.h"
 #include "hid.h"
 #include "knob.h"
 #include "led.h"
 #include "link.h"
+#include "nfc.h"
+#include "nrf24.h"
 #include "power.h"
 #include "screen.h"
+#include "storage.h"
 #include "subghz.h"
 #include "usb_role.h"
+#include "wifi_scan.h"
 
 namespace extras {
 namespace {
@@ -120,6 +125,9 @@ void begin() {
   knob::begin();
   screen::begin();
   subghz::begin();
+  nrf24::begin();
+  nfc::begin();
+  audio::begin();
   favourites::begin();
 }
 
@@ -127,6 +135,7 @@ void poll() {
   screen::setLink(connected, ble_link::pairingOpen());
   screen::setInput(usb_role::isInput(), knobMode.c_str());
   power::poll(connected);
+  wifi_scan::poll();
   if (connected && power::takeChange()) sendState("power.state", power::describe);
 
   if (const int steps = knob::takeSteps()) {
@@ -180,13 +189,19 @@ void onConnection(bool now) {
   if (now) return;
   subghz::release(subghz::Source::kApp);
   subghz::stop();
+  nrf24::stop();
+  nfc::stop();
+  audio::stopMicrophone();
+  audio::stopSound();
 }
 
 void setArmed(const char *name) { screen::setArmed(name); }
 
 void describe(JsonObject info) {
   auto caps = info["caps"];
-  for (const char *cap : {"ring", "knob", "screen", "power", "fav"}) caps.add(cap);
+  for (const char *cap : {"ring", "knob", "screen", "power", "fav", "wifi", "mic", "sound", "sd"}) caps.add(cap);
+  if (nrf24::present()) caps.add("nrf");
+  if (nfc::present()) caps.add("nfc");
   if (subghz::present()) {
     caps.add("sub");
     subghz::describe(info["sub"].to<JsonObject>());
@@ -229,6 +244,25 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
     error = subghz::scan(in);
   } else if (type == "sub.set") {
     error = subghz::configure(in);
+  } else if (type == "nrf.scan") {
+    error = nrf24::scan(in);
+  } else if (type == "wifi.scan") {
+    error = wifi_scan::start(id);
+    replied = !error;
+  } else if (type == "nfc.scan") {
+    error = nfc::scan(in);
+  } else if (type == "nfc.write") {
+    error = nfc::write(in);
+  } else if (type == "nfc.emulate") {
+    error = nfc::emulate(in);
+  } else if (type == "nfc.stop") {
+    nfc::stop();
+  } else if (type == "mic.listen") {
+    error = audio::microphone(in);
+  } else if (type.startsWith("sound.")) {
+    error = audio::play(type, in);
+  } else if (type.startsWith("fs.")) {
+    error = storage::handle(type, id, in, replied);
   } else if (type == "test.screen") {
     error = sendPixels(id, in);
     replied = !error;

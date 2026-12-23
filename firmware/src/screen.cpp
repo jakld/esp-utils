@@ -232,14 +232,14 @@ void drawChoice(const View &v, uint32_t accent) {
   if (!v.hasArmed) {
     const int n = v.list.size();
     if (n > 1) {
-      write(kSmallFont, v.list[(v.selected + n - 1) % n].name, 160, 48 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
-      write(kSmallFont, v.list[(v.selected + 1) % n].name, 160, 142 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
+      write(kSmallFont, v.list[(v.selected + n - 1) % n].name, 160, 45 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
+      write(kSmallFont, v.list[(v.selected + 1) % n].name, 160, 154 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
     }
   }
-  if (v.sending) canvas.fillSmoothRoundRect(8, 66, 304, 58, 16, color(mix(kBack, accent, 0.35f)));
+  if (v.sending) canvas.fillSmoothRoundRect(8, 60, 304, 76, 18, color(mix(kBack, accent, 0.35f)));
   const uint32_t text = v.sending ? 0xFFFFFF : kText;
-  write(fitsHuge(name, 280) ? kHugeFont : kTitleFont, name, 160, 94 + shift, text);
-  write(kSmallFont, kind == 's' ? (v.german ? "Funk" : "Radio") : (v.german ? "Infrarot" : "Infrared"), 160, 162, accent, lgfx::bottom_center);
+  write(fitsHuge(name, 280) ? kHugeFont : kTitleFont, name, 160, 88 + shift, text);
+  write(kSmallFont, kind == 's' ? (v.german ? "Funk" : "Radio") : (v.german ? "Infrarot" : "Infrared"), 160, 122, accent);
 }
 
 void drawInput(const View &v, uint32_t accent) {
