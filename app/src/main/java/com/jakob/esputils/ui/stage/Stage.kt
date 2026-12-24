@@ -16,7 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,8 +43,10 @@ import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.LocalMotion
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.pow
@@ -185,16 +189,29 @@ private fun rememberRenderer(): DeviceRenderer? {
             null
         }
     } ?: return null
+    var broken by remember { mutableStateOf(false) }
     LaunchedEffect(renderer) {
         renderer.view.alpha = 0f
-        val room = async(Dispatchers.IO) { ModelAssets.read(context.assets, "models/room.light") }
-        val models = DeviceKind.entries.map { kind -> async(Dispatchers.IO) { ModelAssets.load(context.assets, kind) } }
-        renderer.setRoom(room.await())
-        models.forEach { renderer.add(it.await(), context.assets) }
-        renderer.view.animate().alpha(1f).setDuration(300)
+        try {
+            coroutineScope {
+                val room = async(Dispatchers.IO) { ModelAssets.read(context.assets, "models/room.light") }
+                val models = DeviceKind.entries.map { kind -> async(Dispatchers.IO) { ModelAssets.load(context.assets, kind) } }
+                renderer.setRoom(room.await())
+                models.forEach { renderer.add(it.await(), context.assets) }
+            }
+            renderer.view.animate().alpha(1f).setDuration(300)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("DeviceStage", "no models", e)
+            broken = true
+        } catch (e: OutOfMemoryError) {
+            Log.w("DeviceStage", "no models", e)
+            broken = true
+        }
     }
     DisposableEffect(renderer) { onDispose { renderer.destroy() } }
-    return renderer
+    return renderer.takeUnless { broken }
 }
 
 private const val VIEW_HEIGHT = 1.15f

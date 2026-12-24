@@ -80,6 +80,8 @@ fun AppRoot(app: AppContainer) {
         val open = features.firstOrNull { route.substringBefore('/') == it.route }
         val scene = open?.scene(device) ?: if (route == ABOUT) Scene.HIDDEN else Scene.HOME
         LaunchedEffect(scene) { stage.scene = scene }
+        // The start screen does this itself, but after a restart another one may be the first.
+        LaunchedEffect(device.kind, route) { if (route != HOME) stage.page = device.kind.ordinal.toFloat() }
 
         Box(Modifier.fillMaxSize().background(Ink.background)) {
             Backdrop(stage)
@@ -110,7 +112,7 @@ fun AppRoot(app: AppContainer) {
             SearchHint(stage, searching = reason == LinkState.SEARCHING || reason == LinkState.CONNECTING || reason == LinkState.PAIRING)
             if (connected && route != ABOUT) {
                 val place = Modifier.align(Alignment.BottomCenter)
-                if (open != null) open.Dome(app, stage, place) else SignalDome(app, stage, place)
+                key(device.kind) { if (open != null) open.Dome(app, stage, place) else SignalDome(app, stage, place) }
             }
         }
     }

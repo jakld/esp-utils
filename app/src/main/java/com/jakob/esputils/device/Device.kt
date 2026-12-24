@@ -53,10 +53,10 @@ class Device(
     /** The app is no longer visible: nothing goes on that only makes sense with someone looking. */
     fun pause() {
         input.pause()
-        radio.stopListening()
+        radio.endListening()
         radio.stopScan()
         nfc.stop()
         spectrum.stop()
-        if (sound.mic.value == com.jakob.esputils.feature.sound.MicMode.LISTEN) sound.stopListening()
+        if (sound.mic.value != com.jakob.esputils.feature.sound.MicMode.RECORD) sound.stopListening()
     }
 }

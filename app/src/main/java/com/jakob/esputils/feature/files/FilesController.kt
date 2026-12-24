@@ -9,6 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -80,11 +81,11 @@ class FilesController(private val session: DeviceSession, private val scope: Cor
             val reply = ask("fs.list") { put("path", path).put("from", from) }
             val data = reply?.data ?: return CardState.Failed(reply?.error ?: "offline")
             val items = data.optJSONArray("items") ?: return CardState.Failed("offline")
-            for (i in 0 until items.length()) items.getJSONObject(i).let { entries += CardEntry(it.optString("n"), if (it.optBoolean("d")) null else it.optLong("s")) }
+            for (i in 0 until items.length()) items.optJSONObject(i)?.let { entries += CardEntry(it.optString("n"), if (it.optBoolean("d")) null else it.optLong("s")) }
             from = data.optInt("next", 0)
-            if (from == 0 || entries.size >= MAX_ENTRIES) break
+            if (from == 0 || items.length() == 0 || entries.size >= MAX_ENTRIES) break
         }
-        return CardState.Open(path, entries.filter { !it.name.startsWith(".") }.sortedWith(compareBy({ it.size != null }, { it.name.lowercase() })))
+        return CardState.Open(path, entries.filter { !it.name.startsWith(".") }.distinctBy { it.name }.sortedWith(compareBy({ it.size != null }, { it.name.lowercase() })))
     }
 
     /** Copies a file from the card. [output] is opened once the first piece is here, and closed. */
@@ -106,7 +107,7 @@ class FilesController(private val session: DeviceSession, private val scope: Cor
                 if (at >= size || piece.isEmpty()) break
             }
         } finally {
-            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { runCatching { stream?.close() } }
+            withContext(NonCancellable + Dispatchers.IO) { runCatching { stream?.close() } }
         }
         onDone()
     }
@@ -114,17 +115,27 @@ class FilesController(private val session: DeviceSession, private val scope: Cor
     /** Copies a file into the app's own folder on the card. */
     fun store(name: String, size: Long, input: () -> InputStream?) = move(name, upload = true) { progress ->
         val path = "$HOME/${cleanName(name)}"
-        withContext(Dispatchers.IO) { input() ?: throw IOException("cannot read") }.use { stream ->
-            var at = 0L
-            val buffer = ByteArray(PUT_BYTES)
-            while (true) {
-                val n = withContext(Dispatchers.IO) { fill(stream, buffer) }
-                if (n == 0 && at > 0) break
-                val reply = ask("fs.put") { put("path", path).put("off", at).put("data", Base64.encodeToString(buffer, 0, n, Base64.NO_WRAP)) }
-                if (reply == null || reply.error != null) throw Refused(reply?.error ?: "offline")
-                at += n
-                progress(if (size <= 0) 0.5f else (at.toFloat() / size).coerceAtMost(1f))
-                if (n < buffer.size) break
+        var at = 0L
+        var complete = false
+        try {
+            withContext(Dispatchers.IO) { input() ?: throw IOException("cannot read") }.use { stream ->
+                val buffer = ByteArray(PUT_BYTES)
+                while (true) {
+                    val n = withContext(Dispatchers.IO) { fill(stream, buffer) }
+                    if (n == 0 && at > 0) break
+                    val reply = ask("fs.put") { put("path", path).put("off", at).put("data", Base64.encodeToString(buffer, 0, n, Base64.NO_WRAP)) }
+                    if (reply == null || reply.error != null) throw Refused(reply?.error ?: "offline")
+                    at += n
+                    progress(if (size <= 0) 0.5f else (at.toFloat() / size).coerceAtMost(1f))
+                    if (n < buffer.size) break
+                }
+            }
+            complete = true
+        } finally {
+            // Half a file is of no use, and it would be in the way of the next try.
+            if (!complete && at > 0) withContext(NonCancellable) {
+                ask("fs.del") { put("path", path) }
+                if (_state.value is CardState.Open) open(HOME)
             }
         }
         _space.value = null

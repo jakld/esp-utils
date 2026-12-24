@@ -55,8 +55,8 @@ class SpectrumController(private val session: DeviceSession, private val scope: 
         _searching.value = true
         scope.launch {
             val found = session.ask(Wire.message("wifi.scan"), WIFI_WAIT_MS)?.data?.optJSONArray("nets")
-            if (found != null) _nets.value = List(found.length()) { i ->
-                found.getJSONObject(i).let { WifiNet(it.optString("ssid"), it.optInt("ch"), it.optInt("rssi"), it.optString("sec")) }
+            if (found != null) _nets.value = (0 until found.length()).mapNotNull { i ->
+                found.optJSONObject(i)?.let { WifiNet(it.optString("ssid"), it.optInt("ch"), it.optInt("rssi"), it.optString("sec")) }
             }.sortedByDescending { it.dbm }
             _searching.value = false
         }

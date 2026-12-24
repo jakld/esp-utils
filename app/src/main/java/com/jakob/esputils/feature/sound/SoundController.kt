@@ -5,13 +5,16 @@ import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.device.Wire
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -42,10 +45,16 @@ class SoundController(private val session: DeviceSession, private val scope: Cor
     private val _failed = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val failed: SharedFlow<String> = _failed.asSharedFlow()
 
+    /** What the device does, which may be behind [mic]: it still closes the file after a recording. */
+    private val running = MutableStateFlow(false)
+    private var starting: Job? = null
+
     fun start() {
         scope.launch {
             session.state.collect {
                 if (it is DeviceState.Ready) return@collect
+                starting?.cancel()
+                running.value = false
                 _mic.value = MicMode.OFF
                 _level.value = null
                 _playing.value = false
@@ -60,6 +69,7 @@ class SoundController(private val session: DeviceSession, private val scope: Cor
                 if (_mic.value != MicMode.OFF) _level.value = MicLevel(data.optDouble("db", -90.0).toFloat(), List(bands.length()) { bands.optInt(it) / 255f })
             }
             "mic.idle" -> {
+                running.value = false
                 _mic.value = MicMode.OFF
                 _level.value = null
                 if (data.optBoolean("error")) _failed.tryEmit("write_failed") else data.optString("file").takeIf { it.isNotEmpty() }?.let { _recorded.value = it }
@@ -72,13 +82,33 @@ class SoundController(private val session: DeviceSession, private val scope: Cor
     }
 
     fun listen(record: Boolean) {
-        _mic.value = if (record) MicMode.RECORD else MicMode.LISTEN
-        order(Wire.message("mic.listen") { put("rec", record) }) { _mic.value = MicMode.OFF }
+        starting?.cancel()
+        starting = scope.launch {
+            if (running.value) {
+                off()
+                withTimeoutOrNull(MIC_WAIT_MS) { running.first { !it } }
+            }
+            _mic.value = if (record) MicMode.RECORD else MicMode.LISTEN
+            running.value = true
+            val reply = session.ask(Wire.message("mic.listen") { put("rec", record) }, MIC_WAIT_MS)
+            if (reply != null && reply.error == null) return@launch
+            // Whatever went wrong: what the app shows as off has to be off.
+            off()
+            running.value = false
+            _mic.value = MicMode.OFF
+            _failed.tryEmit(reply?.error ?: "offline")
+        }
     }
 
+    /** Always tells the device, no matter what the app believes. */
     fun stopListening() {
-        if (_mic.value != MicMode.OFF) session.post(Wire.message("mic.listen") { put("on", false) })
+        starting?.cancel()
+        off()
+        _mic.value = MicMode.OFF
+        _level.value = null
     }
+
+    private fun off() = session.post(Wire.message("mic.listen") { put("on", false) })
 
     fun find() = play(Wire.message("sound.find"))
     fun play(path: String) = play(Wire.message("sound.play") { put("path", path) })
@@ -100,5 +130,10 @@ class SoundController(private val session: DeviceSession, private val scope: Cor
             onRefused()
             _failed.tryEmit(reply?.error ?: "offline")
         }
+    }
+
+    private companion object {
+        /** The card may have to be mounted first. */
+        const val MIC_WAIT_MS = 6_000L
     }
 }

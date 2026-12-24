@@ -125,12 +125,14 @@ fun SendDome(
                         awaitFirstDown().consume()
                         touched = true
                         haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                        // The same device lets go that was pressed, even if another one is in the middle by then.
+                        val letGo = release
                         press()
                         try {
                             waitForUpOrCancellation()
                         } finally {
                             touched = false
-                            release()
+                            letGo()
                         }
                     }
                 },

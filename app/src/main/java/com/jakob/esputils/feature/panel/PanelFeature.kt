@@ -20,9 +20,11 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -90,6 +92,8 @@ private fun PanelScreen(app: AppContainer, onBack: () -> Unit) {
         delay(500)
         panel.setText(text)
     }
+    val typed by rememberUpdatedState(text)
+    DisposableEffect(panel) { onDispose { if (typed != panel.config.value.text) panel.setText(typed) } }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TopBar(stringResource(R.string.panel_title), onBack, stringResource(R.string.back))
         Column(

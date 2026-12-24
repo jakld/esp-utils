@@ -57,6 +57,20 @@ class PanelControllerTest {
     }
 
     @Test
+    fun `adding and removing one again reaches the device`() = runTest {
+        val transport = FakeTransport().apply { capabilities += "fav" }
+        val phone = Phone(this, transport).apply { load() }
+        val key = phone.radio.add("Lampe", RadioSignal(433_920_000, List(10) { 400 }))!!
+        transport.state.value = LinkState.OPEN
+        advanceTimeBy(2_000)
+        phone.panel.toggle(Favourite(key.id))
+        advanceTimeBy(2_000)
+        phone.panel.toggle(Favourite(key.id))
+        advanceTimeBy(2_000)
+        assertEquals(listOf("fav.clear", "fav.add", "fav.save", "fav.clear", "fav.save"), transport.types.filter { it.startsWith("fav") })
+    }
+
+    @Test
     fun `a favourite that is gone is taken off the device`() = runTest {
         val transport = FakeTransport().apply { capabilities += "fav"; favourites = 77 }
         Phone(this, transport).load()

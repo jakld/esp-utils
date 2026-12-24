@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -35,6 +36,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
+import com.jakob.esputils.data.DocumentInfo
 import com.jakob.esputils.data.documentInfo
 import com.jakob.esputils.device.Device
 import com.jakob.esputils.device.DeviceKind
@@ -53,6 +55,9 @@ import com.jakob.esputils.ui.stage.StageState
 import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.Type
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 object FilesFeature : Feature {
     override val route = "files"
@@ -70,9 +75,12 @@ object FilesFeature : Feature {
         val state by card.state.collectAsStateWithLifecycle()
         val transfer by card.transfer.collectAsStateWithLifecycle()
         val resolver = LocalContext.current.contentResolver
+        val scope = rememberCoroutineScope()
         val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-            val info = uri?.let { documentInfo(resolver, it) } ?: return@rememberLauncherForActivityResult
-            card.store(info.name, info.size) { resolver.openInputStream(uri) }
+            if (uri != null) scope.launch {
+                val info = withContext(Dispatchers.IO) { documentInfo(resolver, uri) } ?: DocumentInfo("file", 0)
+                card.store(info.name, info.size) { resolver.openInputStream(uri) }
+            }
         }
         if (transfer != null) ActionDome(stage, Icons.Close, stringResource(R.string.cancel), modifier, running = true, onClick = card::cancel)
         else ActionDome(stage, Icons.Plus, stringResource(R.string.files_add), modifier, enabled = state is CardState.Open) { picker.launch(arrayOf("*/*")) }

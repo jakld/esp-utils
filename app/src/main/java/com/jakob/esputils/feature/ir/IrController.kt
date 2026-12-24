@@ -115,7 +115,7 @@ class IrController(
         session.post(Wire.message("ir.hold") { put("sig", wave(selection)) })
         keepAlive?.cancel()
         keepAlive = scope.launch {
-            while (true) {
+            repeat(KEEP_ALIVES) {
                 delay(KEEP_ALIVE_MS)
                 session.post(Wire.message("ir.keep"))
             }
@@ -159,5 +159,8 @@ class IrController(
 
     private companion object {
         const val KEEP_ALIVE_MS = 200L
+
+        /** The device sends for 15 seconds at most. */
+        const val KEEP_ALIVES = 80
     }
 }

@@ -6,9 +6,12 @@ import android.provider.OpenableColumns
 
 data class DocumentInfo(val name: String, val size: Long)
 
-fun documentInfo(resolver: ContentResolver, uri: Uri): DocumentInfo? = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use {
-    if (!it.moveToFirst()) null else DocumentInfo(it.getString(0) ?: "file", if (it.isNull(1)) 0 else it.getLong(1))
-}
+/** Null if the other app does not tell. */
+fun documentInfo(resolver: ContentResolver, uri: Uri): DocumentInfo? = runCatching {
+    resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use {
+        if (!it.moveToFirst()) null else DocumentInfo(it.getString(0) ?: "file", if (it.isNull(1)) 0 else it.getLong(1))
+    }
+}.getOrNull()
 
 /** Name without its ending, and the text up to [max] bytes. Null if the other app does not hand it out. */
 fun readDocument(resolver: ContentResolver, uri: Uri, max: Int): Pair<String, String>? = runCatching {

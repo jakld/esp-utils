@@ -67,6 +67,18 @@ class RecordingTest {
     }
 
     @Test
+    fun `what was recorded survives a lost connection and the pause of the app`() = runTest {
+        val radio = listening()
+        repeat(2) { hear(code(0x5AC3)) }
+        radio.endListening()
+        transport.state.value = LinkState.SEARCHING
+        advanceTimeBy(100)
+        assertTrue(radio.recording.value is Recording.Done)
+        radio.stopListening()
+        assertEquals(Recording.Off, radio.recording.value)
+    }
+
+    @Test
     fun `gives up after a while`() = runTest {
         val radio = listening()
         advanceTimeBy(46_000)

@@ -55,6 +55,9 @@ class PanelController(
     /** A favourite with everything the device needs to send it. */
     private data class Entry(val name: String, val signal: JSONObject, val radio: Boolean)
 
+    /** The revision the device has right now. Null without a connection, [UNKNOWN] while it changes. */
+    private var onDevice: Long? = null
+
     fun start() {
         scope.launch { store.load() }
         scope.launch {
@@ -69,7 +72,11 @@ class PanelController(
             val entries = combine(favourites.filterNotNull(), remotes.remotes.filterNotNull(), radio.keys.filterNotNull()) { list, _, _ -> list.mapNotNull(::resolve).take(MAX_FAVOURITES) }
             combine(entries.distinctUntilChanged { a, b -> revision(a) == revision(b) }, session.state) { list, state -> list to (state as? DeviceState.Ready)?.info }
                 .collectLatest { (list, info) ->
-                    if (info == null || "fav" !in info.capabilities || info.favourites == revision(list)) return@collectLatest
+                    if (info == null || "fav" !in info.capabilities) {
+                        onDevice = null
+                        return@collectLatest
+                    }
+                    if ((onDevice ?: info.favourites.also { onDevice = it }) == revision(list)) return@collectLatest
                     delay(SYNC_DELAY_MS)
                     push(list)
                 }
@@ -95,10 +102,11 @@ class PanelController(
         if (entries.isEmpty()) 0 else entries.joinToString("\n") { it.name + it.signal }.hashCode().toLong() and 0x7FFFFFFF or 1
 
     private suspend fun push(entries: List<Entry>) {
+        onDevice = UNKNOWN
         if (!session.request(Wire.message("fav.clear"))) return
         // One the device does not like, such as a changing code, is left out.
         for (entry in entries) session.request(Wire.message("fav.add") { put("name", entry.name).put(if (entry.radio) "sub" else "ir", entry.signal) })
-        session.request(Wire.message("fav.save") { put("rev", revision(entries)) })
+        if (session.request(Wire.message("fav.save") { put("rev", revision(entries)) })) onDevice = revision(entries)
     }
 
     fun toggle(favourite: Favourite) {
@@ -123,6 +131,7 @@ class PanelController(
     companion object {
         const val MAX_FAVOURITES = 24
         const val MAX_TEXT = 40
+        private const val UNKNOWN = -1L
         private const val SYNC_DELAY_MS = 600L
     }
 }

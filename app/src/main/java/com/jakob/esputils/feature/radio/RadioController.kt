@@ -90,7 +90,8 @@ class RadioController(
                 _sending.value = null
                 if (state is DeviceState.Ready) _power.value = state.info.radioPower
                 else {
-                    stopListening()
+                    keepAlive?.cancel()
+                    endListening()
                     _spectrum.value = null
                 }
             }
@@ -105,6 +106,8 @@ class RadioController(
                 data.optString("src") == "button" -> SendSource.BUTTON
                 else -> SendSource.APP
             }
+            // Comes after the last measurement, also if the device ended on its own.
+            "sub.idle" -> _spectrum.value = null
             "sub.level" -> _level.value = data.optInt("rssi")
             "sub.signal" -> onSignal(data)
             "sub.spectrum" -> data.optJSONArray("rssi")?.let { levels ->
@@ -128,7 +131,7 @@ class RadioController(
         keepAlive = scope.launch {
             val reply = session.ask(Wire.message("sub.hold") { put("sig", key.signal.toJson().put("tag", key.signal.tag)) })
             reply?.error?.let { _refused.tryEmit(it) }
-            while (reply?.error == null) {
+            if (reply?.error == null) repeat(KEEP_ALIVES) {
                 delay(KEEP_ALIVE_MS)
                 session.post(Wire.message("sub.keep"))
             }
@@ -188,6 +191,11 @@ class RadioController(
         listenJob = null
     }
 
+    /** Nobody is looking or the device is gone. What was recorded is still there to be saved. */
+    fun endListening() {
+        if (_recording.value is Recording.Listening || _recording.value is Recording.Once) finish(Recording.Off)
+    }
+
     fun stopListening() {
         if (_recording.value != Recording.Off) finish(Recording.Off)
     }
@@ -206,6 +214,9 @@ class RadioController(
 
     private companion object {
         const val KEEP_ALIVE_MS = 200L
+
+        /** The device sends for four seconds at most. */
+        const val KEEP_ALIVES = 25
         const val LISTEN_MS = 45_000
         const val ROLLING_ENTRIES = 100
     }

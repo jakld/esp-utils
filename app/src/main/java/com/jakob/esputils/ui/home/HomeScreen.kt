@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectableGroup
@@ -320,7 +321,13 @@ private fun FeatureTile(device: Device, feature: Feature, state: DeviceState, on
             .semantics(mergeDescendants = true) { stateDescription = status }.padding(horizontal = 12.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(feature.icon, null, Modifier.size(24.dp), if (supported) accent else Ink.faint)
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Icon(feature.icon, null, Modifier.size(24.dp), if (supported) accent else Ink.faint)
+            // Goes over the edge of the tile's padding, so it is large enough to hit and the tile keeps its size.
+            if (active) Box(Modifier.height(24.dp).wrapContentHeight(unbounded = true)) {
+                IconButton(Icons.Power, stringResource(R.string.input_turn_off), { feature.turnOff(device) }, tint = accent, filled = true)
+            }
+        }
         Text(stringResource(feature.tile), style = Type.small, color = if (supported) Ink.text else Ink.faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
