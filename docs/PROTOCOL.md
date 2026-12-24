@@ -57,6 +57,7 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `hid.keep`, `hid.release` | | Keeps held keys down (not answered); lets everything go and stops typing |
 | `test.loopback` | `sig` | Sends on unconnected GPIO5 and answers with `{"t":"test.loopback","id":…,"raw":[…]}`, what was measured |
 | `test.receiver` | `sig` | Emulates a receiver on GPIO1 while learning |
+| `wifi.scan` | | Lists the Wi-Fi networks around, answered with `wifi.nets`. Never joins one |
 | `test.button` | `down` | Simulates the button. Only in test builds |
 
 ### Device → app
@@ -70,12 +71,13 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `ir.learn_timeout` | |
 | `hid.state` | `on`, `host` (a computer recognised the device and is awake), `caps` (its caps lock). Sent on every change |
 | `hid.typed` | `ok`: false if typing was stopped or the computer went away |
+| `wifi.nets` | `nets`: up to 40 with `ssid`, `ch`, `rssi`, `sec`, strongest first |
 
-`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`, `auth`). New features add their own message prefix and capability. The [T-Embed](#t-embed-cc1101-plus) has more.
+`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`, `auth`, `wifi`). New features add their own message prefix and capability. The [T-Embed](#t-embed-cc1101-plus) has more.
 
 ## T-Embed CC1101 Plus
 
-Everything above works the same, with a built-in IR receiver (`pin` is not needed). `caps` adds `ring`, `knob`, `screen`, `power`, `fav`, `wifi`, `mic`, `sound`, `sd`, and `sub`, `nrf`, `nfc` if the chip answers. `info` adds `power`, `screen`, `knob` (mode), `fav` (revision), `sub` and `led.fx`.
+Everything above works the same, with a built-in IR receiver (`pin` is not needed). `caps` adds `ring`, `knob`, `screen`, `power`, `fav`, `mic`, `sound`, `sd`, and `sub`, `nrf`, `nfc` if the chip answers. `info` adds `power`, `screen`, `knob` (mode), `fav` (revision), `sub` and `led.fx`.
 
 ### App → device
 
@@ -94,7 +96,6 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `sub.scan` | `on`, `from`, `to` (Hz, at most 150 MHz apart) | Measures the strength across a band until stopped |
 | `sub.set` | `power` (0–2) | Transmission power |
 | `nrf.scan` | `on` | Measures how busy 2400–2525 MHz is. Strength only, nothing is received |
-| `wifi.scan` | | Answered with `wifi.nets` |
 | `nfc.scan` | `on` | Waits for tags |
 | `nfc.write` | `ndef` (hex) | Writes to the next tag, if it is empty or holds NDEF: NTAG, Ultralight, MIFARE Classic 1K. Of Classic keys only the published ones are used (blank cards, NFC Forum) |
 | `nfc.emulate` | `on`, `ndef` (hex) | Acts as a read-only tag (type 4) |
@@ -123,7 +124,6 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `sub.level` | `rssi` while listening |
 | `sub.spectrum` | `from`, `to`, `rssi`: 96 values in dBm |
 | `nrf.spectrum` | `level`: 126 values 0–255, one per MHz |
-| `wifi.nets` | `nets`: `ssid`, `ch`, `rssi`, `sec` |
 | `nfc.tag` | `uid`, `sak`, `atqa`, `type`, `size`, `writable`, `ndef` |
 | `nfc.written` | `ok`, `code` |
 | `nfc.read` | Someone read the emulated tag |

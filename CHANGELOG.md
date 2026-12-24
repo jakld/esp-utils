@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0
+
+- AtomS3 Lite: the spectrum now opens and shows the Wi-Fi networks nearby with channel and strength. The other bands need radio chips that it does not have, they are greyed out
+
+### Update
+
+Install the new app over the old one, and flash `EspUtils-firmware-atoms3-lite-2.3.0.bin` to the AtomS3. This erases its settings and pairings, so remove “EspUtils” in the phone's Bluetooth settings and pair again. For the T-Embed nothing has changed, its firmware can stay.
+
 ## 2.2.0
 
 - Both devices show the same tiles. What a device does not have is greyed out

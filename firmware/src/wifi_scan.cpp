@@ -1,14 +1,25 @@
 #include "wifi_scan.h"
-#ifdef BOARD_T_EMBED
+
 #include <WiFi.h>
 
 #include "link.h"
+#ifdef BOARD_T_EMBED
 #include "screen.h"
+#endif
 
 namespace wifi_scan {
 namespace {
 bool running = false;
 int request = -1;
+
+void show(bool on) {
+#ifdef BOARD_T_EMBED
+  if (on) screen::setActivity(screen::Activity::kWifi);
+  else screen::clearActivity(screen::Activity::kWifi);
+#else
+  (void)on;  // No display.
+#endif
+}
 
 const char *security(wifi_auth_mode_t mode) {
   switch (mode) {
@@ -35,7 +46,7 @@ const char *start(int id) {
   }
   running = true;
   request = id;
-  screen::setActivity(screen::Activity::kWifi);
+  show(true);
   return nullptr;
 }
 
@@ -44,7 +55,7 @@ void poll() {
   const int count = WiFi.scanComplete();
   if (count == WIFI_SCAN_RUNNING) return;
   running = false;
-  screen::clearActivity(screen::Activity::kWifi);
+  show(false);
   JsonDocument doc;
   doc["t"] = "wifi.nets";
   if (request >= 0) doc["id"] = request;
@@ -61,4 +72,3 @@ void poll() {
   ble_link::send(doc);
 }
 }  // namespace wifi_scan
-#endif

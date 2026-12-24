@@ -18,6 +18,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -26,7 +28,7 @@ import androidx.navigation.compose.composable
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
 import com.jakob.esputils.device.Device
-import com.jakob.esputils.device.DeviceKind
+import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.feature.Feature
 import com.jakob.esputils.feature.radio.megahertz
 import com.jakob.esputils.ui.components.Card
@@ -43,14 +45,11 @@ import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.Type
 
-enum class SpectrumTab(val from: Int = 0, val to: Int = 0) { AIR, WIFI, BAND_433(432_000_000, 436_000_000), BAND_868(866_000_000, 870_000_000) }
-
 object SpectrumFeature : Feature {
     override val route = "spectrum"
     override val title = R.string.spectrum_title
     override val icon get() = Icons.Bars
-    override val capability = "nrf"
-    override val only = DeviceKind.T_EMBED
+    override val capability = "wifi"
 
     @Composable
     override fun status(device: Device): String = stringResource(R.string.spectrum_status)
@@ -84,12 +83,14 @@ private fun running(device: Device, tab: SpectrumTab): Boolean {
 
 private fun stop(device: Device) {
     device.spectrum.stop()
-    device.radio.stopScan()
+    if (SpectrumTab.BAND_433.isIn(device.kind)) device.radio.stopScan()
 }
 
 @Composable
 private fun SpectrumScreen(device: Device, onBack: () -> Unit) {
     val tab by device.spectrum.tab.collectAsStateWithLifecycle()
+    val state by device.session.state.collectAsStateWithLifecycle()
+    val notBuiltIn = stringResource(R.string.home_not_built_in, device.kind.shortName)
     DisposableEffect(device) { onDispose { stop(device) } }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TopBar(stringResource(R.string.spectrum_title), onBack, stringResource(R.string.back))
@@ -101,10 +102,15 @@ private fun SpectrumScreen(device: Device, onBack: () -> Unit) {
                     SpectrumTab.BAND_433 -> R.string.spectrum_433
                     SpectrumTab.BAND_868 -> R.string.spectrum_868
                 }
-                Chip(stringResource(name), tab == entry, {
-                    if (tab != entry) stop(device)
-                    device.spectrum.tab.value = entry
-                })
+                val now = state
+                val supported = entry.isIn(device.kind) && (now !is DeviceState.Ready || entry.capability in now.info.capabilities)
+                Chip(
+                    stringResource(name), tab == entry, {
+                        if (tab != entry) stop(device)
+                        device.spectrum.tab.value = entry
+                    },
+                    if (supported) Modifier else Modifier.semantics { stateDescription = notBuiltIn }, enabled = supported,
+                )
             }
         }
         Column(

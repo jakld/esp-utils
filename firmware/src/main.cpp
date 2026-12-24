@@ -13,6 +13,7 @@
 #include "led.h"
 #include "link.h"
 #include "usb_role.h"
+#include "wifi_scan.h"
 
 namespace {
 enum class Restart : uint8_t { kNone, kSerial, kInput };
@@ -82,7 +83,7 @@ void sendInfo(int id) {
   static const uint32_t boot = esp_random();  // Tells the app that the chip restarted and forgot the armed signal.
   doc["boot"] = boot;
   // Features check these, so an app update can cope with older firmware.
-  for (const char *cap : {"button", "led", "ir.tx", "ir.learn", "hid", "auth"}) doc["caps"].add(cap);
+  for (const char *cap : {"button", "led", "ir.tx", "ir.learn", "hid", "auth", "wifi"}) doc["caps"].add(cap);
   led::describe(doc["led"].to<JsonObject>());
   hid::describe(doc["hid"].to<JsonObject>());
   doc["armed"] = armed != nullptr;
@@ -176,6 +177,9 @@ void onMessage(JsonDocument &doc) {
     return hid::keepAlive();
   } else if (type == "hid.release") {
     hid::releaseAll();
+  } else if (type == "wifi.scan") {
+    error = wifi_scan::start(id);
+    if (!error) return;  // Answered with the networks.
   } else if (type == "test.loopback") {
     if (auto signal = signalFor(doc, error)) {
       // On an unconnected pin, so nothing in the room reacts.
@@ -246,6 +250,7 @@ void loop() {
   pollHeldAtStart();
 #endif
   extras::poll();
+  wifi_scan::poll();
   ir_rx::poll();
   hid::poll();
   if (hid::takeChange()) sendHidState();

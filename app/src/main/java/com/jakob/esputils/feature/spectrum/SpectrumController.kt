@@ -1,5 +1,6 @@
 package com.jakob.esputils.feature.spectrum
 
+import com.jakob.esputils.device.DeviceKind
 import com.jakob.esputils.device.DeviceMessage
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.DeviceState
@@ -12,10 +13,18 @@ import kotlinx.coroutines.launch
 
 data class WifiNet(val ssid: String, val channel: Int, val dbm: Int, val security: String)
 
+/** [capability]: what the firmware must list in `caps`. [from] and [to] in Hz. */
+enum class SpectrumTab(val capability: String, val from: Int = 0, val to: Int = 0) {
+    AIR("nrf"), WIFI("wifi"), BAND_433("sub", 432_000_000, 436_000_000), BAND_868("sub", 866_000_000, 870_000_000);
+
+    /** The AtomS3 only has the radio of its chip. The other bands need modules of the T-Embed. */
+    fun isIn(kind: DeviceKind): Boolean = kind == DeviceKind.T_EMBED || this == WIFI
+}
+
 /** Who is on the air around 2.4 GHz: how busy each of 126 channels is, and the Wi-Fi networks. Only listens. */
-class SpectrumController(private val session: DeviceSession, private val scope: CoroutineScope) {
+class SpectrumController(private val session: DeviceSession, private val kind: DeviceKind, private val scope: CoroutineScope) {
     /** What the screen shows. */
-    val tab = MutableStateFlow(SpectrumTab.AIR)
+    val tab = MutableStateFlow(SpectrumTab.entries.first { it.isIn(kind) })
 
     private val _channels = MutableStateFlow<List<Float>?>(null)
 
@@ -46,7 +55,7 @@ class SpectrumController(private val session: DeviceSession, private val scope: 
     fun scan() = session.post(Wire.message("nrf.scan"))
 
     fun stop() {
-        session.post(Wire.message("nrf.scan") { put("on", false) })
+        if (SpectrumTab.AIR.isIn(kind)) session.post(Wire.message("nrf.scan") { put("on", false) })
         _channels.value = null
     }
 

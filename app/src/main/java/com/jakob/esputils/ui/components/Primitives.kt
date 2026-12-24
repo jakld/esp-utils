@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -115,14 +116,15 @@ private fun ButtonFrame(onClick: () -> Unit, modifier: Modifier, enabled: Boolea
 }
 
 @Composable
-fun Chip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+fun Chip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
     val accent = LocalAccent.current
     val fill by animateColorAsState(if (selected) accent.copy(alpha = 0.16f) else Ink.surface, label = "chip")
     val line by animateColorAsState(if (selected) accent else Ink.line, label = "chipLine")
     val color = if (selected) accent else Ink.muted
     Row(
         modifier
-            .pressable(onClick, role = Role.Tab)
+            .alpha(if (enabled) 1f else 0.45f)
+            .pressable(onClick, enabled, Role.Tab)
             .semantics { this.selected = selected }
             .clip(CircleShape)
             .background(fill)

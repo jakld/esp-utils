@@ -18,7 +18,6 @@
 #include "storage.h"
 #include "subghz.h"
 #include "usb_role.h"
-#include "wifi_scan.h"
 
 namespace extras {
 namespace {
@@ -137,7 +136,6 @@ void poll() {
   screen::setLink(connected, ble_link::pairingOpen());
   screen::setInput(usb_role::isInput(), knobMode.c_str());
   power::poll(connected);
-  wifi_scan::poll();
   if (connected && power::takeChange()) sendState("power.state", power::describe);
 
   if (const int steps = knob::takeSteps()) {
@@ -205,7 +203,7 @@ void setArmed(const char *name, const char *from, uint32_t tag) { favourites::se
 
 void describe(JsonObject info) {
   auto caps = info["caps"];
-  for (const char *cap : {"ring", "knob", "screen", "power", "fav", "wifi", "mic", "sound", "sd"}) caps.add(cap);
+  for (const char *cap : {"ring", "knob", "screen", "power", "fav", "mic", "sound", "sd"}) caps.add(cap);
   if (nrf24::present()) caps.add("nrf");
   if (nfc::present()) caps.add("nfc");
   if (subghz::present()) {
@@ -255,9 +253,6 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
     error = subghz::configure(in);
   } else if (type == "nrf.scan") {
     error = nrf24::scan(in);
-  } else if (type == "wifi.scan") {
-    error = wifi_scan::start(id);
-    replied = !error;
   } else if (type == "nfc.scan") {
     error = nfc::scan(in);
   } else if (type == "nfc.write") {

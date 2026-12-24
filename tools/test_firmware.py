@@ -129,6 +129,18 @@ for nonce in (None, "", "00" * 31, "00" * 33, "zz" * 32, "+1" * 32, 5):
     r, _ = call("auth", nonce=nonce)
     check(f"identity rejects {str(nonce)[:6]}", r and r.get("code") == "bad_nonce", r)
 
+# Wi-Fi shares the antenna with Bluetooth: the phone has to stay connected.
+check("can look for Wi-Fi", "wifi" in info["caps"])
+for i in range(3):
+    r, _ = call("wifi.scan", 12)
+    nets = (r or {}).get("nets", [])
+    check(f"Wi-Fi networks {i}", bool(nets) and all(1 <= n["ch"] <= 14 and -110 < n["rssi"] < 0 for n in nets), r)
+d.send("wifi.scan", id=900)
+r, _ = call("wifi.scan")
+check("one search at a time", r and r.get("code") == "busy", r)
+check("answers during the search", (call("hello")[0] or {}).get("t") == "info")
+check("the first search finishes", any(m["t"] == "wifi.nets" for m in read(12, lambda m: m["t"] == "wifi.nets")))
+
 for mode in ("dip", "flash", "on"):
     r, _ = call("led.set", mode=mode, color="FF6A3D", bri=40)
     check(f"led {mode}", r and r["t"] == "ack", r)

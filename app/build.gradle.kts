@@ -21,7 +21,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // CI passes -PappVersion=<tag> and -PappVersionCode=<run number>.
         versionCode = providers.gradleProperty("appVersionCode").map(String::toInt).getOrElse(1)
-        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("2.2.0")
+        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("2.3.0")
     }
 
     signingConfigs {

@@ -32,6 +32,7 @@ No internet permission, no account. The app talks to the devices over Bluetooth,
   - **Learn:** records your own remote. The T-Embed has a receiver. The AtomS3 Lite needs one on the Grove port, for example the M5Stack Unit IR (U002).
   - **Import** of `.ir` files in the Flipper Zero format. Remotes can be shared in the same format.
 - **Light:** colour, brightness, and one of three modes: always on, off while sending, on while sending. The app takes on the colour of the LED.
+- **Wi-Fi networks** nearby, with channel and strength.
 - Protocols: NEC (also extended and 42 bit), Samsung32, RC5, RC5X, RC6, SIRC 12/15/20, Kaseikyo, RCA, Pioneer, and raw timings.
 - English and German. Android 8.0 or newer; the wave distortion needs Android 13.
 
@@ -39,7 +40,7 @@ No internet permission, no account. The app talks to the devices over Bluetooth,
 
 - **Radio:** records remotes for sockets, lights and bells at 433 and 868 MHz, saves and sends them, and imports `.sub` files in the Flipper Zero format. It only sends in 433.05–434.79 and 868.0–868.6 MHz, for four seconds at most. Changing codes, as used by cars and garages, are recognised but not sent.
 - **NFC:** reads tags, writes links, texts and Wi-Fi access to your own, and acts as a tag with them. The antenna is on the side with the memory card.
-- **Spectrum:** how busy 2.4 GHz, 433 and 868 MHz are, and the Wi-Fi networks nearby.
+- **Spectrum:** how busy 2.4 GHz, 433 and 868 MHz are.
 - **Sound:** level and pitches live, recording to the memory card, tones, WAV files, and a signal to find the device. While the microphone is on, display and ring always show it.
 - **Files:** look at the memory card, fetch files, store new ones. Only the folder `/EspUtils` is ever changed.
 - **Display and knob:** clock, battery, your own text. Up to 24 favourites can be chosen and sent with the knob, without a phone. As a keyboard, the knob is volume, scrolling or slides.
