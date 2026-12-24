@@ -27,6 +27,14 @@ import com.jakob.esputils.ui.components.Icons
 import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 
+/** For the start screen: infrared, or radio if there is nothing else. */
+@Composable
+fun SignalDome(app: AppContainer, stage: StageState, modifier: Modifier) {
+    val infrared by app.ir.selection.collectAsStateWithLifecycle()
+    val radio by app.device.radio.selection.collectAsStateWithLifecycle()
+    if (infrared == null && radio != null) RadioDome(app, stage, modifier) else IrDome(app, stage, modifier)
+}
+
 /** Sends the infrared signal chosen last. */
 @Composable
 fun IrDome(app: AppContainer, stage: StageState, modifier: Modifier) {

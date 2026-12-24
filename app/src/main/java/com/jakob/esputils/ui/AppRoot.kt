@@ -40,10 +40,10 @@ import com.jakob.esputils.ui.stage.Backdrop
 import com.jakob.esputils.ui.stage.DevicePresence
 import com.jakob.esputils.ui.stage.DeviceStage
 import com.jakob.esputils.ui.stage.DomeSpace
-import com.jakob.esputils.ui.stage.IrDome
 import com.jakob.esputils.ui.stage.LocalStage
 import com.jakob.esputils.ui.stage.Scene
 import com.jakob.esputils.ui.stage.SearchHint
+import com.jakob.esputils.ui.stage.SignalDome
 import com.jakob.esputils.ui.stage.Waves
 import com.jakob.esputils.ui.stage.rememberStageState
 import com.jakob.esputils.ui.stage.rippled
@@ -110,7 +110,7 @@ fun AppRoot(app: AppContainer) {
             SearchHint(stage, searching = reason == LinkState.SEARCHING || reason == LinkState.CONNECTING || reason == LinkState.PAIRING)
             if (connected && route != ABOUT) {
                 val place = Modifier.align(Alignment.BottomCenter)
-                if (open != null) open.Dome(app, stage, place) else IrDome(app, stage, place)
+                if (open != null) open.Dome(app, stage, place) else SignalDome(app, stage, place)
             }
         }
     }

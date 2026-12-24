@@ -346,7 +346,7 @@
     <string name="sound_volume">Lautstärke</string>
     <string name="sound_find">Gerät finden</string>
     <string name="sound_find_detail">Piept und blinkt ein paar Sekunden</string>
-    <string name="sound_scale">Tonleiter</string>
+    <string name="sound_scale">Skala</string>
     <string name="sound_files">WAV-Dateien von der Speicherkarte kannst du unter Dateien abspielen.</string>
     <string name="files_title">Dateien</string>
     <string name="files_status">Die Speicherkarte im Gerät</string>
