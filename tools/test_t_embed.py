@@ -81,6 +81,16 @@ refused("rolling code", "rolling", "sub.send", sig={**sig, "raw": rolling})
 socket = [250, 2500] + [x for _ in range(64) for x in random.choice(((250, 250), (250, 1250)))] + [250, 10000]
 power = info["sub"]["power"]
 ok("lowest power", "sub.set", power=0)
+short = [x for _ in range(52) for x in random.choice(((500, 1000), (1000, 500)))] + [500, 16000]
+refused("rolling code of 52 bits", "rolling", "sub.send", sig={**sig, "raw": short, "rep": 1})
+halves, level = [2400, 2400, 2400, 2400, 4550], 0
+for bit in random.choices((0, 1), k=56):  # Manchester: a change in the middle of every bit.
+    for part in (bit, 1 - bit):
+        if part == level: halves[-1] += 604
+        else: halves.append(604)
+        level = part
+halves += [604] * (len(halves) % 2 == 0) + [30000]
+refused("rolling code in Manchester", "rolling", "sub.send", sig={**sig, "raw": halves[:len(halves) // 2 * 2], "rep": 1})
 ok("sends", "sub.send", sig=sig)
 sent = collect("sub.sent", 2, lambda f: any(m["phase"] == "end" for m in f))
 check("frames sent", sent and sent[-1].get("n") == 2 and sent[-1]["tag"] == 7, sent)
@@ -123,8 +133,24 @@ ok("microphone", "mic.listen")
 seen = collect("mic.level", 3, lambda f: len(f) >= 12)
 check("loudness arrives", len(seen) >= 12 and len(seen[0]["bands"]) == 24, len(seen))
 print("     loudness:", [m["db"] for m in seen[:12]])
+def red(y0, y1):
+    """Is there something red on the display? Nothing else is as red as the sign of the microphone."""
+    data = base64.b64decode(call("test.screen", y=y0, rows=y1 - y0)["data"])
+    return any((v >> 11) > 24 and (v >> 5 & 63) < 26 and (v & 31) < 16 for v in (data[i] << 8 | data[i + 1] for i in range(0, len(data), 2)))
+ok("a sound meanwhile", "sound.tone", tones=[[0, 200]], vol=0)
+ok("radio meanwhile", "sub.scan", **{"from": 433050000, "to": 434790000})
+time.sleep(0.6)
+check("microphone still shown", red(10, 20))
+call("test.menu", item=0)
+time.sleep(0.2)
+check("shown above the menu", red(10, 20))
+call("test.menu", item=-1)
+ok("radio off", "sub.scan", on=False)
 ok("microphone off", "mic.listen", on=False)
 check("microphone is off", bool(collect("mic.idle", 2, lambda f: f)))
+time.sleep(0.2)
+check("sign is gone", not red(10, 20))
+for y, rows in ((0, -1), (0, 0), (2147483647, 8), (165, 10)): refused(f"rows {y} {rows}", "bad_rows", "test.screen", y=y, rows=rows)
 
 # Speaker
 volume = 25 if loud else 0
@@ -156,6 +182,14 @@ else:
         back += base64.b64decode(part["data"])
     check("reads the same back", back == data, len(back))
     ok("deletes it", "fs.del", path=path)
+    refused("no beginning", "bad_offset", "fs.put", path=path, off=5, data="AAAA")
+    check("nothing left behind", all(i["n"] != path.split("/")[-1] for i in call("fs.list", path="/EspUtils")["items"]))
+    # A chunk so long that the next one would be the same again.
+    broken = b"RIFF\x00\x00\x00\x00WAVE" + b"junk" + (0xFFFFFFF8).to_bytes(4, "little") + bytes(64)
+    ok("stores a broken sound", "fs.put", path=path + ".wav", off=0, data=base64.b64encode(broken).decode())
+    d.send("sound.play", path=path + ".wav", vol=0)
+    check("gives up playing it", any(m.get("error") for m in collect("sound.idle", 3, lambda f: f)))
+    ok("deletes that too", "fs.del", path=path + ".wav")
     refused("deleting elsewhere", "read_only", "fs.del", path="/anything")
 
 # Everything after another at once

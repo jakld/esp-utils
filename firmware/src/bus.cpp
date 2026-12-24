@@ -4,11 +4,12 @@
 
 namespace bus {
 namespace {
-SemaphoreHandle_t lock;
+SemaphoreHandle_t lock, wires;
 }
 
 void begin() {
   lock = xSemaphoreCreateRecursiveMutex();
+  wires = xSemaphoreCreateRecursiveMutex();
   // Sleeping froze these.
   gpio_deep_sleep_hold_dis();
   for (gpio_num_t pin : {board::kPower, board::kNfcReset, board::kLcdLight}) gpio_hold_dis(pin);
@@ -29,5 +30,7 @@ void begin() {
 
 Guard::Guard() { xSemaphoreTakeRecursive(lock, portMAX_DELAY); }
 Guard::~Guard() { xSemaphoreGiveRecursive(lock); }
+Wires::Wires() { xSemaphoreTakeRecursive(wires, portMAX_DELAY); }
+Wires::~Wires() { xSemaphoreGiveRecursive(wires); }
 }  // namespace bus
 #endif

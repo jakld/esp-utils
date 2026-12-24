@@ -253,8 +253,11 @@ for x, y in ((1, 0), (-300, 7), (2000, -2000), (127, -127)):
     call("hid.mouse", x=x, y=y)
     got = inp.events()
     check(f"moves {x},{y}", (moved(got, 0), moved(got, 1)) == (x, y), got)
-for i in range(100): d.send("hid.mouse", x=3, y=-2)
-got = inp.events(0.5)
+got = []
+for i in range(100):
+    d.send("hid.mouse", x=3, y=-2)
+    got += inp.events(0)  # Linux itself drops events that nobody fetches.
+got += inp.events(0.5)
 check("no movement gets lost", (moved(got, 0), moved(got, 1)) == (300, -200), (moved(got, 0), moved(got, 1)))
 call("hid.mouse", b=1)
 call("hid.keys", keys=[4])

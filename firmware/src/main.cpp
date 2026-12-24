@@ -179,8 +179,10 @@ void onMessage(JsonDocument &doc) {
       if (!ir_rx::active()) error = "not_learning";
       else ir_tx::emulateReceiver(signal->frames[0].once, board::kIrRx);
     }
+#ifdef DEV_SERIAL  // In a real build nobody may press the button from afar: it opens the pairing.
   } else if (type == "test.button") {
     onButton(doc["down"] | false);
+#endif
   } else {
     bool replied = false;
     if (!extras::handle(type.c_str(), id, doc, error, replied)) error = "unknown_type";
@@ -252,6 +254,7 @@ void loop() {
   led::poll(ble_link::pairingOpen());
   if (restart != Restart::kNone && static_cast<int32_t>(millis() - restartAt) >= 0) {
     led::flush();
+    extras::beforeRestart();
     ble_link::disconnect();
     usb_role::restartAs(restart == Restart::kInput);
   }

@@ -8,6 +8,7 @@ void begin();
 void poll();
 bool onButton(bool down, bool armed);  // True: handled, the press means something else than sending the armed signal.
 void onConnection(bool connected);
+void beforeRestart();  // Closes open files.
 void setArmed(const char *name);
 void describe(JsonObject info);  // Adds capabilities and states.
 bool handle(const char *type, int id, JsonDocument &doc, const char *&error, bool &replied);  // False: unknown message.
@@ -16,6 +17,7 @@ inline void begin() {}
 inline void poll() {}
 inline bool onButton(bool, bool) { return false; }
 inline void onConnection(bool) {}
+inline void beforeRestart() {}
 inline void setArmed(const char *) {}
 inline void describe(JsonObject) {}
 inline bool handle(const char *, int, JsonDocument &, const char *&, bool &) { return false; }

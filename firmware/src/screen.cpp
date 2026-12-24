@@ -3,6 +3,7 @@
 #include <Preferences.h>
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
+#include <atomic>
 
 #include "board.h"
 #include "bus.h"
@@ -56,8 +57,9 @@ struct View {
   String armed, knobMode = "volume", detail, text;
   std::vector<Entry> list;
   int selected = 0, direction = 0, menu = -1;
-  uint32_t selectedAt = 0, activitySince = 0;
-  Activity activity = Activity::kNone;
+  uint32_t selectedAt = 0, microphoneSince = 0;
+  Activity activity = Activity::kNone, microphone = Activity::kNone;
+  Activity shown() const { return microphone != Activity::kNone ? microphone : activity; }
   uint8_t accent[3] = {0x2B, 0xE8, 0xC8};
   uint8_t bars[160] = {};
   size_t barCount = 0;
@@ -77,6 +79,7 @@ View view;
 bool dirty = true;
 bool stopped = false;
 uint32_t wokenAt = 0;
+std::atomic<uint32_t> pushed{0};
 
 struct Change {
   bool wakes;
@@ -157,10 +160,15 @@ void write(const uint8_t *font, const String &s, int x, int y, uint32_t rgb, lgf
 }
 
 void drawBar(const View &v, const power::State &p, uint32_t accent) {
-  canvas.fillSmoothCircle(16, 15, 4, color(v.connected ? accent : v.pairing ? 0x4C8DFF : kFaint));
-  const char *status = v.connected ? (v.german ? "Verbunden" : "Connected") : v.pairing ? (v.german ? "Koppeln" : "Pairing")
-                                                                                       : (v.german ? "Nicht verbunden" : "Not connected");
-  write(kSmallFont, status, 28, 15, kDim, lgfx::middle_left, 170);
+  if (v.microphone != Activity::kNone) {
+    canvas.fillSmoothCircle(16, 15, 5, color(0xFF4D5E));
+    write(kSmallFont, v.german ? "Mikrofon an" : "Microphone on", 28, 15, 0xFF4D5E, lgfx::middle_left, 170);
+  } else {
+    canvas.fillSmoothCircle(16, 15, 4, color(v.connected ? accent : v.pairing ? 0x4C8DFF : kFaint));
+    const char *status = v.connected ? (v.german ? "Verbunden" : "Connected") : v.pairing ? (v.german ? "Koppeln" : "Pairing")
+                                                                                         : (v.german ? "Nicht verbunden" : "Not connected");
+    write(kSmallFont, status, 28, 15, kDim, lgfx::middle_left, 170);
+  }
   if (p.percent < 0) return;
   const uint32_t level = p.percent <= 15 && !p.charging ? 0xFF5C5C : p.charging || p.full ? accent : kText;
   canvas.drawRoundRect(284, 9, 24, 12, 3, color(kDim));
@@ -193,15 +201,16 @@ void drawMenu(const View &v, uint32_t accent) {
 void drawActivity(const View &v, uint32_t accent) {
   static const char *kGerman[] = {"", "Funk hört zu", "Funkspektrum", "NFC sucht", "NFC-Tag aktiv", "2,4 GHz", "WLAN-Suche", "Mikrofon an", "Aufnahme", "Ton"};
   static const char *kEnglish[] = {"", "Radio listening", "Radio spectrum", "NFC scanning", "NFC tag active", "2.4 GHz", "Wi-Fi scan", "Microphone on", "Recording", "Sound"};
-  const int i = static_cast<int>(v.activity);
-  const bool mic = v.activity == Activity::kMic || v.activity == Activity::kRecord;
+  const Activity shown = v.shown();
+  const int i = static_cast<int>(shown);
+  const bool mic = v.microphone != Activity::kNone;
   const uint32_t tone = mic ? 0xFF4D5E : accent;
   const float pulse = 0.5f + 0.5f * sinf(millis() / 260.0f);
   canvas.fillSmoothCircle(24, 48, 5, color(mix(mix(kBack, tone, 0.3f), tone, pulse)));
   write(kTitleFont, (v.german ? kGerman : kEnglish)[i], 40, 48, kText, lgfx::middle_left, 180);
-  String side = v.detail;
-  if (v.activity == Activity::kRecord) {
-    const uint32_t s = (millis() - v.activitySince) / 1000;
+  String side = mic ? "" : v.detail;
+  if (shown == Activity::kRecord) {
+    const uint32_t s = (millis() - v.microphoneSince) / 1000;
     char time[12];
     snprintf(time, sizeof(time), "%lu:%02lu", static_cast<unsigned long>(s / 60), static_cast<unsigned long>(s % 60));
     side = time;
@@ -272,7 +281,7 @@ void draw(const View &v) {
   drawBar(v, power::state(), accent);
   if (v.menu >= 0) drawMenu(v, accent);
   else if (v.pairing) drawPairing(v);
-  else if (v.activity != Activity::kNone) drawActivity(v, accent);
+  else if (v.shown() != Activity::kNone) drawActivity(v, accent);
   else if (v.input) drawInput(v, accent);
   else if (v.hasArmed || !v.list.empty()) drawChoice(v, accent);
   else drawIdle(v, accent);
@@ -291,7 +300,7 @@ void run(void *) {
       vTaskDelete(nullptr);
     }
     const uint32_t now = millis();
-    const bool moving = view.pairing || view.activity != Activity::kNone || now - view.selectedAt < 200;
+    const bool moving = view.pairing || view.shown() != Activity::kNone || now - view.selectedAt < 200;
     const bool due = dirty || moving || p.percent != percent || p.charging != charging || now / 5000 != minute;
     const View copy = due ? view : View{};
     const bool dim = !p.usb && !moving && now - wokenAt > kDimAfterMs;
@@ -305,6 +314,7 @@ void run(void *) {
       minute = now / 5000;
       bus::Guard guard;
       canvas.pushSprite(&panel, 0, 0);
+      pushed++;
     }
     setLight(light);
   }
@@ -400,21 +410,26 @@ void setAccent(uint8_t r, uint8_t g, uint8_t b) {
 }
 void setActivity(Activity activity, const char *detail) {
   Change change;
-  if (view.activity != activity) {
+  if (activity == Activity::kMic || activity == Activity::kRecord) {
     view.barCount = 0;
-    view.activitySince = millis();
+    view.microphone = activity;
+    view.microphoneSince = millis();
+    return;
   }
+  if (view.activity != activity && view.microphone == Activity::kNone) view.barCount = 0;
   view.activity = activity;
   view.detail = detail;
 }
 void clearActivity(Activity activity) {
   Change change;
-  if (view.activity != activity) return;
-  view.activity = Activity::kNone;
-  view.barCount = 0;
+  if (view.shown() == activity) view.barCount = 0;
+  if (view.microphone == activity) view.microphone = Activity::kNone;
+  if (view.activity == activity) view.activity = Activity::kNone;
 }
-void setBars(const uint8_t *values, size_t n) {
+uint32_t frames() { return pushed; }
+void setBars(Activity activity, const uint8_t *values, size_t n) {
   Change change(false);
+  if (view.shown() != activity) return;
   view.barCount = std::min(n, sizeof(view.bars));
   memcpy(view.bars, values, view.barCount);
 }
@@ -445,7 +460,7 @@ const char *apply(JsonObjectConst in) {
 }
 
 bool copyRows(int y, int rows, uint8_t *out) {
-  if (y < 0 || rows < 1 || y + rows > kHeight) return false;
+  if (rows < 1 || rows > kHeight || y < 0 || y > kHeight - rows) return false;
   xSemaphoreTake(lock, portMAX_DELAY);
   memcpy(out, static_cast<const uint8_t *>(canvas.getBuffer()) + y * kWidth * 2, rows * kWidth * 2);
   xSemaphoreGive(lock);

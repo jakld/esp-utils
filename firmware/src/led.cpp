@@ -47,7 +47,7 @@ constexpr const char *kEffectNames[] = {"solid", "breathe", "comet", "rainbow", 
 uint8_t effect = kSolid;
 float position = 0;
 bool pushed = false;
-std::atomic<bool> alert{false};
+std::atomic<bool> alert{false}, alertVisible{false};
 #endif
 
 uint8_t scale(uint8_t channel) {
@@ -194,6 +194,7 @@ void poll(bool pairing) {
       ring = ringFor(want, now, signal);
     }
     show(ring);
+    alertVisible = alert.load();
   }
   if (want != shown) {
     screen::setAccent(config.r, config.g, config.b);
@@ -268,6 +269,10 @@ void turned(int steps) {
   position = fmodf(position + steps + 1000 * board::kLedCount, board::kLedCount);
 }
 void pressed(bool down) { pushed = down; }
-void setAlert(bool on) { alert = on; }
+void setAlert(bool on) {
+  alertVisible = false;
+  alert = on;
+}
+bool alertShown() { return alertVisible; }
 #endif
 }  // namespace led

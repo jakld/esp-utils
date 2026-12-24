@@ -6,7 +6,9 @@
 #include <driver/rtc_io.h>
 #include <esp_sleep.h>
 
+#include "audio.h"
 #include "board.h"
+#include "bus.h"
 #include "link.h"
 #include "screen.h"
 
@@ -24,6 +26,7 @@ uint32_t touchedAt = 0;
 RTC_DATA_ATTR bool sleptOnUsb = false;
 
 bool readBytes(uint8_t address, uint8_t reg, uint8_t *out, size_t n) {
+  bus::Wires guard;
   Wire.beginTransmission(address);
   Wire.write(reg);
   if (Wire.endTransmission(false) != 0 || Wire.requestFrom(address, n) != n) return false;
@@ -41,6 +44,7 @@ bool readWord(uint8_t reg, int &out) {
   return true;
 }
 void update(uint8_t reg, uint8_t mask, uint8_t value) {
+  bus::Wires guard;
   const int old = readByte(kCharger, reg);
   if (old < 0 || (old & mask) == value) return;
   Wire.beginTransmission(kCharger);
@@ -168,6 +172,7 @@ const char *apply(JsonObjectConst in) {
 }
 
 void sleep() {
+  audio::shutdown();
   ble_link::disconnect();
   screen::off();
   while (digitalRead(board::kSideKey) == LOW) delay(10);  // Or it would wake up right away.

@@ -97,9 +97,10 @@ const char *setKnob(JsonObjectConst in) {
   return nullptr;
 }
 
+#ifdef DEV_SERIAL
 const char *sendPixels(int id, JsonObjectConst in) {
   const int y = in["y"] | 0, rows = in["rows"] | 8;
-  if (rows > 10) return "bad_rows";
+  if (rows < 1 || rows > 10) return "bad_rows";
   std::vector<uint8_t> pixels(rows * screen::kWidth * 2);
   if (!screen::copyRows(y, rows, pixels.data())) return "bad_rows";
   std::vector<uint8_t> text(pixels.size() * 4 / 3 + 8);
@@ -112,6 +113,7 @@ const char *sendPixels(int id, JsonObjectConst in) {
   ble_link::send(doc);
   return nullptr;
 }
+#endif
 }  // namespace
 
 void begin() {
@@ -179,21 +181,25 @@ bool onButton(bool down, bool armed) {
     if (down) pressAsInput();
     return true;
   }
+  // Let go is let go, whatever was chosen when it was pressed.
+  if (!down) favourites::press(false);
   if (armed) return false;
-  favourites::press(down);
+  if (down) favourites::press(true);
   return true;
 }
 
 void onConnection(bool now) {
   connected = now;
   if (now) return;
-  subghz::release(subghz::Source::kApp);
+  subghz::abortApp();
   subghz::stop();
   nrf24::stop();
   nfc::stop();
   audio::stopMicrophone();
   audio::stopSound();
 }
+
+void beforeRestart() { audio::shutdown(); }
 
 void setArmed(const char *name) { screen::setArmed(name); }
 
@@ -263,6 +269,7 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
     error = audio::play(type, in);
   } else if (type.startsWith("fs.")) {
     error = storage::handle(type, id, in, replied);
+#ifdef DEV_SERIAL
   } else if (type == "test.screen") {
     error = sendPixels(id, in);
     replied = !error;
@@ -270,6 +277,7 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
     favourites::turn(doc["d"] | 1);
   } else if (type == "test.menu") {
     openMenu(doc["item"] | -1);
+#endif
   } else {
     return false;
   }

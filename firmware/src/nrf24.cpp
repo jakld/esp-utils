@@ -62,7 +62,7 @@ void run(void *) {
         bars[i] = level[i];
         levels.add(bars[i]);
       }
-      screen::setBars(bars, kChannels);
+      screen::setBars(screen::Activity::kNrf, bars, kChannels);
       ble_link::send(doc);
     }
     until = 0;

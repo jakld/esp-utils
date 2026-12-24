@@ -8,6 +8,8 @@ void begin();
 const char *microphone(JsonObjectConst in);  // {on, rec}
 const char *play(const String &type, JsonObjectConst in);
 void stopMicrophone();
+bool isRecording();
+void shutdown();  // Before switching off: waits until a recording is on the card.
 void stopSound();
 }  // namespace audio
 #endif

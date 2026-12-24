@@ -42,7 +42,7 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `hid.keep`, `hid.release` | | Keeps held keys down (not answered); lets everything go and stops typing |
 | `test.loopback` | `sig` | Sends on unconnected GPIO5 and answers with `{"t":"test.loopback","id":…,"raw":[…]}`, what was measured |
 | `test.receiver` | `sig` | Emulates a receiver on GPIO1 while learning |
-| `test.button` | `down` | Simulates the button |
+| `test.button` | `down` | Simulates the button. Only in test builds |
 
 ### Device → app
 
@@ -84,7 +84,7 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `nfc.write` | `ndef` (hex) | Writes to the next tag, if it is empty or holds NDEF |
 | `nfc.emulate` | `on`, `ndef` (hex) | Acts as a read-only tag (type 4) |
 | `nfc.stop` | | Ends any of the three |
-| `mic.listen` | `on`, `rec` | Measures the level, with `rec` also records to `/EspUtils`. Display and ring show it the whole time |
+| `mic.listen` | `on`, `rec` | Measures the level, with `rec` also records to `/EspUtils`. Display and ring show it the whole time, and the microphone only opens once they do |
 | `sound.tone` | `tones` (list of `[hz, ms]`), `vol` (0–100) | |
 | `sound.play` | `path` (WAV on the card), `vol` | |
 | `sound.find` | `vol` | Beeps and flashes |
@@ -92,9 +92,9 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `fs.info` | | Answered with the size of the card |
 | `fs.list` | `path`, `from` | Answered with `items` (`n` name, `d` folder, `s` size) and `next` if there are more |
 | `fs.get` | `path`, `off` | Answered with `size`, `off` and `data` (Base64, 3072 bytes at most) |
-| `fs.put` | `path`, `off`, `data` | Writes a new file piece by piece, only in `/EspUtils`. Existing files are never overwritten |
+| `fs.put` | `path`, `off`, `data` | Writes a new file piece by piece, only in `/EspUtils`. Existing files are never overwritten, and pieces only continue the upload that began last. `busy` while recording, like `fs.del` |
 | `fs.del` | `path` | Only in `/EspUtils` |
-| `test.screen`, `test.knob`, `test.menu` | `y`, `rows` / `d` / `item` | For the hardware test |
+| `test.screen`, `test.knob`, `test.menu` | `y`, `rows` / `d` / `item` | For the hardware test, only in test builds |
 
 ### Device → app
 

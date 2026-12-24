@@ -23,6 +23,7 @@ void begin();
 bool present();
 const char *press(std::shared_ptr<const SubSignal> signal, Source source, bool hold);
 void release(Source source);
+void abortApp();  // Also what the app has already ordered.
 void keepAlive();
 const char *listen(JsonObjectConst in);
 const char *scan(JsonObjectConst in);

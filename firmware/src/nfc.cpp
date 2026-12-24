@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "board.h"
+#include "bus.h"
 #include "led.h"
 #include "link.h"
 #include "screen.h"
@@ -32,7 +33,10 @@ TaskHandle_t task = nullptr;
 bool ready(uint32_t timeoutMs) {
   const uint32_t startedAt = millis();
   do {
-    if (Wire.requestFrom(kAddress, static_cast<uint8_t>(1)) == 1 && (Wire.read() & 1)) return true;
+    {
+      bus::Wires guard;
+      if (Wire.requestFrom(kAddress, static_cast<uint8_t>(1)) == 1 && (Wire.read() & 1)) return true;
+    }
     vTaskDelay(pdMS_TO_TICKS(2));
   } while (millis() - startedAt < timeoutMs);
   return false;
@@ -40,6 +44,7 @@ bool ready(uint32_t timeoutMs) {
 
 void cancel() {
   static const uint8_t kAck[] = {0x00, 0x00, 0xFF, 0x00, 0xFF, 0x00};
+  bus::Wires guard;
   Wire.beginTransmission(kAddress);
   Wire.write(kAck, sizeof(kAck));
   Wire.endTransmission();
@@ -56,22 +61,33 @@ bool command(const Bytes &in, Bytes &out, uint32_t timeoutMs = 300) {
   }
   frame.push_back(-sum);
   frame.push_back(0);
-  Wire.beginTransmission(kAddress);
-  Wire.write(frame.data(), frame.size());
-  if (Wire.endTransmission() != 0 || !ready(30)) return false;
+  {
+    bus::Wires guard;
+    Wire.beginTransmission(kAddress);
+    Wire.write(frame.data(), frame.size());
+    if (Wire.endTransmission() != 0) return false;
+  }
+  if (!ready(30)) return false;
   static const uint8_t kAck[] = {0x00, 0x00, 0xFF, 0x00, 0xFF, 0x00};
-  if (Wire.requestFrom(kAddress, static_cast<uint8_t>(7)) != 7) return false;
-  Wire.read();
-  for (uint8_t expected : kAck)
-    if (Wire.read() != expected) return false;
+  {
+    bus::Wires guard;
+    if (Wire.requestFrom(kAddress, static_cast<uint8_t>(7)) != 7) return false;
+    Wire.read();
+    for (uint8_t expected : kAck)
+      if (Wire.read() != expected) return false;
+  }
   if (!ready(timeoutMs)) {
     cancel();
     return false;
   }
   constexpr size_t kMost = 80;  // Status, frame and at most 64 bytes of data.
-  const size_t got = Wire.requestFrom(kAddress, static_cast<uint8_t>(kMost));
+  size_t got;
   uint8_t raw[kMost];
-  for (size_t i = 0; i < got; i++) raw[i] = Wire.read();
+  {
+    bus::Wires guard;
+    got = Wire.requestFrom(kAddress, static_cast<uint8_t>(kMost));
+    for (size_t i = 0; i < got; i++) raw[i] = Wire.read();
+  }
   if (got < 9 || raw[1] || raw[2] || raw[3] != 0xFF) return false;
   const uint8_t length = raw[4];
   if (static_cast<uint8_t>(length + raw[5]) || length < 2 || 6u + length > got || raw[6] != 0xD5 || raw[7] != in[0] + 1) return false;
@@ -245,8 +261,12 @@ void runReader(bool writing, uint32_t started) {
       if (writing) {
         const char *error = "wrong_type";
         if (tag.sak == 0x00) {
-          std::lock_guard<std::mutex> guard(contentLock);
-          error = writeType2(content);
+          Bytes copy;
+          {
+            std::lock_guard<std::mutex> guard(contentLock);
+            copy = content;
+          }
+          error = writeType2(copy);
         }
         letGo();
         // Moved away too early is no reason to give up.

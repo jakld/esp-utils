@@ -13,5 +13,12 @@ class Guard {
   ~Guard();
   Guard(const Guard &) = delete;
 };
+// The same for charger, fuel gauge and NFC on the I2C bus: a request and reading its answer belong together.
+class Wires {
+ public:
+  Wires();
+  ~Wires();
+  Wires(const Wires &) = delete;
+};
 }  // namespace bus
 #endif

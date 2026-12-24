@@ -90,8 +90,10 @@ const char *add(JsonObjectConst in) {
   if (draft.size() >= kMax) return "full";
   Item item;
   if (const char *error = parse(in, item)) return error;
-  serializeJson(in, draftFile);
-  draftFile.print('\n');
+  if (serializeJson(in, draftFile) != measureJson(in) || draftFile.print('\n') != 1) {
+    draftFile.close();
+    return "storage";
+  }
   draft.push_back(std::move(item));
   return nullptr;
 }
@@ -100,9 +102,9 @@ const char *save(JsonObjectConst in) {
   if (!draftFile) return "not_started";
   JsonDocument end;
   end["rev"] = in["rev"] | 0u;
-  serializeJson(end, draftFile);
+  const bool complete = serializeJson(end, draftFile) == measureJson(end);
   draftFile.close();
-  LittleFS.remove(kFile);
+  if (!complete) return "storage";
   if (!LittleFS.rename(kDraft, kFile)) return "storage";
   items = std::move(draft);
   draft.clear();

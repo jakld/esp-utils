@@ -15,6 +15,7 @@ const char *apply(JsonObjectConst in);  // Returns an error code or nullptr.
 // The ring around the knob.
 void turned(int steps);
 void pressed(bool down);
+bool alertShown();
 void setAlert(bool on);  // Red while the microphone runs. Cannot be switched off by the settings.
 #endif
 }  // namespace led

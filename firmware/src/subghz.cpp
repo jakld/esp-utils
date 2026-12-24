@@ -67,7 +67,7 @@ std::atomic<Mode> wanted{Mode::kIdle};
 std::atomic<uint32_t> listenHz{433920000}, scanFrom{433050000}, scanTo{434790000};
 std::atomic<uint32_t> listenUntil{0};
 std::atomic<uint32_t> revision{0};  // Bumped with every new order.
-std::atomic<uint32_t> latestJob{0}, heldJob{0}, lastAlive{0};
+std::atomic<uint32_t> latestJob{0}, heldJob{0}, lastAlive{0}, abortedJob{0};
 std::atomic<uint8_t> powerLevel{2};
 Source heldBy = Source::kApp;
 QueueHandle_t jobs;
@@ -136,16 +136,21 @@ int rssi() {
 
 // Share of the time a band may be used, as a budget that fills up again: 10 % at 433 MHz, 1 % at 868 MHz.
 bool takeBudget(uint32_t hz, uint32_t ms) {
-  static float left[2] = {20000, 6000};
+  // Kept over restarts and sleep, or each of them would fill it up. After power-on this memory holds anything.
+  static RTC_NOINIT_ATTR struct { uint32_t left[2], check; } kept;
   static uint32_t at[2] = {};
   const int band = hz > 700000000;
-  const float rate = band ? 0.01f : 0.1f, most = band ? 6000 : 20000;
+  constexpr uint32_t kMost[2] = {18000, 5000}, kStart[2] = {8000, 2000};  // ms
+  constexpr float kRate[2] = {0.095f, 0.0085f};  // With what is saved up, no hour gets above its share.
+  auto sum = [] { return kept.left[0] ^ kept.left[1] << 1 ^ 0x5AB6D417; };
+  if (kept.check != sum() || kept.left[0] > kMost[0] || kept.left[1] > kMost[1]) std::copy(kStart, kStart + 2, kept.left);
   const uint32_t now = millis();
-  left[band] = std::min(most, left[band] + (now - at[band]) * rate);
+  const uint32_t have = std::min<float>(kMost[band], kept.left[band] + (now - at[band]) * kRate[band]);
   at[band] = now;
-  if (left[band] < ms) return false;
-  left[band] -= ms;
-  return true;
+  const bool enough = have >= ms;
+  kept.left[band] = enough ? have - ms : have;
+  kept.check = sum();
+  return enough;
 }
 
 std::vector<rmt_symbol_word_t> toSymbols(const std::vector<uint32_t> &timings) {
@@ -187,6 +192,9 @@ bool stillHeld(const Job &job) {
   return job.source == Source::kButton || millis() - lastAlive < kKeepAliveMs;
 }
 
+// The phone that wanted it is gone.
+bool aborted(const Job &job) { return job.source == Source::kApp && static_cast<int32_t>(abortedJob - job.number) >= 0; }
+
 void transmit(const Job &job) {
   const auto symbols = toSymbols(job.signal->timings);
   uint32_t frameMs = 0;
@@ -225,7 +233,7 @@ void transmit(const Job &job) {
   delay(2);
   const uint32_t startedAt = millis();
   int sent = 0;
-  while (sent < job.signal->repeat || stillHeld(job)) {
+  while ((sent < job.signal->repeat || stillHeld(job)) && !aborted(job)) {
     if (sent && millis() - startedAt + frameMs > kMaxSendMs) break;
     if (!takeBudget(job.signal->hz, frameMs)) break;
     rmt_transmit_config_t once{};
@@ -391,7 +399,7 @@ void runListen() {
           levelAt = millis();
           memmove(history, history + 1, sizeof(history) - 1);
           history[sizeof(history) - 1] = constrain((receiver.peak + 100) * 4, 0, 255);
-          screen::setBars(history, sizeof(history));
+          screen::setBars(screen::Activity::kSubListen, history, sizeof(history));
           JsonDocument doc;
           doc["t"] = "sub.level";
           doc["rssi"] = receiver.peak;
@@ -442,7 +450,7 @@ void runScan() {
       if (i % 8 == 7) vTaskDelay(1);
     }
     if (revision != started) break;
-    screen::setBars(bars, kSteps);
+    screen::setBars(screen::Activity::kSubScan, bars, kSteps);
     ble_link::send(doc);
     if (static_cast<int32_t>(millis() - listenUntil) >= 0) {
       wanted = Mode::kIdle;
@@ -463,7 +471,7 @@ void run(void *) {
   for (;;) {
     Job *job = nullptr;
     if (xQueueReceive(jobs, &job, pdMS_TO_TICKS(20)) == pdTRUE) {
-      transmit(*job);
+      if (!aborted(*job)) transmit(*job);
       delete job;
     } else if (wanted == Mode::kListen) {
       runListen();
@@ -483,8 +491,34 @@ void order(Mode mode, uint32_t ms) {
 }
 }  // namespace
 
+namespace {
+// Somfy and others: every timing is one or two halves of a bit, so the periods are two, three or four halves long.
+// Remotes with fixed codes have shorter codes, or a period that is always the same.
+bool looksManchester(const std::vector<uint32_t> &timings) {
+  for (size_t from = 0; from < timings.size(); from++) {
+    const uint32_t half = timings[from];
+    if (half < 200 || half > 1500) continue;
+    size_t halves = 0;
+    bool shortPeriod = false, longPeriod = false;
+    int before = 0;
+    for (size_t i = from; i < timings.size(); i++) {
+      const float n = static_cast<float>(timings[i]) / half;
+      const int now = n > 0.7f && n < 1.35f ? 1 : n > 1.55f && n < 2.5f ? 2 : 0;
+      if (!now) break;
+      halves += now;
+      shortPeriod |= before + now == 2 && before;
+      longPeriod |= before + now == 4;
+      before = now;
+    }
+    if (halves >= 96 && shortPeriod && longPeriod) return true;
+  }
+  return false;
+}
+}  // namespace
+
 bool looksRolling(const std::vector<uint32_t> &timings) {
-  // KeeLoq and relatives: 60 bits and more, each of the same length, told apart by the length of the mark.
+  if (looksManchester(timings)) return true;
+  // KeeLoq (66 bits), FLO R (52 bits) and relatives: each of the same length, told apart by the length of the mark.
   // Fixed codes of that size (self-learning sockets) vary the pause instead.
   std::vector<uint32_t> bits;
   size_t best = 0, count = 0;
@@ -503,7 +537,7 @@ bool looksRolling(const std::vector<uint32_t> &timings) {
     count++;
     if (longest > shortest * 3 / 2) best = std::max(best, count);
   }
-  return best >= 58;
+  return best >= 50;
 }
 
 void begin() {
@@ -540,6 +574,10 @@ const char *press(std::shared_ptr<const SubSignal> signal, Source source, bool h
 }
 void release(Source source) {
   if (heldBy == source) heldJob = 0;
+}
+void abortApp() {
+  release(Source::kApp);
+  abortedJob = latestJob.load();
 }
 void keepAlive() { lastAlive = millis(); }
 

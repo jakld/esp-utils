@@ -76,6 +76,12 @@ i2s_chan_handle_t openMicrophone() {
   return channel;
 }
 
+void finishHeader(File &file, WavHeader &header) {
+  header.size = 36 + header.dataSize;
+  file.seek(0);
+  file.write(reinterpret_cast<const uint8_t *>(&header), sizeof(header));
+}
+
 void listen() {
   const bool record = recording;
   File file;
@@ -90,15 +96,22 @@ void listen() {
   // First the signs, then the microphone.
   led::setAlert(true);
   screen::setActivity(record ? screen::Activity::kRecord : screen::Activity::kMic);
-  delay(60);
-  i2s_chan_handle_t channel = openMicrophone();
+  const uint32_t pictures = screen::frames(), signsAt = millis();
+  bool visible = false;
+  while (!visible && listening && millis() - signsAt < 1500) {
+    delay(10);
+    visible = led::alertShown() && screen::frames() - pictures >= 2;
+  }
+  i2s_chan_handle_t channel = visible ? openMicrophone() : nullptr;
   static int16_t samples[kBlock];
   std::vector<int16_t> pending;  // Writing the card in larger pieces.
   float offset = 0, loudest = 0;
   uint32_t reportAt = millis();
   const uint32_t startedAt = millis();
   int skip = 16;  // The microphone needs half a second to settle around its zero line.
-  bool failed = channel == nullptr || (record && !file);
+  uint32_t savedAt = startedAt;
+  bool failed = (listening && !channel) || (record && !file);
+  if (!channel) listening = false;
   while (!failed && listening && millis() - startedAt < kMaxRecordMs) {
     size_t got = 0;
     if (i2s_channel_read(channel, samples, sizeof(samples), &got, 200) != ESP_OK || got != sizeof(samples)) continue;
@@ -124,13 +137,19 @@ void listen() {
         failed = file.write(reinterpret_cast<const uint8_t *>(pending.data()), bytes) != bytes;
         header.dataSize += bytes;
         pending.clear();
+        if (millis() - savedAt > 5000) {  // A flat battery may cost the last seconds, not the recording.
+          savedAt = millis();
+          finishHeader(file, header);
+          file.seek(0, SeekEnd);
+          file.flush();
+        }
       }
     }
     if (millis() - reportAt >= 80) {
       reportAt = millis();
       uint8_t bands[kBands];
       bandsOf(samples, bands);
-      screen::setBars(bands, kBands);
+      screen::setBars(record ? screen::Activity::kRecord : screen::Activity::kMic, bands, kBands);
       JsonDocument doc;
       doc["t"] = "mic.level";
       doc["db"] = roundf(decibels(loudest) * 10) / 10;
@@ -146,9 +165,7 @@ void listen() {
   }
   if (file) {
     bus::Guard guard;
-    header.size = 36 + header.dataSize;
-    file.seek(0);
-    file.write(reinterpret_cast<const uint8_t *>(&header), sizeof(header));
+    finishHeader(file, header);
     file.close();
   }
   led::setAlert(false);
@@ -166,6 +183,7 @@ struct Sound {
   String file;  // Empty: tones.
   std::vector<std::pair<uint16_t, uint16_t>> tones;  // Hz (0: pause), ms
   int volume = 50;
+  uint32_t number = 0;
 };
 QueueHandle_t sounds;
 std::atomic<uint32_t> soundNumber{0};
@@ -233,6 +251,7 @@ bool playFile(const Sound &sound, uint32_t number) {
     if (!file || file.readBytes(id, 4) != 4 || memcmp(id, "RIFF", 4) || !file.seek(12)) return false;
     while (file.readBytes(id, 4) == 4 && file.read(reinterpret_cast<uint8_t *>(&size), 4) == 4) {
       const uint32_t start = file.position();
+      const uint32_t rest = file.size() - start;
       if (!memcmp(id, "fmt ", 4)) {
         uint8_t format[16];
         if (file.read(format, 16) != 16 || (format[0] | format[1] << 8) != 1) return false;
@@ -240,9 +259,10 @@ bool playFile(const Sound &sound, uint32_t number) {
         rate = format[4] | format[5] << 8 | format[6] << 16;
         bits = format[14];
       } else if (!memcmp(id, "data", 4)) {
-        left = size;
+        left = std::min(size, rest);
         break;
       }
+      if (size >= rest) return false;
       if (!file.seek(start + size + size % 2)) return false;
     }
   }
@@ -271,7 +291,7 @@ void runSounds(void *) {
   for (;;) {
     xQueueReceive(sounds, &next, portMAX_DELAY);
     std::unique_ptr<Sound> sound(next);
-    const uint32_t number = soundNumber;
+    const uint32_t number = sound->number;
     if (uxQueueMessagesWaiting(sounds)) continue;  // Already replaced by a newer one.
     screen::setActivity(screen::Activity::kSound, sound->file.substring(sound->file.lastIndexOf('/') + 1).c_str());
     bool ok = true;
@@ -314,6 +334,15 @@ const char *microphone(JsonObjectConst in) {
 
 void stopMicrophone() { listening = false; }
 
+bool isRecording() { return recording && (listening || micBusy); }
+
+void shutdown() {
+  stopSound();
+  stopMicrophone();
+  const uint32_t startedAt = millis();
+  while (micBusy && millis() - startedAt < 3000) delay(10);
+}
+
 const char *play(const String &type, JsonObjectConst in) {
   if (type == "sound.stop") return stopSound(), nullptr;
   auto sound = std::make_unique<Sound>();
@@ -336,7 +365,7 @@ const char *play(const String &type, JsonObjectConst in) {
     }
     if (sound->tones.empty()) return "bad_tone";
   }
-  soundNumber++;
+  sound->number = ++soundNumber;
   Sound *next = sound.release();
   if (xQueueSend(sounds, &next, 0) == pdTRUE) return nullptr;
   delete next;

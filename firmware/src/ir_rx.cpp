@@ -11,10 +11,11 @@ namespace ir_rx {
 namespace {
 constexpr size_t kMaxSymbols = 600;
 constexpr size_t kMinSymbols = 6;  // Shorter captures are ambient noise.
-constexpr uint32_t kMinMarkUs = 150;  // Sensors of phones and vacuum robots flash shorter than any remote.
 #ifdef BOARD_T_EMBED
+constexpr uint32_t kMinMarkUs = 150;  // Sensors of phones and vacuum robots flash shorter than any remote.
 constexpr uint32_t kSilenceUs = 14000;  // The open receiver sees such sensors every 15 ms, a frame must end between them.
 #else
+constexpr uint32_t kMinMarkUs = 0;
 constexpr uint32_t kSilenceUs = 20000;
 #endif
 rmt_channel_handle_t channel = nullptr;

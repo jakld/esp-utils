@@ -3,6 +3,7 @@
 #include <SD.h>
 #include <mbedtls/base64.h>
 
+#include "audio.h"
 #include "board.h"
 #include "bus.h"
 #include "link.h"
@@ -67,9 +68,12 @@ const char *handle(const String &type, int id, JsonObjectConst in, bool &replied
     const int from = in["from"] | 0;
     auto items = doc["items"].to<JsonArray>();
     int i = 0;
-    for (File file = dir.openNextFile(); file; file = dir.openNextFile(), i++) {
-      if (i < from) continue;
-      if (i == from + kPage) {
+    // Opening a file is slow in a large folder, so the ones before are only counted.
+    for (; i < from; i++)
+      if (!dir.getNextFileName().length()) break;
+    const uint32_t startedAt = millis();
+    for (File file = i < from ? File() : dir.openNextFile(); file; file = dir.openNextFile(), i++) {
+      if (i == from + kPage || (i > from && millis() - startedAt > 250)) {
         doc["next"] = i;
         break;
       }
@@ -98,8 +102,11 @@ const char *handle(const String &type, int id, JsonObjectConst in, bool &replied
     size_t length = 0;
     if (mbedtls_base64_decode(data.data(), data.size(), &length, reinterpret_cast<const uint8_t *>(text), strlen(text))) return "bad_data";
     if (!SD.exists(kHome)) SD.mkdir(kHome);
+    if (audio::isRecording()) return "busy";
+    static String upload;  // Only what this upload began may grow.
     const uint32_t offset = in["off"] | 0u;
-    if (offset == 0 && SD.exists(path)) return "exists";
+    if (offset ? path != upload || !SD.exists(path) : SD.exists(path)) return offset ? "bad_offset" : "exists";
+    upload = path;
     File file = SD.open(path, offset ? FILE_APPEND : FILE_WRITE);
     if (!file) return "write_failed";
     if (offset != file.size()) return "bad_offset";
@@ -107,6 +114,7 @@ const char *handle(const String &type, int id, JsonObjectConst in, bool &replied
     return nullptr;
   } else if (type == "fs.del") {
     if (!inHome(path)) return "read_only";
+    if (audio::isRecording()) return "busy";
     if (!SD.exists(path)) return "not_found";
     if (!SD.remove(path)) return "write_failed";
     return nullptr;
