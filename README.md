@@ -7,14 +7,19 @@ Swipe the 3D model to switch between the devices. Both can be connected at once.
 No internet permission, no account. The app talks to the devices over Bluetooth, so they can be anywhere nearby.
 
 <p>
-  <img src="docs/images/home.png" width="32%" alt="Start screen with the connected device">
-  <img src="docs/images/touchpad.png" width="32%" alt="Touchpad with a light trail">
-  <img src="docs/images/keyboard.png" width="32%" alt="Keyboard with the keys a phone does not have">
+  <img src="docs/images/home.png" width="32%" alt="The T-Embed CC1101 Plus on the start screen">
+  <img src="docs/images/home-atom.png" width="32%" alt="The AtomS3 Lite on the start screen">
+  <img src="docs/images/light.png" width="32%" alt="Light settings around the model">
 </p>
 <p>
+  <img src="docs/images/radio.png" width="32%" alt="Radio remotes">
+  <img src="docs/images/spectrum.png" width="32%" alt="How busy 2.4 GHz is">
   <img src="docs/images/remote.png" width="32%" alt="A TV remote">
+</p>
+<p>
+  <img src="docs/images/touchpad.png" width="32%" alt="Touchpad with a light trail">
+  <img src="docs/images/keyboard.png" width="32%" alt="Keyboard with the keys a phone does not have">
   <img src="docs/images/send.png" width="32%" alt="Sending a signal">
-  <img src="docs/images/light.png" width="32%" alt="LED settings">
 </p>
 
 ## Features of both
