@@ -276,13 +276,6 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
   } else if (type == "test.screen") {
     error = sendPixels(id, in);
     replied = !error;
-  } else if (type == "test.nfc") {
-    JsonDocument reply;
-    reply["t"] = "test.nfc";
-    reply["id"] = id;
-    error = nfc::raw(in, reply.as<JsonObject>());
-    replied = !error;
-    if (replied) ble_link::send(reply);
   } else if (type == "test.knob") {
     favourites::turn(doc["d"] | 1);
   } else if (type == "test.menu") {

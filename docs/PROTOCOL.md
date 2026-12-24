@@ -109,7 +109,7 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `fs.get` | `path`, `off` | Answered with `size`, `off` and `data` (Base64, 3072 bytes at most) |
 | `fs.put` | `path`, `off`, `data` | Writes a new file piece by piece, only in `/EspUtils`. Existing files are never overwritten, and pieces only continue the upload that began last. `busy` while recording, like `fs.del` |
 | `fs.del` | `path` | Only in `/EspUtils` |
-| `test.screen`, `test.knob`, `test.menu`, `test.nfc` | `y`, `rows` / `d` / `item` / `ndef` (a command for the chip) | For the hardware test, only in test builds |
+| `test.screen`, `test.knob`, `test.menu` | `y`, `rows` / `d` / `item` | For the hardware test, only in test builds |
 
 ### Device → app
 

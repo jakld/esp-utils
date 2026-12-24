@@ -297,14 +297,14 @@
     <string name="nfc_title">NFC</string>
     <string name="nfc_status">Read and write tags</string>
     <string name="nfc_scan">Read tag</string>
-    <string name="nfc_intro">Reads tags, writes on your own, and can pretend to be one. The antenna sits behind the display.</string>
+    <string name="nfc_intro">Reads tags, writes on your own, and can pretend to be one. The antenna sits on the side with the memory card.</string>
     <string name="nfc_waiting">Hold a tag to it</string>
-    <string name="nfc_waiting_detail">Flat against the T-Embed, and still until something shows up here.</string>
+    <string name="nfc_waiting_detail">Flat against the side with the memory card, and still until something shows up here.</string>
     <string name="nfc_write_now">Hold your tag to it</string>
     <string name="nfc_written">Written</string>
     <string name="nfc_written_detail">Hold a phone to it to try it. Many phones do not understand MIFARE Classic.</string>
     <string name="nfc_showing">Active as a tag</string>
-    <string name="nfc_showing_detail">Hold a phone to the T-Embed. It behaves like a tag with your content.</string>
+    <string name="nfc_showing_detail">Hold a phone to the side with the memory card. The T-Embed behaves like a tag with your content.</string>
     <string name="nfc_type2">NFC tag</string>
     <string name="nfc_type4">Smart card</string>
     <string name="nfc_classic">MIFARE Classic</string>

@@ -25,7 +25,8 @@ void begin() {
   delay(10);
   SPI.begin(board::kSck, board::kMiso, board::kMosi, -1);
   Wire.setBufferSize(300);  // Frames of the NFC chip are longer than the default.
-  Wire.begin(board::kSda, board::kScl, 100000);
+  // All three chips on it can do this. A phone that reads the emulated tag does not wait for a slow bus.
+  Wire.begin(board::kSda, board::kScl, 400000);
 }
 
 Guard::Guard() { xSemaphoreTakeRecursive(lock, portMAX_DELAY); }

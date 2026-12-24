@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0
+
+- Both devices show the same tiles. What a device does not have is greyed out
+- T-Embed: the knob now switches between the signal from the app and the favourites. Before, the signal from the app hid the favourites. The display also says which remote a button is from
+- NFC:
+  - Writes to MIFARE Classic 1K cards that are blank or hold links and texts. Many phones cannot read this kind of card
+  - Prepares blank NTAG and Ultralight tags for content
+  - Says why a tag could not be written, and shows tags that are protected by a password as such
+  - The app now says where the antenna is: on the side with the memory card
+
+### Update
+
+Install the new app over the old one, and flash `EspUtils-firmware-t-embed-cc1101-2.2.0.bin` to the T-Embed. This erases its settings and pairings, so remove “EspUtils” in the phone's Bluetooth settings and pair again. For the AtomS3 nothing has changed, its firmware can stay.
+
 ## 2.1.0
 
 A second device: the LilyGO T-Embed CC1101 Plus. Swipe the model on the start screen to switch between the two, both can be connected at once.

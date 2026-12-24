@@ -296,14 +296,14 @@
     <string name="nfc_title">NFC</string>
     <string name="nfc_status">Tags lesen und beschreiben</string>
     <string name="nfc_scan">Tag lesen</string>
-    <string name="nfc_intro">Liest Tags, beschreibt deine eigenen und kann selbst einer sein. Die Antenne sitzt hinter dem Display.</string>
+    <string name="nfc_intro">Liest Tags, beschreibt deine eigenen und kann selbst einer sein. Die Antenne sitzt an der Seite mit der Speicherkarte.</string>
     <string name="nfc_waiting">Halte einen Tag dran</string>
-    <string name="nfc_waiting_detail">Flach an den T-Embed und ruhig, bis hier etwas erscheint.</string>
+    <string name="nfc_waiting_detail">Flach an die Seite mit der Speicherkarte, und ruhig, bis hier etwas erscheint.</string>
     <string name="nfc_write_now">Halte deinen Tag dran</string>
     <string name="nfc_written">Geschrieben</string>
     <string name="nfc_written_detail">Halte ein Handy dran, um ihn auszuprobieren. MIFARE Classic verstehen viele Handys nicht.</string>
     <string name="nfc_showing">Als Tag aktiv</string>
-    <string name="nfc_showing_detail">Halte ein Handy an den T-Embed. Er verhält sich wie ein Tag mit deinem Inhalt.</string>
+    <string name="nfc_showing_detail">Halte ein Handy an die Seite mit der Speicherkarte. Der T-Embed verhält sich wie ein Tag mit deinem Inhalt.</string>
     <string name="nfc_type2">NFC-Tag</string>
     <string name="nfc_type4">Chipkarte</string>
     <string name="nfc_classic">MIFARE Classic</string>

@@ -38,7 +38,7 @@ No internet permission, no account. The app talks to the devices over Bluetooth,
 ## More on the T-Embed
 
 - **Radio:** records remotes for sockets, lights and bells at 433 and 868 MHz, saves and sends them, and imports `.sub` files in the Flipper Zero format. It only sends in 433.05–434.79 and 868.0–868.6 MHz, for four seconds at most. Changing codes, as used by cars and garages, are recognised but not sent.
-- **NFC:** reads tags, writes links, texts and Wi-Fi access to your own, and acts as a tag with them.
+- **NFC:** reads tags, writes links, texts and Wi-Fi access to your own, and acts as a tag with them. The antenna is on the side with the memory card.
 - **Spectrum:** how busy 2.4 GHz, 433 and 868 MHz are, and the Wi-Fi networks nearby.
 - **Sound:** level and pitches live, recording to the memory card, tones, WAV files, and a signal to find the device. While the microphone is on, display and ring always show it.
 - **Files:** look at the memory card, fetch files, store new ones. Only the folder `/EspUtils` is ever changed.
