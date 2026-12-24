@@ -42,7 +42,7 @@ import com.jakob.esputils.device.LedMode
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.LocalMotion
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.async
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.pow
@@ -186,9 +186,12 @@ private fun rememberRenderer(): DeviceRenderer? {
         }
     } ?: return null
     LaunchedEffect(renderer) {
-        val room = withContext(Dispatchers.IO) { ModelAssets.read(context.assets, "models/room.light") }
-        renderer.setRoom(room)
-        for (kind in DeviceKind.entries) renderer.add(withContext(Dispatchers.IO) { ModelAssets.load(context.assets, kind) }, context.assets)
+        renderer.view.alpha = 0f
+        val room = async(Dispatchers.IO) { ModelAssets.read(context.assets, "models/room.light") }
+        val models = DeviceKind.entries.map { kind -> async(Dispatchers.IO) { ModelAssets.load(context.assets, kind) } }
+        renderer.setRoom(room.await())
+        models.forEach { renderer.add(it.await(), context.assets) }
+        renderer.view.animate().alpha(1f).setDuration(300)
     }
     DisposableEffect(renderer) { onDispose { renderer.destroy() } }
     return renderer

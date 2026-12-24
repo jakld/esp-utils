@@ -108,7 +108,7 @@ fun AppRoot(app: AppContainer) {
             )
             Waves(stage)
             SearchHint(stage, searching = reason == LinkState.SEARCHING || reason == LinkState.CONNECTING || reason == LinkState.PAIRING)
-            if (connected) {
+            if (connected && route != ABOUT) {
                 val place = Modifier.align(Alignment.BottomCenter)
                 if (open != null) open.Dome(app, stage, place) else IrDome(app, stage, place)
             }
