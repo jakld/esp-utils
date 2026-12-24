@@ -23,6 +23,7 @@
     <string name="home_ready">Verbunden</string>
     <string name="home_ready_detail">%1$s, Firmware %2$s</string>
     <string name="home_unsupported">Braucht neuere Firmware</string>
+    <string name="home_not_built_in">Hat der %1$s nicht</string>
 
     <string name="dome_send">%1$s senden, %2$s</string>
     <string name="dome_empty">Signal auswählen</string>
@@ -261,7 +262,9 @@
     <string name="problem_lost">Der Tag war zu früh weg. Halte ihn ruhig, bis es fertig ist.</string>
     <string name="problem_too_long">Das ist zu lang für diesen Tag.</string>
     <string name="problem_write">Das Schreiben hat nicht geklappt.</string>
-    <string name="problem_ndef">Dieser Tag ist nicht für Links und Texte gemacht.</string>
+    <string name="problem_ndef">Diese Art Tag kann EspUtils nicht beschreiben. NTAG, Ultralight und MIFARE Classic 1K gehen.</string>
+    <string name="problem_not_empty">Auf dieser Karte ist schon etwas anderes. EspUtils beschreibt nur leere Karten und solche mit Links und Texten.</string>
+    <string name="problem_protected">Dieser Tag ist gegen Beschreiben geschützt.</string>
     <string name="problem_play">Diese Datei lässt sich nicht abspielen. WAV-Dateien mit 16 Bit gehen.</string>
     <string name="problem_phone">Das Handy konnte diese Datei nicht lesen oder schreiben.</string>
     <string name="problem_other">Das hat nicht geklappt. Versuch es nochmal.</string>
@@ -298,7 +301,7 @@
     <string name="nfc_waiting_detail">Flach an den T-Embed und ruhig, bis hier etwas erscheint.</string>
     <string name="nfc_write_now">Halte deinen Tag dran</string>
     <string name="nfc_written">Geschrieben</string>
-    <string name="nfc_written_detail">Jedes Handy mit NFC versteht den Tag jetzt.</string>
+    <string name="nfc_written_detail">Halte ein Handy dran, um ihn auszuprobieren. MIFARE Classic verstehen viele Handys nicht.</string>
     <string name="nfc_showing">Als Tag aktiv</string>
     <string name="nfc_showing_detail">Halte ein Handy an den T-Embed. Er verhält sich wie ein Tag mit deinem Inhalt.</string>
     <string name="nfc_type2">NFC-Tag</string>
@@ -308,7 +311,8 @@
     <string name="nfc_uid">Nummer %1$s</string>
     <string name="nfc_size">%1$d Byte, beschreibbar</string>
     <string name="nfc_size_locked">%1$d Byte, schreibgeschützt</string>
-    <string name="nfc_classic_detail">Der Inhalt ist mit Schlüsseln gesichert. EspUtils versucht nicht, sie zu öffnen.</string>
+    <string name="nfc_classic_detail">Der Inhalt ist mit eigenen Schlüsseln gesichert. EspUtils versucht nicht, sie zu öffnen.</string>
+    <string name="nfc_classic_open">Viele Handys können diese Kartenart nicht lesen. NTAG-Tags versteht jedes.</string>
     <string name="nfc_empty">Noch nichts drauf.</string>
     <string name="nfc_link">Link</string>
     <string name="nfc_text">Text</string>

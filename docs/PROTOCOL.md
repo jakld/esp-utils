@@ -82,12 +82,12 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `t` | Fields | Meaning |
 | --- | --- | --- |
 | `led.set` | also `fx` (`solid`, `breathe`, `comet`, `rainbow`, `knob`) | Effect of the ring |
-| `ir.arm` | also `name` | Shown on the display |
+| `ir.arm` | also `name`, `from` (the remote) | The first thing the knob offers, before the favourites. A press of the knob sends what is chosen. Arming the same signal again does not change what is chosen |
 | `screen.set` | `bri` (1–16), `text` (up to 120 bytes), `lang` (`de`, `en`), `time` (local time in seconds since 1970), all optional | Display |
 | `power.set` | `sleep` (0–240 minutes, 0 = never) | Switches off after that long without use, only on battery |
 | `power.off` | | Switches off, the side key wakes it |
 | `knob.set` | `mode` (`volume`, `scroll`, `slides`) | What the knob does while the device is a keyboard |
-| `fav.clear`, `fav.add`, `fav.save` | `fav.add`: `name` and `ir` or `sub` (a signal). `fav.save`: `rev` | Replaces the favourites that the knob chooses and sends, at most 24. Stored with `fav.save`; the revision comes back in `info` |
+| `fav.clear`, `fav.add`, `fav.save` | `fav.add`: `name`, `from` (the remote, optional) and `ir` or `sub` (a signal), names at most 60 bytes. `fav.save`: `rev` | Replaces the favourites that the knob chooses and sends, at most 24. Stored with `fav.save`; the revision comes back in `info` |
 | `sub.send`, `sub.hold` | `sig` | Sends by radio, once or until `sub.release` or 700 ms without `sub.keep`. Never longer than 4 s |
 | `sub.keep`, `sub.release` | | Like `ir.keep` and `ir.release` |
 | `sub.listen` | `on`, `hz`, `timeout` (500–300000 ms) | Listens for remotes (OOK) on one frequency |
@@ -96,7 +96,7 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `nrf.scan` | `on` | Measures how busy 2400–2525 MHz is. Strength only, nothing is received |
 | `wifi.scan` | | Answered with `wifi.nets` |
 | `nfc.scan` | `on` | Waits for tags |
-| `nfc.write` | `ndef` (hex) | Writes to the next tag, if it is empty or holds NDEF |
+| `nfc.write` | `ndef` (hex) | Writes to the next tag, if it is empty or holds NDEF: NTAG, Ultralight, MIFARE Classic 1K. Of Classic keys only the published ones are used (blank cards, NFC Forum) |
 | `nfc.emulate` | `on`, `ndef` (hex) | Acts as a read-only tag (type 4) |
 | `nfc.stop` | | Ends any of the three |
 | `mic.listen` | `on`, `rec` | Measures the level, with `rec` also records to `/EspUtils`. Display and ring show it the whole time, and the microphone only opens once they do |
@@ -109,7 +109,7 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 | `fs.get` | `path`, `off` | Answered with `size`, `off` and `data` (Base64, 3072 bytes at most) |
 | `fs.put` | `path`, `off`, `data` | Writes a new file piece by piece, only in `/EspUtils`. Existing files are never overwritten, and pieces only continue the upload that began last. `busy` while recording, like `fs.del` |
 | `fs.del` | `path` | Only in `/EspUtils` |
-| `test.screen`, `test.knob`, `test.menu` | `y`, `rows` / `d` / `item` | For the hardware test, only in test builds |
+| `test.screen`, `test.knob`, `test.menu`, `test.nfc` | `y`, `rows` / `d` / `item` / `ndef` (a command for the chip) | For the hardware test, only in test builds |
 
 ### Device → app
 
@@ -134,7 +134,7 @@ Everything above works the same, with a built-in IR receiver (`pin` is not neede
 
 A radio signal is `{"hz": 433920000, "raw": [350, 1050, …], "rep": 5, "tag": 1}`: 8–1200 entries, on and off alternating, at least 40 µs each, 1–20 repeats, at most 1 s per repeat. The firmware only sends in 433.05–434.79 MHz and 868.0–868.6 MHz and answers `band` otherwise. It also keeps the share of time that is allowed there, and refuses changing codes with `rolling`.
 
-Codes: `busy` (the module or the shared bus is in use), `no_chip`, `no_card`, `band`, `full`, `storage`, `exists`, `read_only`, `protected`, `lost` (tag gone), `not_ndef`, `too_long`, `not_written`, `not_found`, `failed`, and `bad_…` for wrong fields.
+Codes: `busy` (the module or the shared bus is in use), `no_chip`, `no_card`, `band`, `full`, `storage`, `exists`, `read_only`, `protected`, `lost` (tag gone), `not_ndef`, `not_empty` (a card with something else on it), `wrong_type`, `too_long`, `not_written`, `not_found`, `failed`, and `bad_…` for wrong fields.
 
 ## Signal
 

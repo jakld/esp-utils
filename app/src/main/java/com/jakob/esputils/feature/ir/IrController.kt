@@ -95,7 +95,7 @@ class IrController(
     }
 
     private fun arm(selection: Selection?) {
-        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", wave(selection)).put("name", selection.button) })
+        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", wave(selection)).put("name", selection.button).put("from", Wire.label(selection.source)) })
     }
 
     private fun wave(selection: Selection) = Wire.wave(selection.code.toWave(), selection.tag)

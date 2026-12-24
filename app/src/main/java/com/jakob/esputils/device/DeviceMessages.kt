@@ -76,6 +76,20 @@ sealed interface DeviceMessage {
 
 object Wire {
     const val PROTOCOL = 2
+    private const val MAX_LABEL = 60
+
+    /** A name for the display of the device, which takes this many bytes. Only whole characters. */
+    fun label(name: String): String {
+        var end = 0
+        var bytes = 0
+        while (end < name.length) {
+            val code = name.codePointAt(end)
+            bytes += if (code < 0x80) 1 else if (code < 0x800) 2 else if (code < 0x10000) 3 else 4
+            if (bytes > MAX_LABEL) break
+            end += Character.charCount(code)
+        }
+        return name.substring(0, end)
+    }
 
     /** Null for anything that is not a known message, such as boot output of the chip. */
     fun parse(line: String): DeviceMessage? {

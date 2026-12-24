@@ -41,8 +41,10 @@ interface Feature {
     /** What the firmware must list in `caps`; without it the feature is shown as unavailable. */
     val capability: String
 
-    /** Set for a module that only this device has. */
+    /** Set for a module that only this device has. The others show it as well, but cannot open it. */
     val only: DeviceKind? get() = null
+
+    fun isIn(kind: DeviceKind): Boolean = only == null || only == kind
 
     /** Shown at the top of the start screen instead of as a tile. */
     val inHeadline: Boolean get() = false
@@ -70,5 +72,3 @@ interface Feature {
 val features: List<Feature> = listOf(
     IrFeature, RadioFeature, NfcFeature, LedFeature, InputFeature, SpectrumFeature, SoundFeature, FilesFeature, PanelFeature, BatteryFeature,
 )
-
-fun featuresOf(kind: DeviceKind): List<Feature> = features.filter { it.only == null || it.only == kind }

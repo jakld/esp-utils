@@ -8,7 +8,7 @@
 // The display. Setters are safe from any task and only leave a note, a task of its own draws.
 namespace screen {
 struct Entry {
-  String name;
+  String name, from;  // The button and its remote.
   char kind;  // 'i' infrared, 's' radio.
 };
 // What the device is busy with. Shown instead of the normal page. The microphone has the first place:
@@ -19,9 +19,9 @@ void begin();
 void off();
 void setLink(bool connected, bool pairing);
 void setInput(bool on, const char *knobMode);
-void setFavourites(std::vector<Entry> list);
+void setChoices(std::vector<Entry> list, int selected);
 void select(int index, int direction);
-void setArmed(const char *name);  // nullptr: nothing armed.
+void touchChoice();  // Shows it for a moment, even if something else is going on.
 void setSending(bool sending);
 void setMenu(int index);  // -1: closed.
 void setAccent(uint8_t r, uint8_t g, uint8_t b);

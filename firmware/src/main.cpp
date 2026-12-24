@@ -133,7 +133,7 @@ void onMessage(JsonDocument &doc) {
     // A refused signal also disarms: the button must never send something other than what the app shows.
     armed = doc["sig"].isNull() ? nullptr : signalFor(doc, error);
     if (!armed && !error) error = "bad_signal";
-    extras::setArmed(armed ? doc["name"] | "" : nullptr);
+    extras::setArmed(armed ? doc["name"] | "" : nullptr, doc["from"] | "", armed ? armed->tag : 0);
   } else if (type == "ir.disarm") {
     ir_tx::releaseAll();
     armed = nullptr;

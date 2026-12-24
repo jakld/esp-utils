@@ -17,6 +17,7 @@ namespace screen {
 namespace {
 constexpr int kLightSteps = 16;
 constexpr uint32_t kFrameMs = 33;
+constexpr uint32_t kChoiceMs = 2500;
 constexpr uint32_t kDimAfterMs = 30000;  // On battery.
 
 class Panel : public lgfx::LGFX_Device {
@@ -53,11 +54,12 @@ class Panel : public lgfx::LGFX_Device {
 };
 
 struct View {
-  bool connected = false, pairing = false, input = false, sending = false, hasArmed = false;
-  String armed, knobMode = "volume", detail, text;
+  bool connected = false, pairing = false, input = false, sending = false;
+  String knobMode = "volume", detail, text;
   std::vector<Entry> list;
   int selected = 0, direction = 0, menu = -1;
-  uint32_t selectedAt = 0, microphoneSince = 0;
+  uint32_t selectedAt = 0, touchedAt = 0, microphoneSince = 0;
+  bool choosing() const { return touchedAt && !list.empty() && millis() - touchedAt < kChoiceMs; }
   Activity activity = Activity::kNone, microphone = Activity::kNone;
   Activity shown() const { return microphone != Activity::kNone ? microphone : activity; }
   uint8_t accent[3] = {0x2B, 0xE8, 0xC8};
@@ -233,22 +235,23 @@ void drawActivity(const View &v, uint32_t accent) {
 }
 
 void drawChoice(const View &v, uint32_t accent) {
-  const String name = v.hasArmed ? v.armed : v.list[v.selected].name;
-  const char kind = v.hasArmed ? 'i' : v.list[v.selected].kind;
+  const int n = v.list.size();
+  const Entry &entry = v.list[v.selected];
+  const String &name = entry.name;
   // The new name slides in from where the knob came.
   const float age = (millis() - v.selectedAt) / 160.0f;
   const int shift = age < 1 ? v.direction * 26 * (1 - age) * (1 - age) : 0;
-  if (!v.hasArmed) {
-    const int n = v.list.size();
-    if (n > 1) {
-      write(kSmallFont, v.list[(v.selected + n - 1) % n].name, 160, 45 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
-      write(kSmallFont, v.list[(v.selected + 1) % n].name, 160, 154 + shift / 2, kFaint + 0x202428, lgfx::middle_center, 240);
-    }
+  if (n > 1) {
+    write(kSmallFont, v.list[(v.selected + n - 1) % n].name, 160, 45 + shift / 2, kDim, lgfx::middle_center, 240);
+    write(kSmallFont, v.list[(v.selected + 1) % n].name, 160, 154 + shift / 2, kDim, lgfx::middle_center, 240);
   }
   if (v.sending) canvas.fillSmoothRoundRect(8, 60, 304, 76, 18, color(mix(kBack, accent, 0.35f)));
   const uint32_t text = v.sending ? 0xFFFFFF : kText;
   write(fitsHuge(name, 280) ? kHugeFont : kTitleFont, name, 160, 88 + shift, text);
-  write(kSmallFont, kind == 's' ? (v.german ? "Funk" : "Radio") : (v.german ? "Infrarot" : "Infrared"), 160, 122, accent);
+  // Many remotes have a button of the same name.
+  const char *kind = entry.kind == 's' ? (v.german ? "Funk" : "Radio") : (v.german ? "Infrarot" : "Infrared");
+  write(kSmallFont, entry.from.length() ? entry.from : String(kind), 160, 122, accent, lgfx::middle_center, n > 1 ? 200 : 290);
+  if (n > 1) write(kSmallFont, String(v.selected + 1) + "/" + n, 308, 122, kDim, lgfx::middle_right);
 }
 
 void drawInput(const View &v, uint32_t accent) {
@@ -281,9 +284,9 @@ void draw(const View &v) {
   drawBar(v, power::state(), accent);
   if (v.menu >= 0) drawMenu(v, accent);
   else if (v.pairing) drawPairing(v);
-  else if (v.shown() != Activity::kNone) drawActivity(v, accent);
+  else if (v.shown() != Activity::kNone && !v.choosing()) drawActivity(v, accent);
   else if (v.input) drawInput(v, accent);
-  else if (v.hasArmed || !v.list.empty()) drawChoice(v, accent);
+  else if (!v.list.empty()) drawChoice(v, accent);
   else drawIdle(v, accent);
 }
 
@@ -375,21 +378,20 @@ void setInput(bool on, const char *knobMode) {
   view.input = on;
   view.knobMode = knobMode;
 }
-void setFavourites(std::vector<Entry> list) {
+void setChoices(std::vector<Entry> list, int selected) {
   Change change;
   view.list = std::move(list);
-  view.selected = 0;
+  view.selected = selected;
+}
+void touchChoice() {
+  Change change;
+  view.touchedAt = millis();
 }
 void select(int index, int direction) {
   Change change;
   if (index < static_cast<int>(view.list.size())) view.selected = index;
   view.direction = direction;
-  view.selectedAt = millis();
-}
-void setArmed(const char *name) {
-  Change change;
-  view.hasArmed = name != nullptr;
-  view.armed = name ? name : "";
+  view.selectedAt = view.touchedAt = millis();
 }
 void setSending(bool sending) {
   if (sending == view.sending) return;

@@ -76,11 +76,13 @@ fun problemText(code: String): Int = when (code) {
     "band" -> R.string.problem_band
     "full", "storage" -> R.string.problem_full
     "exists" -> R.string.problem_exists
-    "read_only", "protected" -> R.string.problem_read_only
+    "read_only" -> R.string.problem_read_only
     "lost" -> R.string.problem_lost
     "too_long" -> R.string.problem_too_long
     "write_failed", "not_written" -> R.string.problem_write
-    "not_ndef" -> R.string.problem_ndef
+    "not_ndef", "wrong_type" -> R.string.problem_ndef
+    "not_empty" -> R.string.problem_not_empty
+    "protected" -> R.string.problem_protected
     "not_playable" -> R.string.problem_play
     "phone" -> R.string.problem_phone
     else -> R.string.problem_other

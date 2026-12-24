@@ -24,6 +24,7 @@
     <string name="home_ready">Connected</string>
     <string name="home_ready_detail">%1$s, firmware %2$s</string>
     <string name="home_unsupported">Needs newer firmware</string>
+    <string name="home_not_built_in">Not built into the %1$s</string>
 
     <string name="dome_send">Send %1$s, %2$s</string>
     <string name="dome_empty">Choose a signal</string>
@@ -262,7 +263,9 @@
     <string name="problem_lost">The tag was gone too soon. Hold it still until it is done.</string>
     <string name="problem_too_long">That is too long for this tag.</string>
     <string name="problem_write">Writing did not work.</string>
-    <string name="problem_ndef">This tag is not made for links and texts.</string>
+    <string name="problem_ndef">EspUtils cannot write to this kind of tag. NTAG, Ultralight and MIFARE Classic 1K work.</string>
+    <string name="problem_not_empty">There already is something else on this card. EspUtils only writes to blank cards and to those with links and texts.</string>
+    <string name="problem_protected">This tag is protected against writing.</string>
     <string name="problem_play">This file cannot be played. WAV files with 16 bit work.</string>
     <string name="problem_phone">The phone could not read or write this file.</string>
     <string name="problem_other">That did not work. Try again.</string>
@@ -299,7 +302,7 @@
     <string name="nfc_waiting_detail">Flat against the T-Embed, and still until something shows up here.</string>
     <string name="nfc_write_now">Hold your tag to it</string>
     <string name="nfc_written">Written</string>
-    <string name="nfc_written_detail">Every phone with NFC understands the tag now.</string>
+    <string name="nfc_written_detail">Hold a phone to it to try it. Many phones do not understand MIFARE Classic.</string>
     <string name="nfc_showing">Active as a tag</string>
     <string name="nfc_showing_detail">Hold a phone to the T-Embed. It behaves like a tag with your content.</string>
     <string name="nfc_type2">NFC tag</string>
@@ -309,7 +312,8 @@
     <string name="nfc_uid">Number %1$s</string>
     <string name="nfc_size">%1$d bytes, can be written</string>
     <string name="nfc_size_locked">%1$d bytes, write-protected</string>
-    <string name="nfc_classic_detail">Its content is locked with keys. EspUtils does not try to open them.</string>
+    <string name="nfc_classic_detail">Its content is locked with keys of its own. EspUtils does not try to open them.</string>
+    <string name="nfc_classic_open">Many phones cannot read this kind of card. Every one understands NTAG tags.</string>
     <string name="nfc_empty">Nothing on it yet.</string>
     <string name="nfc_link">Link</string>
     <string name="nfc_text">Text</string>

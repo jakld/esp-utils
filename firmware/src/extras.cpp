@@ -183,7 +183,7 @@ bool onButton(bool down, bool armed) {
   }
   // Let go is let go, whatever was chosen when it was pressed.
   if (!down) favourites::press(false);
-  if (armed) return false;
+  if (armed && (!down || favourites::onApp())) return false;
   if (down) favourites::press(true);
   return true;
 }
@@ -201,7 +201,7 @@ void onConnection(bool now) {
 
 void beforeRestart() { audio::shutdown(); }
 
-void setArmed(const char *name) { screen::setArmed(name); }
+void setArmed(const char *name, const char *from, uint32_t tag) { favourites::setApp(name, from, tag); }
 
 void describe(JsonObject info) {
   auto caps = info["caps"];
@@ -216,6 +216,9 @@ void describe(JsonObject info) {
   screen::describe(info["screen"].to<JsonObject>());
   info["knob"] = knobMode;
   info["fav"] = favourites::revision();
+#ifdef DEV_SERIAL
+  favourites::describe(info["choice"].to<JsonObject>());
+#endif
 }
 
 bool handle(const char *name, int id, JsonDocument &doc, const char *&error, bool &replied) {
@@ -273,6 +276,13 @@ bool handle(const char *name, int id, JsonDocument &doc, const char *&error, boo
   } else if (type == "test.screen") {
     error = sendPixels(id, in);
     replied = !error;
+  } else if (type == "test.nfc") {
+    JsonDocument reply;
+    reply["t"] = "test.nfc";
+    reply["id"] = id;
+    error = nfc::raw(in, reply.as<JsonObject>());
+    replied = !error;
+    if (replied) ble_link::send(reply);
   } else if (type == "test.knob") {
     favourites::turn(doc["d"] | 1);
   } else if (type == "test.menu") {

@@ -53,7 +53,7 @@ class PanelController(
     val knob: StateFlow<KnobMode> = _knob.asStateFlow()
 
     /** A favourite with everything the device needs to send it. */
-    private data class Entry(val name: String, val signal: JSONObject, val radio: Boolean)
+    private data class Entry(val name: String, val from: String, val signal: JSONObject, val radio: Boolean)
 
     /** The revision the device has right now. Null without a connection, [UNKNOWN] while it changes. */
     private var onDevice: Long? = null
@@ -92,20 +92,22 @@ class PanelController(
     }
 
     private fun resolve(favourite: Favourite): Entry? = if (favourite.isRadio) {
-        radio.keys.value?.firstOrNull { it.id == favourite.source }?.takeIf { it.signal.sendable }?.let { Entry(it.name, it.signal.toJson(), true) }
+        radio.keys.value?.firstOrNull { it.id == favourite.source }?.takeIf { it.signal.sendable }?.let { Entry(Wire.label(it.name), "", it.signal.toJson(), true) }
     } else {
-        remotes.find(favourite.source)?.buttons?.firstOrNull { it.name == favourite.button }?.let { Entry(it.name, Wire.wave(it.code.toWave()), false) }
+        remotes.find(favourite.source)?.let { remote ->
+            remote.buttons.firstOrNull { it.name == favourite.button }?.let { Entry(Wire.label(it.name), Wire.label(remote.name), Wire.wave(it.code.toWave()), false) }
+        }
     }
 
     /** The same list has the same number after a restart as well, so it is built from text. An enum has another hash every time. */
     private fun revision(entries: List<Entry>): Long =
-        if (entries.isEmpty()) 0 else entries.joinToString("\n") { it.name + it.signal }.hashCode().toLong() and 0x7FFFFFFF or 1
+        if (entries.isEmpty()) 0 else entries.joinToString("\n") { it.name + it.from + it.signal }.hashCode().toLong() and 0x7FFFFFFF or 1
 
     private suspend fun push(entries: List<Entry>) {
         onDevice = UNKNOWN
         if (!session.request(Wire.message("fav.clear"))) return
         // One the device does not like, such as a changing code, is left out.
-        for (entry in entries) session.request(Wire.message("fav.add") { put("name", entry.name).put(if (entry.radio) "sub" else "ir", entry.signal) })
+        for (entry in entries) session.request(Wire.message("fav.add") { put("name", entry.name).put("from", entry.from).put(if (entry.radio) "sub" else "ir", entry.signal) })
         if (session.request(Wire.message("fav.save") { put("rev", revision(entries)) })) onDevice = revision(entries)
     }
 

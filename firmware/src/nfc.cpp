@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 
+#include <algorithm>
 #include <atomic>
 #include <mutex>
 #include <vector>
@@ -12,6 +13,10 @@
 #include "led.h"
 #include "link.h"
 #include "screen.h"
+#include "usb_role.h"
+#ifdef DEV_SERIAL
+#include <hal/usb_serial_jtag_ll.h>
+#endif
 
 namespace nfc {
 namespace {
@@ -19,6 +24,7 @@ using Bytes = std::vector<uint8_t>;
 constexpr uint8_t kAddress = 0x24;
 constexpr size_t kMaxNdef = 850;  // An NTAG216 holds 868 bytes with their frame.
 constexpr uint32_t kTimeoutMs = 60000;
+constexpr int kMostFailures = 6;
 
 enum class Mode : uint8_t { kOff, kScan, kWrite, kEmulate };
 bool found = false;
@@ -26,20 +32,54 @@ std::atomic<Mode> mode{Mode::kOff};
 std::atomic<uint32_t> revision{0}, until{0};
 std::mutex contentLock;
 Bytes content;  // NDEF message to write or to show.
+#ifdef DEV_SERIAL
+std::vector<Bytes> before;  // Commands for the chip before it becomes a tag, to try settings.
+#endif
 TaskHandle_t task = nullptr;
+
+String hex(const Bytes &data) {
+  String out;
+  char two[3];
+  for (uint8_t b : data) {
+    snprintf(two, sizeof(two), "%02X", b);
+    out += two;
+  }
+  return out;
+}
+
+// Test builds only: what happens on the air, over USB. Lines nobody reads are dropped.
+void trace(const char *what, const Bytes &data = {}) {
+#ifdef DEV_SERIAL
+  if (usb_role::isInput()) return;
+  const String line = String(millis()) + " nfc " + what + " " + hex(data) + "\n";
+  for (size_t at = 0; at < line.length();) {
+    const uint32_t startedAt = millis();
+    while (!usb_serial_jtag_ll_txfifo_writable())
+      if (millis() - startedAt > 3) return;
+    at += usb_serial_jtag_ll_write_txfifo(reinterpret_cast<const uint8_t *>(line.c_str()) + at, line.length() - at);
+    usb_serial_jtag_ll_txfifo_flush();
+  }
+#endif
+}
 
 // PN532
 
+bool asks() {
+  bus::Wires guard;
+  return Wire.requestFrom(kAddress, static_cast<uint8_t>(1)) == 1 && (Wire.read() & 1);
+}
+
+// The chip pulls its line down once it has something. Asking over the bus all the time would keep waking it up while it
+// waits for a phone, so that is only the last resort.
 bool ready(uint32_t timeoutMs) {
   const uint32_t startedAt = millis();
   do {
-    {
-      bus::Wires guard;
-      if (Wire.requestFrom(kAddress, static_cast<uint8_t>(1)) == 1 && (Wire.read() & 1)) return true;
-    }
-    vTaskDelay(pdMS_TO_TICKS(2));
+    if (digitalRead(board::kNfcIrq) == LOW) return asks() || (delay(1), asks());
+    vTaskDelay(1);
   } while (millis() - startedAt < timeoutMs);
-  return false;
+  const bool late = asks();
+  if (late) trace("line did not say so");
+  return late;
 }
 
 void cancel() {
@@ -98,7 +138,11 @@ bool command(const Bytes &in, Bytes &out, uint32_t timeoutMs = 300) {
 bool exchange(const Bytes &data, Bytes &out) {
   Bytes in = {0x40, 0x01};
   in.insert(in.end(), data.begin(), data.end());
-  if (!command(in, out) || out.empty() || (out[0] & 0x3F)) return false;
+  if (!command(in, out) || out.empty() || (out[0] & 0x3F)) {
+    trace("refused", data);
+    trace("  status", out);
+    return false;
+  }
   out.erase(out.begin());
   return true;
 }
@@ -116,61 +160,33 @@ bool find(Tag &tag) {
   tag.sak = out[4];
   if (out.size() < 6u + out[5]) return false;
   tag.uid.assign(out.begin() + 6, out.begin() + 6 + out[5]);
+  trace("found", out);
   return true;
 }
 
+// A tag that refused something or was let go stays silent until it loses its power. So the field goes off for a moment.
 void letGo() {
   Bytes out;
   command({0x52, 0x00}, out);
+  command({0x32, 0x01, 0x00}, out);
+  vTaskDelay(pdMS_TO_TICKS(8));
 }
 
-// Type 2 tags: NTAG and Ultralight.
-
-bool readPages(uint8_t page, Bytes &out) { return exchange({0x30, page}, out) && out.size() == 16; }
+bool again(const Tag &tag) {
+  letGo();
+  Tag now;
+  return find(now) && now.uid == tag.uid;
+}
 
 struct Memory {
-  int capacity = 0;  // 0: not prepared for NDEF.
+  int capacity = 0;  // 0: cannot hold NDEF.
   bool writable = false;
   Bytes ndef;
 };
 
-bool readType2(Memory &memory) {
-  Bytes pages;
-  if (!readPages(0, pages)) return false;
-  if (pages[12] != 0xE1) return true;
-  memory.capacity = pages[14] * 8;
-  memory.writable = (pages[15] & 0x0F) == 0 && pages[10] == 0 && pages[11] == 0;  // Lock bits
-  Bytes data;
-  size_t needed = 16;
-  for (int page = 4; static_cast<int>(data.size()) < std::min<int>(memory.capacity, 1024) && data.size() < needed; page += 4) {
-    if (!readPages(page, pages)) return data.size() > 0;
-    data.insert(data.end(), pages.begin(), pages.end());
-    for (size_t i = 0; i < data.size();) {
-      const uint8_t type = data[i++];
-      if (type == 0x00) continue;
-      if (type == 0xFE || i >= data.size()) break;
-      size_t length = data[i++];
-      if (length == 0xFF) {
-        if (i + 2 > data.size()) break;
-        length = data[i] << 8 | data[i + 1];
-        i += 2;
-      }
-      if (type == 0x03) {
-        needed = i + length;
-        if (data.size() >= needed) memory.ndef.assign(data.begin() + i, data.begin() + needed);
-        break;
-      }
-      i += length;
-    }
-  }
-  return true;
-}
+// Own content sits between a type byte with its length and an end mark, on type 2 tags and on MIFARE Classic.
 
-const char *writeType2(const Bytes &ndef) {
-  Memory memory;
-  if (!readType2(memory)) return "lost";
-  if (!memory.capacity) return "not_ndef";
-  if (!memory.writable) return "protected";
+Bytes wrap(const Bytes &ndef) {
   Bytes data = {0x03};
   if (ndef.size() < 255) {
     data.push_back(ndef.size());
@@ -179,15 +195,238 @@ const char *writeType2(const Bytes &ndef) {
   }
   data.insert(data.end(), ndef.begin(), ndef.end());
   data.push_back(0xFE);
+  return data;
+}
+
+// True once the content is found or there is none. Otherwise it needs more data.
+bool unwrap(const Bytes &data, Bytes &ndef) {
+  for (size_t i = 0; i < data.size();) {
+    const uint8_t type = data[i++];
+    if (type == 0x00) continue;
+    if (type == 0xFE) return true;
+    if (i >= data.size()) return false;
+    size_t length = data[i++];
+    if (length == 0xFF) {
+      if (i + 2 > data.size()) return false;
+      length = data[i] << 8 | data[i + 1];
+      i += 2;
+    }
+    if (type == 0x03) {
+      if (i + length > data.size()) return false;
+      ndef.assign(data.begin() + i, data.begin() + i + length);
+      return true;
+    }
+    i += length;
+  }
+  return false;
+}
+
+// Type 2 tags: NTAG and Ultralight.
+
+bool readPages(uint8_t page, Bytes &out) { return exchange({0x30, page}, out) && out.size() == 16; }
+
+bool writePage(uint8_t page, const uint8_t *four) {
+  Bytes out;
+  return exchange({0xA2, page, four[0], four[1], four[2], four[3]}, out);
+}
+
+bool readType2(Memory &memory) {
+  Bytes pages;
+  if (!readPages(0, pages)) return false;
+  if (pages[12] != 0xE1) return true;
+  memory.capacity = pages[14] * 8;
+  memory.writable = (pages[15] & 0x0F) == 0 && pages[10] == 0 && pages[11] == 0;  // Lock bits
+  Bytes data;
+  for (int page = 4; static_cast<int>(data.size()) < std::min<int>(memory.capacity, 1024) && !unwrap(data, memory.ndef); page += 4) {
+    if (!readPages(page, pages)) return !data.empty();
+    data.insert(data.end(), pages.begin(), pages.end());
+  }
+  unwrap(data, memory.ndef);
+  return true;
+}
+
+// The size mark of a tag that was never used, in steps of 8 bytes. It can only be written once, so nothing is guessed.
+// 0: gone, or a kind this does not know.
+uint8_t sizeOfBlank(const Tag &tag) {
+  Bytes out;
+  if (command({0x42, 0x60}, out) && out.size() == 9 && !(out[0] & 0x3F)) {
+    trace("version", out);
+    if (out[2] != 0x04) return 0;  // NXP
+    switch (out[3] << 8 | out[7]) {
+      case 0x040F: return 0x12;  // NTAG213
+      case 0x0411: return 0x3E;  // NTAG215
+      case 0x0413: return 0x6D;  // NTAG216
+      case 0x030B: return 0x06;  // Ultralight EV1
+      case 0x030E: return 0x10;
+    }
+    return 0;
+  }
+  // Older ones do not know the question. Only the Ultralight C has a page 40.
+  if (!again(tag)) return 0;
+  if (readPages(40, out)) return 0x12;
+  return again(tag) && readPages(0, out) ? 0x06 : 0;
+}
+
+const char *writeType2(const Tag &tag, const Bytes &ndef) {
+  Bytes pages;
+  if (!readPages(0, pages)) return "lost";
+  if (pages[12] != 0xE1) {
+    if (pages[12] || pages[13] || pages[14] || pages[15]) return "not_ndef";
+    const uint8_t size = sizeOfBlank(tag);
+    if (!size) return again(tag) ? "not_ndef" : "lost";
+    const uint8_t mark[] = {0xE1, 0x10, size, 0x00};
+    if (!writePage(3, mark)) return "refused";
+  }
+  Memory memory;
+  if (!readType2(memory)) return "lost";
+  if (!memory.capacity) return "not_ndef";
+  if (!memory.writable) return "protected";
+  Bytes data = wrap(ndef);
   if (static_cast<int>(data.size()) > memory.capacity + 1) return "too_long";
   if (static_cast<int>(data.size()) > memory.capacity) data.pop_back();
   while (data.size() % 4) data.push_back(0);
-  Bytes out;
   for (size_t i = 0; i < data.size(); i += 4)
-    if (!exchange({0xA2, static_cast<uint8_t>(4 + i / 4), data[i], data[i + 1], data[i + 2], data[i + 3]}, out)) return "lost";
+    if (!writePage(4 + i / 4, &data[i])) return "refused";
   Memory after;
-  if (!readType2(after) || after.ndef != ndef) return "not_written";
+  if (!readType2(after)) return "lost";
+  return after.ndef == ndef ? nullptr : "not_written";
+}
+
+// MIFARE Classic 1K: 16 sectors, each behind keys. This only knows the published ones: the one of blank cards from the
+// factory and the two that the NFC Forum's standard sets for cards with open content. No others are tried, and a card
+// with anything else on it stays as it is.
+
+constexpr uint8_t kFactoryKey[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+constexpr uint8_t kDirectoryKey[] = {0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5};
+constexpr uint8_t kContentKey[] = {0xD3, 0xF7, 0xD3, 0xF7, 0xD3, 0xF7};
+// The directory in sector 0: all others hold NDEF.
+constexpr uint8_t kDirectory[2][16] = {
+    {0x14, 0x01, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1},
+    {0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1, 0x03, 0xE1}};
+// Last block of a sector: key A, access rights, key B.
+constexpr uint8_t kDirectoryEnd[16] = {0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, 0x78, 0x77, 0x88, 0xC1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+constexpr uint8_t kContentEnd[16] = {0xD3, 0xF7, 0xD3, 0xF7, 0xD3, 0xF7, 0x7F, 0x07, 0x88, 0x40, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+constexpr int kSectors = 16;
+
+bool isClassic1k(const Tag &tag) { return tag.sak == 0x08 || tag.sak == 0x88; }
+
+bool login(const Tag &tag, int sector, const uint8_t *key) {
+  if (tag.uid.size() < 4) return false;
+  Bytes in = {0x60, static_cast<uint8_t>(sector * 4)}, out;
+  in.insert(in.end(), key, key + 6);
+  in.insert(in.end(), tag.uid.end() - 4, tag.uid.end());
+  return exchange(in, out);
+}
+
+bool readBlock(int block, Bytes &out) { return exchange({0x30, static_cast<uint8_t>(block)}, out) && out.size() == 16; }
+
+bool writeBlock(int block, const uint8_t *data) {
+  Bytes in = {0xA0, static_cast<uint8_t>(block)}, out;
+  in.insert(in.end(), data, data + 16);
+  return exchange(in, out);
+}
+
+bool isBlank(const Bytes &block) {
+  return std::all_of(block.begin(), block.end(), [](uint8_t b) { return b == 0; });
+}
+
+// Sectors with open content, counted from sector 1. Needs the login to sector 0. Negative: gone.
+int contentSectors() {
+  Bytes one, two;
+  if (!readBlock(1, one) || !readBlock(2, two)) return -1;
+  one.insert(one.end(), two.begin(), two.end());
+  int n = 0;
+  while (n < kSectors - 1 && one[2 + 2 * n] == 0x03 && one[3 + 2 * n] == 0xE1) n++;
+  return n;
+}
+
+bool readClassic(const Tag &tag, Memory &memory) {
+  Bytes block;
+  if (!login(tag, 0, kDirectoryKey)) {
+    // From the factory? Writing looks at the rest of the card as well.
+    if (!again(tag)) return false;
+    if (!login(tag, 0, kFactoryKey)) return true;
+    for (int b : {1, 2}) {
+      if (!readBlock(b, block)) return false;
+      if (!isBlank(block)) return true;
+    }
+    memory.capacity = (kSectors - 1) * 48;
+    memory.writable = true;
+    return true;
+  }
+  const int sectors = contentSectors();
+  if (sectors <= 0) return sectors == 0;
+  Bytes data;
+  for (int s = 1; s <= sectors; s++) {
+    if (!login(tag, s, kContentKey)) return s > 1;
+    if (s == 1) {
+      if (!readBlock(7, block)) return false;
+      memory.capacity = sectors * 48;
+      memory.writable = (block[9] & 3) == 0;
+    }
+    for (int b = 0; b < 3; b++) {
+      if (!readBlock(s * 4 + b, block)) return false;
+      data.insert(data.end(), block.begin(), block.end());
+      if (unwrap(data, memory.ndef)) return true;
+    }
+  }
+  return true;
+}
+
+// Turns a card from the factory into one for open content. Looks at all of it first, and can be repeated if it was
+// interrupted: a sector that is done already is fine.
+const char *prepareClassic(const Tag &tag) {
+  Bytes block;
+  bool done[kSectors] = {};
+  if (!login(tag, 0, kFactoryKey)) return again(tag) ? "protected" : "lost";
+  for (int b : {1, 2}) {
+    if (!readBlock(b, block)) return "lost";
+    if (!isBlank(block) && memcmp(block.data(), kDirectory[b - 1], 16)) return "not_empty";
+  }
+  for (int s = 1; s < kSectors; s++) {
+    if (!login(tag, s, kFactoryKey)) {
+      if (!again(tag)) return "lost";
+      if (!login(tag, s, kContentKey)) return again(tag) ? "protected" : "lost";
+      done[s] = true;
+      continue;
+    }
+    for (int b = 0; b < 3; b++) {
+      if (!readBlock(s * 4 + b, block)) return "lost";
+      if (!isBlank(block)) return "not_empty";
+    }
+  }
+  for (int s = 1; s < kSectors; s++) {
+    if (done[s]) continue;
+    if (!login(tag, s, kFactoryKey)) return "lost";
+    if (!writeBlock(s * 4 + 3, kContentEnd)) return "refused";
+  }
+  if (!login(tag, 0, kFactoryKey)) return "lost";
+  if (!writeBlock(1, kDirectory[0]) || !writeBlock(2, kDirectory[1]) || !writeBlock(3, kDirectoryEnd)) return "refused";
   return nullptr;
+}
+
+const char *writeClassic(const Tag &tag, const Bytes &ndef) {
+  Bytes data = wrap(ndef);
+  data.resize((data.size() + 15) / 16 * 16);
+  if (data.size() > (kSectors - 1) * 48) return "too_long";
+  if (!login(tag, 0, kDirectoryKey)) {
+    if (!again(tag)) return "lost";
+    if (const char *error = prepareClassic(tag)) return error;
+    if (!again(tag) || !login(tag, 0, kDirectoryKey)) return "lost";
+  }
+  const int sectors = contentSectors();
+  if (sectors < 0) return "lost";
+  if (sectors == 0) return "not_empty";  // Used for something else.
+  if (data.size() > sectors * 48u) return "too_long";
+  for (size_t i = 0; i < data.size(); i += 16) {
+    const int sector = 1 + i / 48, block = i / 16 % 3;
+    if (block == 0 && !login(tag, sector, kContentKey)) return again(tag) ? "protected" : "lost";
+    if (!writeBlock(sector * 4 + block, &data[i])) return "refused";
+  }
+  if (!again(tag)) return "lost";
+  Memory after;
+  if (!readClassic(tag, after)) return "lost";
+  return after.ndef == ndef ? nullptr : "not_written";
 }
 
 // Type 4 tags: a small file system. Phones and cards also answer like this, only without the NDEF application.
@@ -214,16 +453,6 @@ void readType4(Memory &memory) {
   }
 }
 
-String hex(const Bytes &data) {
-  String out;
-  char two[3];
-  for (uint8_t b : data) {
-    snprintf(two, sizeof(two), "%02X", b);
-    out += two;
-  }
-  return out;
-}
-
 void reportTag(const Tag &tag) {
   Memory memory;
   const char *type = "unknown";
@@ -232,6 +461,7 @@ void reportTag(const Tag &tag) {
     readType2(memory);
   } else if (tag.sak == 0x08 || tag.sak == 0x18 || tag.sak == 0x09) {
     type = "classic";
+    if (isClassic1k(tag)) readClassic(tag, memory);
   } else if (tag.sak & 0x20) {
     type = "type4";
     readType4(memory);
@@ -253,28 +483,27 @@ bool active(uint32_t started) { return revision == started && static_cast<int32_
 
 void runReader(bool writing, uint32_t started) {
   screen::setActivity(screen::Activity::kNfc);
-  Bytes last;
+  Bytes last, copy;
   uint32_t lastAt = 0;
+  int failures = 0;
+  if (writing) {
+    std::lock_guard<std::mutex> guard(contentLock);
+    copy = content;
+  }
   while (active(started)) {
     Tag tag;
     if (find(tag)) {
       if (writing) {
-        const char *error = "wrong_type";
-        if (tag.sak == 0x00) {
-          Bytes copy;
-          {
-            std::lock_guard<std::mutex> guard(contentLock);
-            copy = content;
-          }
-          error = writeType2(copy);
-        }
+        const char *error = tag.sak == 0x00 ? writeType2(tag, copy) : isClassic1k(tag) ? writeClassic(tag, copy) : "wrong_type";
+        trace(error ? error : "written");
         letGo();
-        // Moved away too early is no reason to give up.
-        if (!error || strcmp(error, "lost")) {
+        // Moved away too early is no reason to give up at once. But a tag that lies there and keeps failing deserves an answer.
+        const bool lost = error && !strcmp(error, "lost"), refused = error && !strcmp(error, "refused");
+        if ((!lost && !refused) || ++failures >= kMostFailures) {
           JsonDocument doc;
           doc["t"] = "nfc.written";
           doc["ok"] = !error;
-          if (error) doc["code"] = error;
+          if (error) doc["code"] = refused ? "protected" : error;
           if (!error) led::confirm();
           ble_link::send(doc);
           return;
@@ -286,7 +515,7 @@ void runReader(bool writing, uint32_t started) {
         letGo();
       }
     }
-    vTaskDelay(pdMS_TO_TICKS(120));
+    vTaskDelay(pdMS_TO_TICKS(100));
   }
 }
 
@@ -302,15 +531,28 @@ void runEmulation(uint32_t started) {
   const uint8_t sizeHigh = (kMaxNdef + 2) >> 8, sizeLow = (kMaxNdef + 2) & 0xFF;
   const Bytes capabilities = {0x00, 0x0F, 0x20, 0x00, 0x3B, 0x00, 0x34, 0x04, 0x06, 0xE1, 0x04, sizeHigh, sizeLow, 0x00, 0xFF};
   Bytes out;
-  command({0x12, 0x34}, out);  // Act as an ISO 14443-4 card.
+  trace(command({0x12, 0x34}, out) ? "tag on" : "tag failed");  // Act as an ISO 14443-4 card.
   while (active(started)) {
     Bytes init = {0x8C, 0x05, 0x04, 0x00, 0x12, 0x34, 0x56, 0x20};
     init.resize(init.size() + 18 + 10 + 2);  // No FeliCa, no NFC-DEP, no extra bytes.
-    if (!command(init, out, 1000)) continue;
+#ifdef DEV_SERIAL
+    for (const auto &extra : before) command(extra, out);
+#endif
+    if (!command(init, out, 1000)) {
+#ifdef DEV_SERIAL
+      if (command({0x04}, out)) trace("nobody, field", {out[1]});
+#endif
+      continue;
+    }
+    trace("reader", out);
     const Bytes *selected = nullptr;
     while (active(started)) {
-      if (!command({0x86}, out, 1000) || out.empty() || (out[0] & 0x3F)) break;  // Reader is gone.
+      if (!command({0x86}, out, 1000) || out.empty() || (out[0] & 0x3F)) {  // Reader is gone.
+        trace("gone", out);
+        break;
+      }
       const Bytes in(out.begin() + 1, out.end());
+      trace("<", in);
       Bytes answer;
       if (in.size() < 4) {
         answer = {0x67, 0x00};
@@ -338,6 +580,7 @@ void runEmulation(uint32_t started) {
       } else {
         answer = {0x6D, 0x00};
       }
+      trace(">", answer);
       Bytes reply = {0x8E};
       reply.insert(reply.end(), answer.begin(), answer.end());
       if (!command(reply, out, 500) || out.empty() || (out[0] & 0x3F)) break;
@@ -391,22 +634,28 @@ const char *order(Mode next, uint32_t ms) {
   return nullptr;
 }
 
+Bytes unhex(const char *text) {
+  Bytes out;
+  for (; text[0] && text[1]; text += 2) {
+    const char two[3] = {text[0], text[1], 0};
+    out.push_back(strtoul(two, nullptr, 16));
+  }
+  return out;
+}
+
 const char *takeContent(JsonObjectConst in) {
   const char *text = in["ndef"] | "";
   const size_t length = strlen(text);
   if (!length || length % 2 || strspn(text, "0123456789abcdefABCDEF") != length) return "bad_data";
   if (length / 2 > kMaxNdef) return "too_long";
   std::lock_guard<std::mutex> guard(contentLock);
-  content.clear();
-  for (size_t i = 0; i < length; i += 2) {
-    const char two[3] = {text[i], text[i + 1], 0};
-    content.push_back(strtoul(two, nullptr, 16));
-  }
+  content = unhex(text);
   return nullptr;
 }
 }  // namespace
 
 void begin() {
+  pinMode(board::kNfcIrq, INPUT_PULLUP);
   pinMode(board::kNfcReset, OUTPUT);
   digitalWrite(board::kNfcReset, HIGH);
   delay(15);
@@ -428,8 +677,29 @@ const char *write(JsonObjectConst in) {
 const char *emulate(JsonObjectConst in) {
   if (!(in["on"] | true)) return stop(), nullptr;
   if (const char *error = takeContent(in)) return error;
+#ifdef DEV_SERIAL
+  before.clear();
+  for (JsonVariantConst extra : in["pre"].as<JsonArrayConst>()) before.push_back(unhex(extra | ""));
+#endif
   return order(Mode::kEmulate, 10 * kTimeoutMs);
 }
+#ifdef DEV_SERIAL
+const char *raw(JsonObjectConst in, JsonObject reply) {
+  if (!found) return "no_chip";
+  if (mode != Mode::kOff) return "busy";
+  if (in["reset"] | false) {
+    digitalWrite(board::kNfcReset, LOW);
+    delay(20);
+    if (!wake()) return "failed";
+  }
+  if (const char *error = takeContent(in)) return error;
+  Bytes out;
+  reply["ok"] = command(content, out, in["ms"] | 300);
+  reply["data"] = hex(out);
+  reply["irq"] = digitalRead(board::kNfcIrq);
+  return nullptr;
+}
+#endif
 void stop() {
   if (mode == Mode::kOff) return;
   mode = Mode::kOff;

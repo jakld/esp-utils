@@ -29,7 +29,7 @@ sealed interface NfcState {
     data class Showing(val content: NfcContent, val reads: Int = 0) : NfcState
 }
 
-/** The NFC reader. Keys of cards are never tried or stored, and nothing but own content is written. */
+/** The NFC reader. Of keys the device only knows the published ones for blank and open cards. Nothing but own content is written. */
 class NfcController(private val session: DeviceSession, private val scope: CoroutineScope) {
     private val _state = MutableStateFlow<NfcState>(NfcState.Off)
     val state: StateFlow<NfcState> = _state.asStateFlow()

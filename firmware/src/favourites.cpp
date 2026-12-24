@@ -2,6 +2,8 @@
 #ifdef BOARD_T_EMBED
 #include <LittleFS.h>
 
+#include <algorithm>
+
 #include "ir_signal.h"
 #include "ir_tx.h"
 #include "screen.h"
@@ -13,19 +15,28 @@ constexpr size_t kMax = 24;
 constexpr const char *kFile = "/favourites.jsonl";
 constexpr const char *kDraft = "/favourites.new";
 struct Item {
-  String name;
+  String name, from;
   std::shared_ptr<const IrSignal> ir;
   std::shared_ptr<const SubSignal> sub;
 };
 std::vector<Item> items, draft;
 File draftFile;
-int selected = 0;
+int selected = 0;  // The signal from the app is the first one, if there is one.
+struct {
+  bool set = false;
+  String name, from;
+  uint32_t tag = 0;
+} app;
+bool turned = false;
 uint32_t rev = 0;
 
 const char *parse(JsonObjectConst in, Item &out) {
   const char *name = in["name"] | "";
   if (!*name || strlen(name) > 60) return "bad_name";
   out.name = name;
+  const char *from = in["from"] | "";
+  if (strlen(from) > 60) return "bad_name";
+  out.from = from;
   const char *error = nullptr;
   if (in["ir"].is<JsonObjectConst>()) out.ir = IrSignal::parse(in["ir"], error);
   else if (in["sub"].is<JsonObjectConst>()) out.sub = SubSignal::parse(in["sub"], error);
@@ -35,10 +46,13 @@ const char *parse(JsonObjectConst in, Item &out) {
 
 void show() {
   std::vector<screen::Entry> list;
-  for (const auto &item : items) list.push_back({item.name, item.sub ? 's' : 'i'});
-  selected = 0;
-  screen::setFavourites(std::move(list));
+  if (app.set) list.push_back({app.name, app.from, 'i'});
+  for (const auto &item : items) list.push_back({item.name, item.from, item.sub ? 's' : 'i'});
+  selected = std::clamp<int>(selected, 0, std::max<int>(0, list.size() - 1));
+  screen::setChoices(std::move(list), selected);
 }
+
+int count() { return items.size() + app.set; }
 }  // namespace
 
 void begin() {
@@ -62,18 +76,44 @@ bool empty() { return items.empty(); }
 uint32_t revision() { return rev; }
 
 void turn(int steps) {
-  if (items.empty()) return;
-  const int n = items.size();
+  const int n = count();
+  if (!n) return;
+  turned = true;
   selected = ((selected + steps) % n + n) % n;
   screen::select(selected, steps > 0 ? 1 : -1);
+}
+
+bool onApp() { return app.set && selected == 0; }
+
+void setApp(const char *name, const char *from, uint32_t tag) {
+  if (!name) {
+    if (app.set && selected > 0) selected--;
+    app = {};
+    return show();
+  }
+  // Something else was picked in the app, so that is what the user wants now. The same again, as after every new
+  // connection, or the first one after a start must not take away what the knob was turned to.
+  const bool other = app.set ? app.name != name || app.from != from || app.tag != tag : !turned;
+  if (!app.set && !other) selected++;
+  if (other) selected = 0;
+  app = {true, name, from, tag};
+  show();
+}
+
+void describe(JsonObject out) {
+  out["index"] = selected;
+  out["count"] = count();
+  out["app"] = onApp();
+  if (count()) out["name"] = onApp() ? app.name : items[selected - app.set].name;
 }
 
 void press(bool down) {
   if (!down) {
     ir_tx::release(ir_tx::Source::kButton);
     subghz::release(subghz::Source::kButton);
-  } else if (!items.empty()) {
-    const Item &item = items[selected];
+  } else if (!onApp() && !items.empty()) {
+    const Item &item = items[selected - app.set];
+    screen::touchChoice();
     if (item.ir) ir_tx::press(item.ir, ir_tx::Source::kButton, true);
     else subghz::press(item.sub, subghz::Source::kButton, true);
   }
@@ -109,6 +149,7 @@ const char *save(JsonObjectConst in) {
   items = std::move(draft);
   draft.clear();
   rev = in["rev"] | 0u;
+  selected = 0;
   show();
   return nullptr;
 }

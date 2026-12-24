@@ -4,9 +4,12 @@ import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.LinkState
+import com.jakob.esputils.feature.ir.RemoteCategory
 import com.jakob.esputils.feature.ir.RemoteLibrary
 import com.jakob.esputils.feature.radio.RadioLibrary
 import com.jakob.esputils.feature.radio.RadioSignal
+import com.jakob.esputils.ir.IrButton
+import com.jakob.esputils.ir.IrCode
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -25,7 +28,7 @@ class PanelControllerTest {
     private inner class Phone(scope: TestScope, val transport: FakeTransport) {
         private val io = StandardTestDispatcher(scope.testScheduler)
         val radio = RadioLibrary(folder.root.resolve("radio.json"), io)
-        private val remotes = RemoteLibrary(folder.root.resolve("remotes"), io)
+        val remotes = RemoteLibrary(folder.root.resolve("remotes"), io)
         private val session = DeviceSession(transport, FakeKeys(), scope.backgroundScope)
         val panel = PanelController(session, remotes, radio, folder.root.resolve("favourites.json"), scope.backgroundScope, io)
 
@@ -55,6 +58,20 @@ class PanelControllerTest {
         later.state.value = LinkState.OPEN
         advanceTimeBy(5_000)
         assertFalse(later.types.any { it.startsWith("fav") })
+    }
+
+    @Test
+    fun `a favourite says which remote it is from`() = runTest {
+        val transport = FakeTransport().apply { capabilities += "fav" }
+        val phone = Phone(this, transport).apply { load() }
+        val name = "Ä".repeat(40)
+        val remote = phone.remotes.add(name, RemoteCategory.TV, listOf(IrButton("Power", IrCode.Raw(38_000, 33, List(4) { 500 }))))!!
+        phone.panel.toggle(Favourite(remote.id, "Power"))
+        transport.state.value = LinkState.OPEN
+        advanceTimeBy(5_000)
+        val sent = transport.sent.first { it.getString("t") == "fav.add" }
+        assertEquals("Power", sent.getString("name"))
+        assertEquals("Ä".repeat(30), sent.getString("from"))  // 60 bytes
     }
 
     @Test

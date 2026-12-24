@@ -108,7 +108,7 @@ private fun TagView(tag: NfcTag) {
     Text(type, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = Type.title, color = LocalAccent.current)
     Text(stringResource(R.string.nfc_uid, tag.uid.chunked(2).joinToString(" ")), style = Type.small, color = Ink.muted)
     if (tag.size > 0) Text(stringResource(if (tag.writable) R.string.nfc_size else R.string.nfc_size_locked, tag.size), style = Type.small, color = Ink.muted)
-    if (tag.type == TagType.CLASSIC) Text(stringResource(R.string.nfc_classic_detail), style = Type.small, color = Ink.muted)
+    if (tag.type == TagType.CLASSIC) Text(stringResource(if (tag.size > 0) R.string.nfc_classic_open else R.string.nfc_classic_detail), style = Type.small, color = Ink.muted)
     val content = tag.content.orEmpty()
     if (content.isEmpty() && tag.size > 0) Text(stringResource(R.string.nfc_empty), style = Type.body, color = Ink.text)
     content.forEach { ContentView(it) }

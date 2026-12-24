@@ -78,10 +78,8 @@ import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.device.LinkState
 import com.jakob.esputils.device.bluetoothPermissions
 import com.jakob.esputils.feature.Feature
-import com.jakob.esputils.feature.featuresOf
-import com.jakob.esputils.ui.components.CardShape
+import com.jakob.esputils.feature.features
 import com.jakob.esputils.ui.components.IconButton
-import com.jakob.esputils.ui.components.IconTile
 import com.jakob.esputils.ui.components.Icons
 import com.jakob.esputils.ui.components.QuietButton
 import com.jakob.esputils.ui.components.pressable
@@ -153,7 +151,6 @@ private fun DevicePage(app: AppContainer, device: Device, onOpen: (Feature) -> U
             silent = true
         }
     }
-    val features = remember(device) { featuresOf(device.kind) }
     Column(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             AnimatedContent(
@@ -175,21 +172,15 @@ private fun DevicePage(app: AppContainer, device: Device, onOpen: (Feature) -> U
                     if (!current.switching) HelpButton(device, current.state)
                 }
             }
-            if (state is DeviceState.Ready) features.filter { it.inHeadline }.forEach { BatteryChip(device) { onOpen(it) } }
+            if (state is DeviceState.Ready) features.filter { it.inHeadline && it.isIn(device.kind) }.forEach { BatteryChip(device) { onOpen(it) } }
         }
         Spacer(Modifier.height(16.dp))
-        val tiles = features.filter { !it.inHeadline }
-        if (tiles.size <= 4) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            tiles.chunked(2).forEach { row ->
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    row.forEach { feature -> FeatureCard(device, feature, state, row.size == 1, { onOpen(feature) }, Modifier.weight(1f).fillMaxHeight()) }
-                }
-            }
-        } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            tiles.chunked(3).forEach { row ->
+        // The same tiles in the same places on every page, so a device only differs in what is lit.
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            features.filter { !it.inHeadline }.chunked(COLUMNS).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { feature -> FeatureTile(device, feature, state, { onOpen(feature) }, Modifier.weight(1f).fillMaxHeight()) }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
@@ -276,50 +267,18 @@ private fun HelpButton(device: Device, state: DeviceState) {
 }
 
 @Composable
-private fun FeatureCard(device: Device, feature: Feature, state: DeviceState, wide: Boolean, onClick: () -> Unit, modifier: Modifier) {
-    val supported = state !is DeviceState.Ready || feature.capability in state.info.capabilities
-    val active = feature.isActive(device)
-    val accent = LocalAccent.current
-    val line by animateColorAsState(if (active) accent else Ink.line, label = "line")
-    val glow by animateColorAsState(if (active) lerp(Ink.raised, accent, 0.28f) else Ink.raised, label = "glow")
-    val frame = modifier
-        .pressable(onClick, enabled = supported)
-        .clip(CardShape)
-        .background(Brush.verticalGradient(listOf(glow, Ink.surface)))
-        .border(1.dp, line, CardShape)
-
-    @Composable
-    fun Texts() {
-        Text(stringResource(feature.title), style = Type.title, color = if (supported) Ink.text else Ink.faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(
-            if (supported) feature.status(device) else stringResource(R.string.home_unsupported),
-            style = Type.small, color = Ink.muted, maxLines = 2, overflow = TextOverflow.Ellipsis,
-        )
-    }
-    if (wide) {
-        Row(frame.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconTile(feature.icon)
-            Column(Modifier.weight(1f)) { Texts() }
-            if (active) IconButton(Icons.Power, stringResource(R.string.input_turn_off), { feature.turnOff(device) }, tint = accent, filled = true)
-        }
-    } else {
-        Column(frame.padding(16.dp)) {
-            IconTile(feature.icon)
-            Spacer(Modifier.height(12.dp))
-            Texts()
-        }
-    }
-}
-
-/** The small version for a device with many modules. */
-@Composable
 private fun FeatureTile(device: Device, feature: Feature, state: DeviceState, onClick: () -> Unit, modifier: Modifier) {
-    val supported = state !is DeviceState.Ready || feature.capability in state.info.capabilities
-    val active = feature.isActive(device)
+    val built = feature.isIn(device.kind)
+    val supported = built && (state !is DeviceState.Ready || feature.capability in state.info.capabilities)
+    val active = supported && feature.isActive(device)
     val accent = LocalAccent.current
-    val line by animateColorAsState(if (active) accent else Ink.line, label = "line")
-    val glow by animateColorAsState(if (active) lerp(Ink.raised, accent, 0.28f) else Ink.raised, label = "glow")
-    val status = if (supported) feature.status(device) else stringResource(R.string.home_unsupported)
+    val line by animateColorAsState(if (active) accent else if (supported) Ink.line else Ink.line.copy(alpha = 0.5f), label = "line")
+    val glow by animateColorAsState(if (active) lerp(Ink.raised, accent, 0.28f) else if (supported) Ink.raised else Ink.surface, label = "glow")
+    val status = when {
+        supported -> feature.status(device)
+        built -> stringResource(R.string.home_unsupported)
+        else -> stringResource(R.string.home_not_built_in, device.kind.shortName)
+    }
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier.pressable(onClick, enabled = supported).clip(shape).background(Brush.verticalGradient(listOf(glow, Ink.surface))).border(1.dp, line, shape)
@@ -337,4 +296,5 @@ private fun FeatureTile(device: Device, feature: Feature, state: DeviceState, on
     }
 }
 
+private const val COLUMNS = 3
 private const val SILENT_AFTER_MS = 9_000L

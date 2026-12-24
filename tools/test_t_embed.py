@@ -67,6 +67,26 @@ ok("display restored", "screen.set", **old)
 refused("knob mode", "bad_mode", "knob.set", mode="x")
 refused("sleep time", "bad_time", "power.set", sleep=-1)
 
+# What the knob chooses from: the signal from the app first, then the favourites that are stored already.
+stored = info["choice"]["count"]
+def choice(): return call("hello")["choice"]
+def arm(name, tag):
+    signal = {"hz": 38000, "duty": 33, "min": 0, "tag": tag, "frames": [{"once": [9000, 4500, 560, 40000]}]}
+    check(f"armed with {name}", call("ir.arm", name=name, **{"from": "Test"}, sig=signal)["t"] == "ack")
+arm("A", 1)
+check("the app's signal is chosen", choice() == {"index": 0, "count": stored + 1, "app": True, "name": "A"}, choice())
+if stored:
+    ok("knob", "test.knob", d=1)
+    check("the knob leaves the app's signal", choice()["index"] == 1 and not choice()["app"], choice())
+    arm("A", 1)
+    check("the same signal again takes nothing away", choice()["index"] == 1, choice())
+arm("B", 2)
+check("another one is chosen", choice()["app"] and choice()["name"] == "B", choice())
+ok("knob all the way round", "test.knob", d=stored + 1)
+check("back at the app's signal", choice()["app"], choice())
+ok("disarmed", "ir.disarm")
+check("only favourites are left", choice()["count"] == stored and not choice()["app"], choice())
+
 # Radio
 te = 350
 bits = "010110100101101001011010"
