@@ -44,10 +44,7 @@ class DeviceSession(private val transport: DeviceTransport, private val scope: C
                 if (link == LinkState.OPEN) handshake() else disconnected(link)
             }
         }
-        transport.start()
     }
-
-    fun setVisible(visible: Boolean) = transport.setVisible(visible)
 
     fun retry() = if (state.value == DeviceState.WrongFirmware) transport.reconnect() else transport.retry()
 
@@ -86,22 +83,22 @@ class DeviceSession(private val transport: DeviceTransport, private val scope: C
     suspend fun request(message: JSONObject): Boolean = ask(message)?.let { it.error == null } ?: false
 
     /** The answer of the device, or null if there was none. */
-    suspend fun ask(message: JSONObject): DeviceMessage.Reply? = coroutineScope {
+    suspend fun ask(message: JSONObject, waitMs: Long = REPLY_WAIT_MS): DeviceMessage.Reply? = coroutineScope {
         if (state.value !is DeviceState.Ready) return@coroutineScope null
         val id = nextId.getAndIncrement()
         val reply = CompletableDeferred<DeviceMessage.Reply>()
         waiting[id] = reply
         try {
             transport.send(message.put("id", id).toString())
-            withTimeoutOrNull(REPLY_WAIT_MS) { runCatching { reply.await() }.getOrNull() }
+            withTimeoutOrNull(waitMs) { runCatching { reply.await() }.getOrNull() }
         } finally {
             waiting.remove(id)
         }
     }
 
-    private companion object {
-        const val HANDSHAKE_TRIES = 20
-        const val HANDSHAKE_WAIT_MS = 300L
+    companion object {
+        private const val HANDSHAKE_TRIES = 20
+        private const val HANDSHAKE_WAIT_MS = 300L
         const val REPLY_WAIT_MS = 1500L
     }
 }

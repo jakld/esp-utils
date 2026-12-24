@@ -1,0 +1,22 @@
+// The picture on the display of the T-Embed, behind glass.
+material {
+    name : display,
+    shadingModel : lit,
+    requires : [ uv0 ],
+    parameters : [
+        { type : sampler2d, name : picture },
+        { type : float, name : level }
+    ],
+    flipUV : false
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec3 picture = texture(materialParams_picture, getUV0()).rgb;
+        material.baseColor.rgb = vec3(0.0);
+        material.metallic = 0.0;
+        material.roughness = 0.08;
+        material.reflectance = 0.5;
+        material.emissive = vec4(picture * materialParams.level + vec3(0.0025), 0.0);
+    }
+}

@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.jakob.esputils.device.DeviceKind
 import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
 import com.jakob.esputils.hid.KeyboardLayout
@@ -19,34 +20,53 @@ import java.util.Locale
 
 val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
 
-/** Small things to remember between starts. */
-class AppPreferences(private val store: DataStore<Preferences>) {
+/** Small things to remember between starts. What differs between devices is kept for each of them. */
+class AppPreferences(private val store: DataStore<Preferences>, private val kind: DeviceKind = DeviceKind.ATOM_S3) {
+    fun of(kind: DeviceKind) = AppPreferences(store, kind)
+
+    /** Names from the time of only one device stay valid. */
+    private fun name(base: String) = if (kind == DeviceKind.ATOM_S3) base else "${base}_${kind.name.lowercase()}"
+    private val ledMode = stringPreferencesKey(name("led_mode"))
+    private val ledColor = intPreferencesKey(name("led_color"))
+    private val ledBrightness = intPreferencesKey(name("led_brightness"))
+    private val remote = stringPreferencesKey(name("selected_remote"))
+    private val button = stringPreferencesKey(name("selected_button"))
+
+    /** The device that was on the screen last. */
+    suspend fun lastDevice(): DeviceKind = read()[LAST_DEVICE].let { saved -> DeviceKind.entries.firstOrNull { it.name == saved } ?: DeviceKind.ATOM_S3 }
+
+    suspend fun saveLastDevice(kind: DeviceKind) = edit { it[LAST_DEVICE] = kind.name }
+
+    suspend fun radioSelection(): String? = read()[RADIO]
+
+    suspend fun saveRadioSelection(id: String) = edit { it[RADIO] = id }
+
     suspend fun led(): LedConfig = read().let { p ->
         val default = LedConfig()
         LedConfig(
-            mode = LedMode.entries.firstOrNull { it.wire == p[LED_MODE] } ?: default.mode,
-            color = p[LED_COLOR] ?: default.color,
-            brightness = p[LED_BRIGHTNESS] ?: default.brightness,
+            mode = LedMode.entries.firstOrNull { it.wire == p[ledMode] } ?: default.mode,
+            color = p[ledColor] ?: default.color,
+            brightness = p[ledBrightness] ?: default.brightness,
         )
     }
 
     suspend fun saveLed(led: LedConfig) {
         edit {
-            it[LED_MODE] = led.mode.wire
-            it[LED_COLOR] = led.color
-            it[LED_BRIGHTNESS] = led.brightness
+            it[ledMode] = led.mode.wire
+            it[ledColor] = led.color
+            it[ledBrightness] = led.brightness
         }
     }
 
     /** Remote id and button name of the last chosen signal. */
     suspend fun selection(): Pair<String, String>? = read().let { p ->
-        p[REMOTE]?.let { remote -> p[BUTTON]?.let { remote to it } }
+        p[remote]?.let { id -> p[button]?.let { id to it } }
     }
 
-    suspend fun saveSelection(remoteId: String, button: String) {
+    suspend fun saveSelection(remoteId: String, buttonName: String) {
         edit {
-            it[REMOTE] = remoteId
-            it[BUTTON] = button
+            it[remote] = remoteId
+            it[button] = buttonName
         }
     }
 
@@ -69,11 +89,8 @@ class AppPreferences(private val store: DataStore<Preferences>) {
     }
 
     private companion object {
-        val LED_MODE = stringPreferencesKey("led_mode")
-        val LED_COLOR = intPreferencesKey("led_color")
-        val LED_BRIGHTNESS = intPreferencesKey("led_brightness")
-        val REMOTE = stringPreferencesKey("selected_remote")
-        val BUTTON = stringPreferencesKey("selected_button")
         val LAYOUT = stringPreferencesKey("keyboard_layout")
+        val LAST_DEVICE = stringPreferencesKey("last_device")
+        val RADIO = stringPreferencesKey("selected_radio")
     }
 }

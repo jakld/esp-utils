@@ -56,7 +56,7 @@ class IrController(
 
     fun start() {
         scope.launch {
-            library.load()
+            library.remotes.filterNotNull().first()
             // Last choice comes back, so the button on the device works right after plugging in.
             val (remoteId, name) = prefs.selection() ?: return@launch
             val remote = library.find(remoteId) ?: return@launch
@@ -95,7 +95,7 @@ class IrController(
     }
 
     private fun arm(selection: Selection?) {
-        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", wave(selection)) })
+        session.post(if (selection == null) Wire.message("ir.disarm") else Wire.message("ir.arm") { put("sig", wave(selection)).put("name", selection.button) })
     }
 
     private fun wave(selection: Selection) = Wire.wave(selection.code.toWave(), selection.tag)
@@ -134,8 +134,8 @@ class IrController(
         release()
     }
 
-    /** Waits for one signal from a receiver on [pin]. Null if none came or the device refused. */
-    suspend fun learn(pin: Int, timeoutMs: Int): List<Int>? = coroutineScope {
+    /** Waits for one signal from a receiver on [pin], or from the built-in one. Null if none came or the device refused. */
+    suspend fun learn(pin: Int?, timeoutMs: Int): List<Int>? = coroutineScope {
         // Listen first, the answer may come right after the request.
         val event = async(start = CoroutineStart.UNDISPATCHED) {
             merge(
@@ -143,7 +143,10 @@ class IrController(
                 session.state.filter { it !is DeviceState.Ready }.map { DeviceMessage.LearnTimeout },
             ).first()
         }
-        if (!session.request(Wire.message("ir.learn") { put("pin", pin).put("timeout", timeoutMs) })) {
+        if (!session.request(Wire.message("ir.learn") {
+                if (pin != null) put("pin", pin)
+                put("timeout", timeoutMs)
+            })) {
             event.cancel()
             return@coroutineScope null
         }

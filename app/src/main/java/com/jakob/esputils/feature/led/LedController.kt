@@ -29,7 +29,10 @@ class LedController(private val session: DeviceSession, private val prefs: AppPr
             _config.value = prefs.led()
             session.state.collect { state ->
                 if (state is DeviceState.Ready) {
-                    changedOffline?.let { config ->
+                    changedOffline?.let { changed ->
+                        // The effect is only known to a connected device.
+                        val config = changed.copy(effect = changed.effect ?: state.info.led.effect)
+                        _config.value = config
                         changedOffline = null
                         session.post(Wire.led(config))
                         return@collect

@@ -19,8 +19,6 @@ class FakeTransport(private val answers: Boolean = true, private val protocol: I
 
     val types get() = sent.map { it.getString("t") }
 
-    override fun start() = Unit
-    override fun setVisible(visible: Boolean) = Unit
     override fun retry() = Unit
     override fun reconnect() {
         reconnects++

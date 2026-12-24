@@ -11,6 +11,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
+import com.jakob.esputils.device.Device
 import com.jakob.esputils.feature.Feature
 import com.jakob.esputils.ui.components.Icons
 
@@ -21,8 +22,8 @@ object IrFeature : Feature {
     override val capability = "ir.tx"
 
     @Composable
-    override fun status(app: AppContainer): String {
-        val remotes by app.library.remotes.collectAsStateWithLifecycle()
+    override fun status(device: Device): String {
+        val remotes by device.remotes.remotes.collectAsStateWithLifecycle()
         val count = remotes.orEmpty().size
         return if (count == 0) stringResource(R.string.ir_status_empty) else pluralStringResource(R.plurals.ir_status_remotes, count, count)
     }

@@ -21,8 +21,8 @@ class WireTest {
     }
 
     @Test
-    fun `ignores everything it does not know`() {
-        listOf("", "ESP-ROM:esp32s3", "{", "{}", """{"t":"future"}""", """{"t":"ack"}""", """{"t":"button"}""", """{"t":"ir.learned","raw":["x"]}""")
+    fun `ignores everything that is no message`() {
+        listOf("", "ESP-ROM:esp32s3", "{", "{}", """{"t":"ack"}""", """{"t":"button"}""", """{"t":"ir.learned","raw":["x"]}""")
             .forEach { assertNull(it, Wire.parse(it)) }
     }
 
@@ -41,6 +41,24 @@ class WireTest {
         assertEquals(HidState(on = true, host = true), info.info.hid)
         assertEquals(DeviceMessage.Hid(HidState(on = true, host = false, capsLock = true)), Wire.parse("""{"t":"hid.state","on":true,"host":false,"caps":true}"""))
         assertEquals(DeviceMessage.Typed, Wire.parse("""{"t":"hid.typed","ok":true}"""))
+    }
+
+    @Test
+    fun `reads what only the T-Embed says`() {
+        val info = (Wire.parse(
+            """{"t":"info","proto":2,"board":"t-embed-cc1101","caps":["led","ring","sub"],"led":{"mode":"on","fx":"comet"},"knob":"slides","fav":77,"sub":{"power":2},
+            "power":{"pct":80,"mv":3990,"ma":-120,"min":500,"usb":false,"chg":false,"full":false,"sleep":15},"screen":{"bri":3,"text":"Hallo"}}""",
+        ) as DeviceMessage.Info).info
+        assertEquals(LedEffect.COMET, info.led.effect)
+        assertEquals(PowerState(80, 3990, -120, 500, sleepMinutes = 15), info.power)
+        assertEquals(PanelConfig(3, "Hallo"), info.panel)
+        assertEquals(KnobMode.SLIDES, info.knob)
+        assertEquals(77L, info.favourites)
+        assertEquals(2, info.radioPower)
+        assertEquals(DeviceMessage.Knob(-2), Wire.parse("""{"t":"knob","d":-2}"""))
+        // An answer with content belongs to its question, anything else to a module.
+        assertEquals(9, (Wire.parse("""{"t":"wifi.nets","id":9,"nets":[]}""") as DeviceMessage.Reply).id)
+        assertEquals("nfc.tag", (Wire.parse("""{"t":"nfc.tag","uid":"04"}""") as DeviceMessage.Module).type)
     }
 
     @Test

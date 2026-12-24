@@ -14,7 +14,7 @@ enum class LinkState {
     /** A device is there, but does not know this phone. It has to be touched before it accepts one. */
     PRESS_BUTTON,
 
-    /** The same, for a device that already knows another phone: its button must be held while plugging in. */
+    /** The same, for a device that already knows another phone and needs more than a touch. */
     HOLD_BUTTON,
     PAIRING,
     PAIRING_FAILED,
@@ -25,15 +25,22 @@ enum class LinkState {
     OPEN,
 }
 
-/** Carries text lines to and from the device, and keeps looking for it. */
+/** Looks for the devices and hands out one connection for each. */
+interface DeviceHub {
+    fun start()
+    fun transport(kind: DeviceKind): DeviceTransport
+
+    /** Searching costs battery, so it only happens while the app is [visible]. Connections stay. */
+    fun setVisible(visible: Boolean)
+
+    /** The device on the screen. It is searched for until it is found, others only for a moment. */
+    fun focus(kind: DeviceKind)
+}
+
+/** Carries text lines to and from one device. */
 interface DeviceTransport {
     val state: StateFlow<LinkState>
     val lines: Flow<String>
-
-    fun start()
-
-    /** Searching costs battery, so it only happens while the app is [visible]. A connection stays. */
-    fun setVisible(visible: Boolean)
 
     /** Tries again now, e.g. after a refused pairing. */
     fun retry()

@@ -1,7 +1,6 @@
 package com.jakob.esputils.feature.ir
 
 import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -30,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
+import com.jakob.esputils.data.readDocument
+import com.jakob.esputils.device.DeviceKind
 import com.jakob.esputils.ir.IrFile
 import com.jakob.esputils.ui.components.Icons
 import com.jakob.esputils.ui.components.ListRow
@@ -59,7 +60,7 @@ fun RemotesScreen(
     var importFailed by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) scope.launch {
-            val file = withContext(Dispatchers.IO) { runCatching { read(context.contentResolver, uri) }.getOrNull() }
+            val file = withContext(Dispatchers.IO) { read(context.contentResolver, uri) }
             importFailed = file == null
             if (file != null) app.library.add(file.first, RemoteCategory.OTHER, file.second)?.let(onImported)
         }
@@ -84,7 +85,7 @@ fun RemotesScreen(
             }
             item { ListRow(stringResource(R.string.ir_database), onDatabase, icon = Icons.Library, detail = stringResource(R.string.ir_database_detail)) }
             item { ListRow(stringResource(R.string.ir_search), onSearch, icon = Icons.Radar, detail = stringResource(R.string.ir_search_detail)) }
-            item { ListRow(stringResource(R.string.ir_learn), onLearn, icon = Icons.Waves, detail = stringResource(R.string.ir_learn_detail)) }
+            item { ListRow(stringResource(R.string.ir_learn), onLearn, icon = Icons.Waves, detail = stringResource(if (app.device.kind == DeviceKind.ATOM_S3) R.string.ir_learn_detail else R.string.ir_learn_built_in)) }
             item {
                 ListRow(stringResource(R.string.ir_import), { picker.launch(arrayOf("*/*")) }, icon = Icons.Import, detail = stringResource(R.string.ir_import_detail))
                 if (importFailed) Text(
@@ -98,17 +99,6 @@ fun RemotesScreen(
 
 /** File name and buttons, or null if there is nothing usable in it. */
 private fun read(resolver: android.content.ContentResolver, uri: Uri): Pair<String, List<com.jakob.esputils.ir.IrButton>>? {
-    val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
-    val text = resolver.openInputStream(uri)?.use { input ->
-        val bytes = ByteArray(MAX_IMPORT_BYTES)
-        var size = 0
-        while (size < bytes.size) {
-            val n = input.read(bytes, size, bytes.size - size)
-            if (n < 0) break
-            size += n
-        }
-        String(bytes, 0, size)
-    } ?: return null
-    val buttons = IrFile.parse(text).buttons
-    return if (buttons.isEmpty()) null else (name ?: "Import").substringBeforeLast('.').replace('_', ' ') to buttons
+    val (name, text) = readDocument(resolver, uri, MAX_IMPORT_BYTES) ?: return null
+    return IrFile.parse(text).buttons.takeIf { it.isNotEmpty() }?.let { name to it }
 }

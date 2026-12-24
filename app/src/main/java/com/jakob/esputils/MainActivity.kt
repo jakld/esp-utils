@@ -19,12 +19,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        app.session.setVisible(true)
+        app.setVisible(true)
     }
 
     override fun onStop() {
         super.onStop()
-        app.input.pause()
-        app.session.setVisible(false)
+        app.setVisible(false)
     }
 }

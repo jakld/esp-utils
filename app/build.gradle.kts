@@ -21,7 +21,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // CI passes -PappVersion=<tag> and -PappVersionCode=<run number>.
         versionCode = providers.gradleProperty("appVersionCode").map(String::toInt).getOrElse(1)
-        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("2.0.0")
+        versionName = providers.gradleProperty("appVersion").map { it.removePrefix("v") }.getOrElse("2.1.0")
     }
 
     signingConfigs {
@@ -39,8 +39,12 @@ android {
         debug {
             // Installs next to a release build.
             applicationIdSuffix = ".dev"
+            // The emulator
+            ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         }
         release {
+            // Phones. The 3D engine is the only native code.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -51,6 +55,11 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    androidResources {
+        // Read straight into memory. They are packed already.
+        noCompress += listOf("filamat")
     }
 
     compileOptions {
@@ -75,6 +84,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.filament.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.json)

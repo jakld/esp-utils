@@ -203,8 +203,8 @@ fun CodeSearchScreen(app: AppContainer, onBack: () -> Unit, onOpen: (DbRemote) -
         TopBar(stringResource(R.string.ir_search), { goBack() }, stringResource(R.string.back))
         AnimatedContent(stage, label = "search") { step ->
             when (step) {
-                0 -> Setup(state, device is DeviceState.Ready, model)
-                1 -> Running(state, model)
+                0 -> Setup(state, device is DeviceState.Ready, app.device.kind.shortName, model)
+                1 -> Running(state, app.device.kind.shortName, model)
                 else -> Hits(state, model, onOpen)
             }
         }
@@ -212,7 +212,7 @@ fun CodeSearchScreen(app: AppContainer, onBack: () -> Unit, onOpen: (DbRemote) -
 }
 
 @Composable
-private fun Setup(state: SearchState, ready: Boolean, model: CodeSearchViewModel) {
+private fun Setup(state: SearchState, ready: Boolean, deviceName: String, model: CodeSearchViewModel) {
     var query by rememberSaveable(state.category) { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
         RemoteCategoryChips(state.category, databaseCategories, Modifier.padding(start = 24.dp, top = 8.dp)) { model.choose(it) }
@@ -227,7 +227,7 @@ private fun Setup(state: SearchState, ready: Boolean, model: CodeSearchViewModel
             items(brands, key = { it }) { BrandRow(it, state.brand == it) { model.choose(it) } }
         }
         Column(Modifier.padding(horizontal = 24.dp).padding(top = 12.dp, bottom = DomeSpace), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!ready) Text(stringResource(R.string.needs_device), Modifier.fillMaxWidth(), style = Type.small, color = Ink.muted, textAlign = TextAlign.Center)
+            if (!ready) Text(stringResource(R.string.needs_device, deviceName), Modifier.fillMaxWidth(), style = Type.small, color = Ink.muted, textAlign = TextAlign.Center)
             PrimaryButton(
                 stringResource(if (state.loading) R.string.search_loading else R.string.search_start), model::start,
                 Modifier.fillMaxWidth(), enabled = ready && !state.loading,
@@ -242,7 +242,7 @@ private fun BrandRow(name: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Running(state: SearchState, model: CodeSearchViewModel) {
+private fun Running(state: SearchState, deviceName: String, model: CodeSearchViewModel) {
     val total = state.candidates.orEmpty().size
     val done = state.index.coerceAtMost(total)
     val finished = done >= total
@@ -263,7 +263,7 @@ private fun Running(state: SearchState, model: CodeSearchViewModel) {
             }
         }
         Text(
-            stringResource(if (total == 0) R.string.search_none else if (finished) R.string.search_finished else R.string.search_instructions),
+            stringResource(if (total == 0) R.string.search_none else if (finished) R.string.search_finished else R.string.search_instructions, deviceName),
             Modifier.fillMaxWidth(), style = Type.body, color = Ink.muted, textAlign = TextAlign.Center,
         )
         if (done > 0) {

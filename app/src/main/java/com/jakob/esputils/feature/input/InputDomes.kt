@@ -70,7 +70,7 @@ fun InputDome(app: AppContainer, stage: StageState, modifier: Modifier = Modifie
         stoppable = typing
     }
     when {
-        switching != null || !hid.on -> HoldDome(stage, enabled = !atPhone, busy = switching != null, { input.setMode(true) }, modifier)
+        switching != null || !hid.on -> HoldDome(stage, enabled = atPhone != app.device.kind, busy = switching != null, { input.setMode(true) }, modifier)
         tab == InputTab.TOUCHPAD -> MouseDome(stage, input, modifier)
         tab == InputTab.KEYBOARD -> KeyDome(stage, Icons.Enter, stringResource(R.string.input_enter), { input.press(Key.ENTER) }, { input.release(Key.ENTER) }, modifier)
         tab == InputTab.PRESENTATION ->

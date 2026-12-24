@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Lends the emulator this computer's Bluetooth: passes lines between the debug app and the real AtomS3.
+"""Lends the emulator this computer's Bluetooth: passes lines between the debug app and a real device (KIND: atom or t-embed).
 
 Usage: emulator_bridge.py [STATE]   STATE is a LinkState such as PRESS_BUTTON: only shows the screen for it, without a device.
 
-The AtomS3 may be plugged into this computer. While it is a keyboard and mouse, its input is caught here and printed,
+The device may be plugged into this computer. While it is a keyboard and mouse, its input is caught here and printed,
 nothing reaches the desktop. If that is not possible, nothing is sent.
 """
 import json, os, select, socket, subprocess, sys, time
-from esplink import Device, Input, usb_role
+from esplink import KIND, Device, Input, usb_role
 
 ADB = [os.path.expanduser(os.environ.get("ANDROID_SDK_ROOT", "~/Android/Sdk")) + "/platform-tools/adb", "-s", f"emulator-{os.environ.get('PORT', '5580')}"]
-port = subprocess.run([*ADB, "forward", "tcp:0", "localabstract:esputils-bridge"], check=True, capture_output=True, text=True).stdout.strip()
+port = subprocess.run([*ADB, "forward", "tcp:0", f"localabstract:esputils-bridge-{KIND}"], check=True, capture_output=True, text=True).stdout.strip()
 app = socket.create_connection(("127.0.0.1", int(port)))
 def tell(line): app.sendall(line.encode() + b"\n")
 

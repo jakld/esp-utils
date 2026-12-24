@@ -9,6 +9,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
+import com.jakob.esputils.device.Device
 import com.jakob.esputils.device.LedMode
 import com.jakob.esputils.feature.Feature
 import com.jakob.esputils.ui.components.Icons
@@ -21,16 +22,16 @@ object LedFeature : Feature {
     override val capability = "led"
 
     @Composable
-    override fun scene(app: AppContainer) = Scene.LED
+    override fun scene(device: Device) = Scene.LED
 
     @Composable
-    override fun status(app: AppContainer): String {
-        val config by app.led.config.collectAsStateWithLifecycle()
+    override fun status(device: Device): String {
+        val config by device.led.config.collectAsStateWithLifecycle()
         return stringResource(config.mode.title())
     }
 
     override fun NavGraphBuilder.screens(nav: NavController, app: AppContainer) {
-        composable("led") { LedScreen(app.led, onBack = { nav.popBackStack() }) }
+        composable("led") { LedScreen(app.led, app.device.kind, onBack = { nav.popBackStack() }) }
     }
 }
 

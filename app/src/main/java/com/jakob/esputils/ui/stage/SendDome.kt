@@ -60,9 +60,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.jakob.esputils.R
-import com.jakob.esputils.feature.ir.Selection
-import com.jakob.esputils.feature.ir.iconFor
-import com.jakob.esputils.feature.ir.labelFor
+import com.jakob.esputils.ui.components.Icons
 import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalAccent
 import com.jakob.esputils.ui.theme.LocalMotion
@@ -81,6 +79,9 @@ private val DomeShape = GenericShape { size, _ ->
     close()
 }
 
+/** What the send button sends. */
+data class DomeSignal(val icon: ImageVector, val title: String, val source: String)
+
 /**
  * The send button: a half circle around the phone's USB-C port, where the device is plugged in.
  * Pressing sends, holding repeats. The button on the device looks the same from here ([active]).
@@ -88,7 +89,7 @@ private val DomeShape = GenericShape { size, _ ->
 @Composable
 fun SendDome(
     stage: StageState,
-    selection: Selection?,
+    signal: DomeSignal?,
     active: Boolean,
     onPress: () -> Unit,
     onRelease: () -> Unit,
@@ -100,10 +101,10 @@ fun SendDome(
     val down = touched || active
     val fill by animateFloatAsState(if (down) 1f else 0f, tween(if (down) 60 else 320), label = "fill")
     val scale by animateFloatAsState(if (down) 0.95f else 1f, spring(0.45f, 700f), label = "scale")
-    val ready by animateFloatAsState(if (selection != null) 1f else 0f, tween(300), label = "ready")
+    val ready by animateFloatAsState(if (signal != null) 1f else 0f, tween(300), label = "ready")
     val press by rememberUpdatedState(onPress)
     val release by rememberUpdatedState(onRelease)
-    val label = selection?.let { stringResource(R.string.dome_send, labelFor(it.button), it.source) } ?: stringResource(R.string.dome_empty)
+    val label = signal?.let { stringResource(R.string.dome_send, it.title, it.source) } ?: stringResource(R.string.dome_empty)
 
     DomeFrame(stage, ready, fill, modifier, scale, running = down) {
         Box(
@@ -112,14 +113,14 @@ fun SendDome(
                 .semantics(mergeDescendants = true) {
                     role = Role.Button
                     contentDescription = label
-                    if (selection == null) disabled()
+                    if (signal == null) disabled()
                     onClick {
                         onTap()
                         true
                     }
                 }
-                .pointerInput(selection != null) {
-                    if (selection == null) return@pointerInput
+                .pointerInput(signal != null) {
+                    if (signal == null) return@pointerInput
                     awaitEachGesture {
                         awaitFirstDown().consume()
                         touched = true
@@ -136,16 +137,16 @@ fun SendDome(
             contentAlignment = Alignment.TopCenter,
         ) {
             AnimatedContent(
-                selection,
+                signal,
                 transitionSpec = {
                     (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { -it / 3 })
                 },
-                contentKey = { it?.button to it?.source },
+                contentKey = { it?.title to it?.source },
                 contentAlignment = Alignment.Center,
                 label = "signal",
             ) { current ->
-                if (current == null) DomeLabel(iconFor(null), null, stringResource(R.string.dome_empty), fill, tint = Ink.faint)
-                else DomeLabel(iconFor(current.button), labelFor(current.button), current.source, fill)
+                if (current == null) DomeLabel(Icons.Waves, null, stringResource(R.string.dome_empty), fill, tint = Ink.faint)
+                else DomeLabel(current.icon, current.title, current.source, fill)
             }
         }
     }

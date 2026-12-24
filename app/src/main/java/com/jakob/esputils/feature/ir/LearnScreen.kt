@@ -41,6 +41,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jakob.esputils.AppContainer
 import com.jakob.esputils.R
+import com.jakob.esputils.device.DeviceKind
 import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.ir.IrButton
 import com.jakob.esputils.ir.IrCode
@@ -73,7 +74,7 @@ class LearnViewModel(private val app: AppContainer) : ViewModel() {
     val state = _state.asStateFlow()
     private var job: Job? = null
 
-    fun listen(pin: Int, testName: String, source: String) {
+    fun listen(pin: Int?, testName: String, source: String) {
         job?.cancel()
         _state.value = LearnState.Listening
         job = viewModelScope.launch {
@@ -111,7 +112,8 @@ fun LearnScreen(app: AppContainer, onBack: () -> Unit, onSaved: (Remote) -> Unit
     var pin by rememberSaveable { mutableIntStateOf(1) }
     val testName = stringResource(R.string.learn_new_signal)
     val testSource = stringResource(R.string.ir_learn)
-    val listen = { model.listen(pin, testName, testSource) }
+    // The T-Embed has its own receiver and knows where.
+    val listen = { model.listen(pin.takeIf { app.device.kind == DeviceKind.ATOM_S3 }, testName, testSource) }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TopBar(stringResource(R.string.ir_learn), onBack, stringResource(R.string.back))
         AnimatedContent(state, contentKey = { it::class }, label = "learn") { current ->
@@ -120,7 +122,7 @@ fun LearnScreen(app: AppContainer, onBack: () -> Unit, onSaved: (Remote) -> Unit
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 when (current) {
-                    is LearnState.Idle -> Intro(current, pin, { pin = it }, device is DeviceState.Ready, listen)
+                    is LearnState.Idle -> Intro(app.device.kind, current, pin, { pin = it }, device is DeviceState.Ready, listen)
                     LearnState.Listening -> Listening(model::cancel)
                     is LearnState.Heard -> Heard(app, current.code, listen, onSaved)
                 }
@@ -130,18 +132,22 @@ fun LearnScreen(app: AppContainer, onBack: () -> Unit, onSaved: (Remote) -> Unit
 }
 
 @Composable
-private fun Intro(state: LearnState.Idle, pin: Int, onPin: (Int) -> Unit, ready: Boolean, onListen: () -> Unit) {
+private fun Intro(kind: DeviceKind, state: LearnState.Idle, pin: Int, onPin: (Int) -> Unit, ready: Boolean, onListen: () -> Unit) {
     Text(stringResource(R.string.learn_headline), style = Type.title, color = Ink.text)
-    Text(stringResource(R.string.learn_needs_receiver), style = Type.body, color = Ink.muted)
-    Text(stringResource(R.string.learn_pin), style = Type.item, color = Ink.text)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Chip(stringResource(R.string.learn_pin_white), pin == 1, { onPin(1) })
-        Chip(stringResource(R.string.learn_pin_yellow), pin == 2, { onPin(2) })
+    if (kind == DeviceKind.ATOM_S3) {
+        Text(stringResource(R.string.learn_needs_receiver), style = Type.body, color = Ink.muted)
+        Text(stringResource(R.string.learn_pin), style = Type.item, color = Ink.text)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Chip(stringResource(R.string.learn_pin_white), pin == 1, { onPin(1) })
+            Chip(stringResource(R.string.learn_pin_yellow), pin == 2, { onPin(2) })
+        }
+    } else {
+        Text(stringResource(R.string.learn_built_in), style = Type.body, color = Ink.muted)
     }
     if (state.nothingHeard) {
         Text(stringResource(R.string.learn_nothing), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = Type.body, color = Ink.danger)
     }
-    if (!ready) Text(stringResource(R.string.needs_device), style = Type.small, color = Ink.muted)
+    if (!ready) Text(stringResource(R.string.needs_device, kind.shortName), style = Type.small, color = Ink.muted)
     PrimaryButton(stringResource(R.string.learn_start), onListen, Modifier.fillMaxWidth(), Icons.Waves, enabled = ready)
 }
 

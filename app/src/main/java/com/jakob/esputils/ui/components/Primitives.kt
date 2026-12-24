@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -189,14 +190,18 @@ fun TextInput(
     icon: ImageVector? = null,
     onDone: () -> Unit = {},
     imeAction: ImeAction = ImeAction.Done,
+    max: Int = 40,
+    /** For addresses and passwords, which are not sentences. */
+    literal: Boolean = false,
 ) {
     val focus = LocalFocusManager.current
     BasicTextField(
-        value, { onValueChange(it.replace("\n", "").take(40)) }, modifier.fillMaxWidth().semantics { contentDescription = hint },
+        value, { onValueChange(it.replace("\n", "").take(max)) }, modifier.fillMaxWidth().semantics { contentDescription = hint },
         textStyle = Type.body.copy(color = Ink.text),
         singleLine = true,
         cursorBrush = SolidColor(LocalAccent.current),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = imeAction),
+        keyboardOptions = if (literal) KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = imeAction)
+        else KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = imeAction),
         keyboardActions = KeyboardActions {
             focus.clearFocus()
             onDone()

@@ -11,11 +11,18 @@ import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 
 /** The emulator has no radio, so tools/emulator_bridge.py lends it the computer's. */
-fun createTransport(context: Context): DeviceTransport =
-    if (Build.HARDWARE == "ranchu") BridgeTransport() else BleTransport(context)
+fun createHub(context: Context): DeviceHub = if (Build.HARDWARE == "ranchu") BridgeHub() else BleHub(context)
+
+private class BridgeHub : DeviceHub {
+    private val bridges = DeviceKind.entries.associateWith { BridgeTransport("esputils-bridge-${it.wire}") }
+    override fun start() = bridges.values.forEach { it.start() }
+    override fun transport(kind: DeviceKind) = bridges.getValue(kind)
+    override fun setVisible(visible: Boolean) = Unit
+    override fun focus(kind: DeviceKind) = Unit
+}
 
 /** Lines through a local socket. One that starts with `#` sets the [LinkState] instead, to look at the screens for it. */
-private class BridgeTransport : DeviceTransport {
+private class BridgeTransport(private val name: String) : DeviceTransport {
     override val state = MutableStateFlow(LinkState.SEARCHING)
     override val lines = MutableSharedFlow<String>(extraBufferCapacity = 256)
     private val writer = Executors.newSingleThreadExecutor()
@@ -23,9 +30,9 @@ private class BridgeTransport : DeviceTransport {
     @Volatile
     private var output: OutputStream? = null
 
-    override fun start() {
+    fun start() {
         thread(isDaemon = true, name = "bridge") {
-            val server = LocalServerSocket("esputils-bridge")
+            val server = LocalServerSocket(name)
             while (true) {
                 try {
                     server.accept().use { socket ->
@@ -42,7 +49,6 @@ private class BridgeTransport : DeviceTransport {
         }
     }
 
-    override fun setVisible(visible: Boolean) = Unit
     override fun retry() = Unit
     override fun reconnect() = Unit
 

@@ -13,123 +13,88 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.jakob.esputils.AppContainer
-import com.jakob.esputils.device.DeviceMessage
+import com.jakob.esputils.R
 import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.device.LinkState
-import com.jakob.esputils.device.SendSource
 import com.jakob.esputils.feature.features
-import com.jakob.esputils.feature.input.InputDome
-import com.jakob.esputils.feature.input.InputFeature
 import com.jakob.esputils.ui.home.HomeScreen
 import com.jakob.esputils.ui.stage.Backdrop
+import com.jakob.esputils.ui.stage.DevicePresence
 import com.jakob.esputils.ui.stage.DeviceStage
 import com.jakob.esputils.ui.stage.DomeSpace
-import com.jakob.esputils.ui.stage.SearchHint
+import com.jakob.esputils.ui.stage.IrDome
+import com.jakob.esputils.ui.stage.LocalStage
 import com.jakob.esputils.ui.stage.Scene
-import com.jakob.esputils.ui.stage.SendDome
+import com.jakob.esputils.ui.stage.SearchHint
 import com.jakob.esputils.ui.stage.Waves
 import com.jakob.esputils.ui.stage.rememberStageState
-import com.jakob.esputils.R
 import com.jakob.esputils.ui.stage.rippled
 import com.jakob.esputils.ui.theme.EspUtilsTheme
 import com.jakob.esputils.ui.theme.Ink
 import com.jakob.esputils.ui.theme.LocalMotion
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.merge
 
 private const val HOME = "home"
-private const val WAVE_INTERVAL_MS = 330L
 
 @Composable
 fun AppRoot(app: AppContainer) {
-    val led by app.led.config.collectAsStateWithLifecycle()
+    val device = app.device
+    val led by device.led.config.collectAsStateWithLifecycle()
     EspUtilsTheme(Color(0xFF000000 or led.color.toLong())) {
-        val motion = LocalMotion.current
-        val haptics = LocalHapticFeedback.current
-        val stage = rememberStageState(motion)
-        val device by app.session.state.collectAsStateWithLifecycle()
-        val selection by app.ir.selection.collectAsStateWithLifecycle()
-        val sending by app.ir.sending.collectAsStateWithLifecycle()
-        var buttonDown by remember { mutableStateOf(false) }
-        val atPhone by app.usb.atPhone.collectAsStateWithLifecycle()
-        val switching by app.input.switching.collectAsStateWithLifecycle()
-        val ready = device is DeviceState.Ready
-        // The device restarts to change its role. That is expected and no reason to put the lights out.
-        val connected = ready || switching != null
-        val reason = (device as? DeviceState.Offline)?.reason.takeIf { !connected }
+        val stage = rememberStageState(LocalMotion.current)
+        app.devices.values.forEach { key(it.kind) { DevicePresence(app, stage, it) } }
 
-        LaunchedEffect(connected, atPhone) {
-            stage.show(connected, atPhone, motion) { haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-        }
-        LaunchedEffect(Unit) {
-            app.session.events.collect { event ->
-                if (event is DeviceMessage.Button) {
-                    buttonDown = event.down
-                    if (event.down) haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
-                }
-                // Very short signals would be over before the effect below notices them.
-                if (event is DeviceMessage.SendStarted && motion) stage.wave()
-            }
-        }
-        LaunchedEffect(ready) { if (!ready) buttonDown = false }
+        val state by device.session.state.collectAsStateWithLifecycle()
+        val switching by device.input.switching.collectAsStateWithLifecycle()
+        val connected = state is DeviceState.Ready || switching != null
+        val reason = (state as? DeviceState.Offline)?.reason.takeIf { !connected }
         val context = LocalContext.current
         LaunchedEffect(Unit) {
-            app.library.failures.collect { Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show() }
-        }
-        LaunchedEffect(Unit) {
-            app.snippets.failures.collect { Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show() }
-        }
-        LaunchedEffect(Unit) {
-            app.input.switchFailed.collect { Toast.makeText(context, R.string.input_failed, Toast.LENGTH_LONG).show() }
-        }
-        LaunchedEffect(sending != null) {
-            if (sending == null || !motion) return@LaunchedEffect
-            while (true) {
-                delay(WAVE_INTERVAL_MS)
-                stage.wave(0.7f)
+            merge(app.library.failures, app.snippets.failures, app.radioKeys.failures).collect {
+                Toast.makeText(context, R.string.storage_failed, Toast.LENGTH_LONG).show()
             }
         }
 
         val nav = rememberNavController()
         val entry by nav.currentBackStackEntryAsState()
         val route = entry?.destination?.route ?: HOME
-        val open = features.firstOrNull { route.startsWith(it.route) }
-        val scene = open?.scene(app) ?: Scene.HOME
+        val open = features.firstOrNull { route.substringBefore('/') == it.route }
+        val scene = open?.scene(device) ?: Scene.HOME
         LaunchedEffect(scene) { stage.scene = scene }
 
         Box(Modifier.fillMaxSize().background(Ink.background)) {
             Backdrop(stage)
             Box(Modifier.fillMaxSize().rippled(stage)) {
-                DeviceStage(stage, led, sending != null, buttonDown, askForPress = reason == LinkState.PRESS_BUTTON || reason == LinkState.HOLD_BUTTON)
-                NavHost(
-                    nav, HOME, Modifier.fillMaxSize(),
-                    // Screens grow out of the port and sink back into it.
-                    enterTransition = { fadeIn(tween(260, 60)) + scaleIn(tween(340, easing = FastOutSlowInEasing), 0.94f, TransformOrigin(0.5f, 1f)) },
-                    exitTransition = { fadeOut(tween(140)) },
-                    popEnterTransition = { fadeIn(tween(260, 60)) },
-                    popExitTransition = { fadeOut(tween(180)) + scaleOut(tween(240), 0.94f, TransformOrigin(0.5f, 1f)) },
-                ) {
-                    composable(HOME) { HomeScreen(app, device) { nav.navigate(it.route) } }
-                    features.forEach { feature -> with(feature) { screens(nav, app) } }
+                DeviceStage(stage, askForPress = reason == LinkState.PRESS_BUTTON || reason == LinkState.HOLD_BUTTON)
+                CompositionLocalProvider(LocalStage provides stage) {
+                    NavHost(
+                        nav, HOME, Modifier.fillMaxSize(),
+                        // Screens grow out of the port and sink back into it.
+                        enterTransition = { fadeIn(tween(260, 60)) + scaleIn(tween(340, easing = FastOutSlowInEasing), 0.94f, TransformOrigin(0.5f, 1f)) },
+                        exitTransition = { fadeOut(tween(140)) },
+                        popEnterTransition = { fadeIn(tween(260, 60)) },
+                        popExitTransition = { fadeOut(tween(180)) + scaleOut(tween(240), 0.94f, TransformOrigin(0.5f, 1f)) },
+                    ) {
+                        composable(HOME) { if (app.loaded) HomeScreen(app, stage) { nav.navigate(it.route) } }
+                        features.forEach { feature -> with(feature) { screens(nav, app) } }
+                    }
                 }
             }
             // Lists fade out before they reach the send button.
@@ -140,14 +105,9 @@ fun AppRoot(app: AppContainer) {
             )
             Waves(stage)
             SearchHint(stage, searching = reason == LinkState.SEARCHING || reason == LinkState.CONNECTING || reason == LinkState.PAIRING)
-            if (open == InputFeature && connected) {
-                InputDome(app, stage, Modifier.align(Alignment.BottomCenter))
-            } else if (connected) {
-                SendDome(
-                    stage, selection, active = sending == SendSource.BUTTON || buttonDown,
-                    onPress = { app.ir.press() }, onRelease = app.ir::release, onTap = { app.ir.tap() },
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                )
+            if (connected) {
+                val place = Modifier.align(Alignment.BottomCenter)
+                if (open != null) open.Dome(app, stage, place) else IrDome(app, stage, place)
             }
         }
     }

@@ -96,7 +96,7 @@ private fun Explanation(app: AppContainer, switching: Boolean?) {
     val (title, detail) = when {
         switching != null -> R.string.input_switching to R.string.input_switching_detail
         device !is DeviceState.Ready -> R.string.input_offline to R.string.needs_device
-        atPhone -> R.string.input_at_phone to R.string.input_at_phone_detail
+        atPhone == app.device.kind -> R.string.input_at_phone to R.string.input_at_phone_detail
         else -> R.string.input_ready to R.string.input_ready_detail
     }
     Box(Modifier.fillMaxSize().padding(bottom = DomeSpace), contentAlignment = Alignment.BottomCenter) {
@@ -106,7 +106,7 @@ private fun Explanation(app: AppContainer, switching: Boolean?) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(stringResource(title), Modifier.semantics { heading() }, style = Type.title, color = Ink.text, textAlign = TextAlign.Center)
-            Text(stringResource(detail), Modifier.padding(top = 8.dp), style = Type.body, color = Ink.muted, textAlign = TextAlign.Center)
+            Text(stringResource(detail, app.device.kind.shortName), Modifier.padding(top = 8.dp), style = Type.body, color = Ink.muted, textAlign = TextAlign.Center)
         }
     }
 }
@@ -128,7 +128,7 @@ private fun ActiveInput(app: AppContainer) {
         }
         AnimatedVisibility(notice != null) {
             Text(
-                stringResource(notice ?: R.string.input_no_host),
+                stringResource(notice ?: R.string.input_no_host, app.device.kind.shortName),
                 Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 10.dp).background(Ink.raised, RoundedCornerShape(16.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 style = Type.small, color = Ink.text,

@@ -1,0 +1,42 @@
+// The devices. Shadows, everything behind the clear case and the light of each LED are baked, see tools/models/bake.py.
+// What depends on the angle is added here: reflections, and a little of the light in the room.
+material {
+    name : device,
+    shadingModel : lit,
+    requires : [ uv0, color ],
+    parameters : [
+        { type : sampler2d, name : look },
+        { type : sampler2d, name : ledsA },
+        { type : sampler2d, name : ledsB },
+        { type : sampler2d, name : ledsC },
+        { type : float3[9], name : led },
+        { type : float, name : light }
+    ],
+    specularAntiAliasing : true,
+    culling : back,
+    flipUV : false
+}
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec4 surface = getColor();  // roughness, metal, reflection
+        vec3 look = texture(materialParams_look, getUV0()).rgb;
+        vec3 n = getWorldNormalVector();
+        float room = 0.42 + 0.50 * max(dot(n, normalize(vec3(-0.45, 0.62, 0.70))), 0.0) + 0.22 * max(dot(n, vec3(0.80, -0.1, 0.59)), 0.0);
+        vec3 a = texture(materialParams_ledsA, getUV0()).rgb;
+        vec3 b = texture(materialParams_ledsB, getUV0()).rgb;
+        vec3 c = texture(materialParams_ledsC, getUV0()).rgb;
+        a *= a; b *= b; c *= c;  // Stored as square root
+        vec3 glow = materialParams.led[0] * a.r + materialParams.led[1] * a.g + materialParams.led[2] * a.b +
+                    materialParams.led[3] * b.r + materialParams.led[4] * b.g + materialParams.led[5] * b.b +
+                    materialParams.led[6] * c.r + materialParams.led[7] * c.g + materialParams.led[8] * c.b;
+        material.metallic = surface.g;
+        material.roughness = max(surface.r, 0.08);
+        material.reflectance = surface.b;
+        material.baseColor.rgb = look * surface.g;
+        // Reflections are dimmer deep inside, where the baked light is too.
+        float open = smoothstep(0.0, 0.12, dot(look, vec3(0.33)));
+        material.baseColor.rgb *= open;
+        material.emissive = vec4((look * (1.0 - surface.g) * room * materialParams.light) + glow, 0.0);
+    }
+}
