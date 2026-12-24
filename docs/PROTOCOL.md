@@ -14,7 +14,9 @@ Lines are cut into packets of any size. The device drops packets when its 16 KB 
 
 The device can type on whatever computer it is plugged into, so it only talks to bonded phones over an encrypted link. It accepts a new bond only for 60 s after someone touched it: any press while it knows no phone, or the button held while plugging in. The LED then pulses blue. Outside of that time every pairing attempt ends in a disconnect. Holding the button for 10 s while plugging in makes it forget all phones. It remembers 3 phones, a fourth replaces the oldest. Only LE Secure Connections (Bluetooth 4.2) is accepted. There is one connection at a time.
 
-The advertisement carries manufacturer data for company `0xFFFF`: `E5`, then a byte with bit 0 = pairing is open and bit 1 = knows a phone.
+The advertisement carries manufacturer data for company `0xFFFF`: `E5`, then a byte with bit 0 = pairing is open and bit 1 = knows a phone, then the kind of device: 1 = AtomS3 Lite, 2 = T-Embed CC1101 Plus. Firmware 2.0.0 leaves the last byte out and is an AtomS3 Lite.
+
+On the T-Embed, pairing opens with a press of the knob while it knows no phone, or in its menu (hold the side key), which can also forget all phones.
 
 ## Messages
 
@@ -54,7 +56,70 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `hid.state` | `on`, `host` (a computer recognised the device and is awake), `caps` (its caps lock). Sent on every change |
 | `hid.typed` | `ok`: false if typing was stopped or the computer went away |
 
-`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`). New features add their own message prefix and capability.
+`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`). New features add their own message prefix and capability. The [T-Embed](#t-embed-cc1101-plus) has more.
+
+## T-Embed CC1101 Plus
+
+Everything above works the same, with a built-in IR receiver (`pin` is not needed). `caps` adds `ring`, `knob`, `screen`, `power`, `fav`, `wifi`, `mic`, `sound`, `sd`, and `sub`, `nrf`, `nfc` if the chip answers. `info` adds `power`, `screen`, `knob` (mode), `fav` (revision), `sub` and `led.fx`.
+
+### App → device
+
+| `t` | Fields | Meaning |
+| --- | --- | --- |
+| `led.set` | also `fx` (`solid`, `breathe`, `comet`, `rainbow`, `knob`) | Effect of the ring |
+| `ir.arm` | also `name` | Shown on the display |
+| `screen.set` | `bri` (1–16), `text` (up to 120 bytes), `lang` (`de`, `en`), `time` (local time in seconds since 1970), all optional | Display |
+| `power.set` | `sleep` (0–240 minutes, 0 = never) | Switches off after that long without use, only on battery |
+| `power.off` | | Switches off, the side key wakes it |
+| `knob.set` | `mode` (`volume`, `scroll`, `slides`) | What the knob does while the device is a keyboard |
+| `fav.clear`, `fav.add`, `fav.save` | `fav.add`: `name` and `ir` or `sub` (a signal). `fav.save`: `rev` | Replaces the favourites that the knob chooses and sends, at most 24. Stored with `fav.save`; the revision comes back in `info` |
+| `sub.send`, `sub.hold` | `sig` | Sends by radio, once or until `sub.release` or 700 ms without `sub.keep`. Never longer than 4 s |
+| `sub.keep`, `sub.release` | | Like `ir.keep` and `ir.release` |
+| `sub.listen` | `on`, `hz`, `timeout` (500–300000 ms) | Listens for remotes (OOK) on one frequency |
+| `sub.scan` | `on`, `from`, `to` (Hz, at most 150 MHz apart) | Measures the strength across a band until stopped |
+| `sub.set` | `power` (0–2) | Transmission power |
+| `nrf.scan` | `on` | Measures how busy 2400–2525 MHz is. Strength only, nothing is received |
+| `wifi.scan` | | Answered with `wifi.nets` |
+| `nfc.scan` | `on` | Waits for tags |
+| `nfc.write` | `ndef` (hex) | Writes to the next tag, if it is empty or holds NDEF |
+| `nfc.emulate` | `on`, `ndef` (hex) | Acts as a read-only tag (type 4) |
+| `nfc.stop` | | Ends any of the three |
+| `mic.listen` | `on`, `rec` | Measures the level, with `rec` also records to `/EspUtils`. Display and ring show it the whole time |
+| `sound.tone` | `tones` (list of `[hz, ms]`), `vol` (0–100) | |
+| `sound.play` | `path` (WAV on the card), `vol` | |
+| `sound.find` | `vol` | Beeps and flashes |
+| `sound.stop` | | |
+| `fs.info` | | Answered with the size of the card |
+| `fs.list` | `path`, `from` | Answered with `items` (`n` name, `d` folder, `s` size) and `next` if there are more |
+| `fs.get` | `path`, `off` | Answered with `size`, `off` and `data` (Base64, 3072 bytes at most) |
+| `fs.put` | `path`, `off`, `data` | Writes a new file piece by piece, only in `/EspUtils`. Existing files are never overwritten |
+| `fs.del` | `path` | Only in `/EspUtils` |
+| `test.screen`, `test.knob`, `test.menu` | `y`, `rows` / `d` / `item` | For the hardware test |
+
+### Device → app
+
+| `t` | Fields |
+| --- | --- |
+| `power.state` | `pct`, `mv`, `ma` (positive: charging), `min` (minutes left), `usb`, `chg`, `full`, `sleep` |
+| `knob` | `d`: steps, positive to the right |
+| `key` | `long`: the side key |
+| `sub.sent` | like `ir.sent` |
+| `sub.signal` | `hz`, `rssi`, `raw`, `rolling`: looks like a changing code |
+| `sub.level` | `rssi` while listening |
+| `sub.spectrum` | `from`, `to`, `rssi`: 96 values in dBm |
+| `nrf.spectrum` | `level`: 126 values 0–255, one per MHz |
+| `wifi.nets` | `nets`: `ssid`, `ch`, `rssi`, `sec` |
+| `nfc.tag` | `uid`, `sak`, `atqa`, `type`, `size`, `writable`, `ndef` |
+| `nfc.written` | `ok`, `code` |
+| `nfc.read` | Someone read the emulated tag |
+| `mic.level` | `db`, `bands`: 24 values 0–255 |
+| `mic.idle` | `file` after recording, `error` |
+| `sound.idle` | `error` |
+| `sub.idle`, `nrf.idle`, `nfc.idle` | The module stopped |
+
+A radio signal is `{"hz": 433920000, "raw": [350, 1050, …], "rep": 5, "tag": 1}`: 8–1200 entries, on and off alternating, at least 40 µs each, 1–20 repeats, at most 1 s per repeat. The firmware only sends in 433.05–434.79 MHz and 868.0–868.6 MHz and answers `band` otherwise. It also keeps the share of time that is allowed there, and refuses changing codes with `rolling`.
+
+Codes: `busy` (the module or the shared bus is in use), `no_chip`, `no_card`, `band`, `full`, `storage`, `exists`, `read_only`, `protected`, `lost` (tag gone), `not_ndef`, `too_long`, `not_written`, `not_found`, `failed`, and `bad_…` for wrong fields.
 
 ## Signal
 

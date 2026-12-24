@@ -49,7 +49,7 @@ std::shared_ptr<SubSignal> SubSignal::parse(JsonObjectConst in, const char *&err
 namespace subghz {
 namespace {
 constexpr uint32_t kKeepAliveMs = 700;
-constexpr uint32_t kMaxHoldMs = 4000;
+constexpr uint32_t kMaxSendMs = 4000;  // Per press, held or not.
 constexpr uint32_t kGapUs = 4000;       // A longer pause ends a frame.
 constexpr uint32_t kNoiseUs = 90;       // Remotes use 150 µs and more.
 constexpr size_t kMinEntries = 20, kMaxEntries = 600;
@@ -182,8 +182,8 @@ void report(const Job &job, const char *phase, int frames) {
   ble_link::send(doc);
 }
 
-bool stillHeld(const Job &job, uint32_t startedAt) {
-  if (heldJob != job.number || latestJob != job.number || millis() - startedAt > kMaxHoldMs) return false;
+bool stillHeld(const Job &job) {
+  if (heldJob != job.number || latestJob != job.number) return false;
   return job.source == Source::kButton || millis() - lastAlive < kKeepAliveMs;
 }
 
@@ -225,7 +225,8 @@ void transmit(const Job &job) {
   delay(2);
   const uint32_t startedAt = millis();
   int sent = 0;
-  while (sent < job.signal->repeat || stillHeld(job, startedAt)) {
+  while (sent < job.signal->repeat || stillHeld(job)) {
+    if (sent && millis() - startedAt + frameMs > kMaxSendMs) break;
     if (!takeBudget(job.signal->hz, frameMs)) break;
     rmt_transmit_config_t once{};
     if (rmt_transmit(channel, encoder, symbols.data(), symbols.size() * sizeof(symbols[0]), &once) != ESP_OK ||

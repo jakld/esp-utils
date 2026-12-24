@@ -94,7 +94,7 @@ import kotlinx.coroutines.launch
 
 /** One page per device. The models behind it follow the finger. */
 @Composable
-fun HomeScreen(app: AppContainer, stage: StageState, onOpen: (Feature) -> Unit) {
+fun HomeScreen(app: AppContainer, stage: StageState, onAbout: () -> Unit, onOpen: (Feature) -> Unit) {
     val devices = remember { app.devices.values.toList() }
     val pager = rememberPagerState(devices.indexOf(app.device)) { devices.size }
     val scope = rememberCoroutineScope()
@@ -107,17 +107,20 @@ fun HomeScreen(app: AppContainer, stage: StageState, onOpen: (Feature) -> Unit) 
         }
     }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        DeviceNames(devices, pager.currentPage) { page -> scope.launch { pager.animateScrollToPage(page) } }
+        Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            DeviceNames(devices, pager.currentPage, Modifier.weight(1f)) { page -> scope.launch { pager.animateScrollToPage(page) } }
+            IconButton(Icons.Info, stringResource(R.string.about_title), onAbout, tint = Ink.faint)
+        }
         HorizontalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page -> DevicePage(app, devices[page], onOpen) }
     }
 }
 
 /** Says that there is more than one device, and which one this is. */
 @Composable
-private fun DeviceNames(devices: List<Device>, current: Int, onSelect: (Int) -> Unit) {
+private fun DeviceNames(devices: List<Device>, current: Int, modifier: Modifier, onSelect: (Int) -> Unit) {
     val label = stringResource(R.string.home_devices)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp).semantics { contentDescription = label }.selectableGroup(),
+        modifier.padding(start = 12.dp).semantics { contentDescription = label }.selectableGroup(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         devices.forEachIndexed { i, device ->

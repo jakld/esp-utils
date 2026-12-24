@@ -9,7 +9,9 @@ import com.jakob.esputils.device.Wire
 import com.jakob.esputils.feature.ir.RemoteLibrary
 import com.jakob.esputils.feature.radio.RadioLibrary
 import com.jakob.esputils.ir.toWave
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,8 +41,9 @@ class PanelController(
     private val radio: RadioLibrary,
     file: File,
     private val scope: CoroutineScope,
+    io: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    private val store = ListStore(file, { JSONObject().put("source", it.source).put("button", it.button) }, { Favourite(it.getString("source"), it.optString("button")) })
+    private val store = ListStore(file, { JSONObject().put("source", it.source).put("button", it.button) }, { Favourite(it.getString("source"), it.optString("button")) }, io)
     val favourites = store.items
 
     private val _config = MutableStateFlow(PanelConfig())
@@ -50,7 +53,7 @@ class PanelController(
     val knob: StateFlow<KnobMode> = _knob.asStateFlow()
 
     /** A favourite with everything the device needs to send it. */
-    private data class Entry(val name: String, val signal: JSONObject, val radio: Boolean, val hash: Int)
+    private data class Entry(val name: String, val signal: JSONObject, val radio: Boolean)
 
     fun start() {
         scope.launch { store.load() }
@@ -82,12 +85,14 @@ class PanelController(
     }
 
     private fun resolve(favourite: Favourite): Entry? = if (favourite.isRadio) {
-        radio.keys.value?.firstOrNull { it.id == favourite.source }?.takeIf { it.signal.sendable }?.let { Entry(it.name, it.signal.toJson(), true, it.hashCode()) }
+        radio.keys.value?.firstOrNull { it.id == favourite.source }?.takeIf { it.signal.sendable }?.let { Entry(it.name, it.signal.toJson(), true) }
     } else {
-        remotes.find(favourite.source)?.buttons?.firstOrNull { it.name == favourite.button }?.let { Entry(it.name, Wire.wave(it.code.toWave()), false, it.hashCode()) }
+        remotes.find(favourite.source)?.buttons?.firstOrNull { it.name == favourite.button }?.let { Entry(it.name, Wire.wave(it.code.toWave()), false) }
     }
 
-    private fun revision(entries: List<Entry>): Long = if (entries.isEmpty()) 0 else entries.map { it.hash }.hashCode().toLong() and 0x7FFFFFFF or 1
+    /** The same list has the same number after a restart as well, so it is built from text. An enum has another hash every time. */
+    private fun revision(entries: List<Entry>): Long =
+        if (entries.isEmpty()) 0 else entries.joinToString("\n") { it.name + it.signal }.hashCode().toLong() and 0x7FFFFFFF or 1
 
     private suspend fun push(entries: List<Entry>) {
         if (!session.request(Wire.message("fav.clear"))) return

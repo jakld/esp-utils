@@ -16,6 +16,8 @@ class FakeTransport(private val answers: Boolean = true, private val protocol: I
     /** Error codes for messages that are refused. */
     val rejected = mutableMapOf<String, String>()
     var hid = false
+    val capabilities = mutableListOf("hid")
+    var favourites = 0L
 
     val types get() = sent.map { it.getString("t") }
 
@@ -32,7 +34,7 @@ class FakeTransport(private val answers: Boolean = true, private val protocol: I
         val type = message.getString("t")
         if (type == "hello") {
             lines.tryEmit(
-                """{"t":"info","proto":$protocol,"fw":"2.0.0","board":"atoms3-lite","caps":["hid"],"led":{"mode":"on","color":"112233","bri":50},"hid":{"on":$hid,"host":$hid,"caps":false}}""",
+                """{"t":"info","proto":$protocol,"fw":"2.0.0","board":"atoms3-lite","fav":$favourites,"caps":["${capabilities.joinToString("\",\"")}"],"led":{"mode":"on","color":"112233","bri":50},"hid":{"on":$hid,"host":$hid,"caps":false}}""",
             )
         }
         val id = message.optInt("id", -1)

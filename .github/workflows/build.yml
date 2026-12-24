@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pipx install platformio==6.2.0
-      - run: pio run -d firmware -e atoms3-lite
+      - run: pio run -d firmware -e atoms3-lite -e t-embed-cc1101
 
   release:
     name: Release files
@@ -100,7 +100,7 @@ jobs:
           PROPS
       - run: ./gradlew assembleRelease ${{ env.VERSION_ARGS }}
       - run: pipx install platformio==6.2.0
-      - run: pio run -d firmware -e atoms3-lite
+      - run: pio run -d firmware -e atoms3-lite -e t-embed-cc1101
       - name: Collect files
         run: |
           v="${FILE_VERSION#v}"; v="${v:0:16}"
@@ -108,7 +108,9 @@ jobs:
           test -n "$fw"
           mkdir dist
           # Bootloader, partition table and firmware in one file, for address 0x0.
-          cp firmware/.pio/build/atoms3-lite/firmware.factory.bin "dist/EspUtils-firmware-$fw.bin"
+          for board in atoms3-lite t-embed-cc1101; do
+            cp "firmware/.pio/build/$board/firmware.factory.bin" "dist/EspUtils-firmware-$board-$fw.bin"
+          done
           for f in app/build/outputs/apk/release/*.apk; do
             case "$f" in
               *unsigned*) cp "$f" "dist/EspUtils-$v-unsigned.apk" ;;

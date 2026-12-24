@@ -274,7 +274,7 @@
     <string name="radio_power_low">Niedrig</string>
     <string name="radio_power_mid">Mittel</string>
     <string name="radio_power_high">Hoch</string>
-    <string name="radio_limits">Nutze das nur für Geräte, die dir gehören. Der T-Embed sendet höchstens eine Sekunde lang und nur dort, wo es in der EU ohne Anmeldung erlaubt ist.</string>
+    <string name="radio_limits">Nutze das nur für Geräte, die dir gehören. Der T-Embed sendet höchstens vier Sekunden lang und nur dort, wo es in der EU ohne Anmeldung erlaubt ist.</string>
     <string name="radio_name">Name, zum Beispiel Schreibtischlampe an</string>
     <string name="radio_record_title">Welche Taste?</string>
     <string name="radio_record_how">Wähl die Frequenz, die auf der Fernbedienung steht, meistens 433,92 MHz. Halte sie dann nah an den T-Embed und drück die Taste zweimal.</string>
@@ -407,4 +407,13 @@
     </plurals>
     <string name="battery_volt">%1$.2f V</string>
     <string name="ir_learn_built_in">Fernbedienung mit dem eingebauten Empfänger aufnehmen</string>
+    <string name="about_title">Über die App</string>
+    <string name="about_version">EspUtils %1$s</string>
+    <string name="about_offline">Funktioniert offline. Die App hat keinen Internetzugriff und sammelt nichts.</string>
+    <string name="about_parts">Enthalten</string>
+    <string name="about_app">Diese App</string>
+    <string name="about_filament">Zeichnet die 3D-Modelle</string>
+    <string name="about_android">Android-Bibliotheken</string>
+    <string name="about_font">Schrift</string>
+    <string name="about_codes">Infrarot-Codes</string>
 </resources>

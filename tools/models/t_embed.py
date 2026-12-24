@@ -219,9 +219,8 @@ def build():
             v = sheet.data.vertices[sheet.data.loops[li].vertex_index].co
             uv.data[li].uv = ((v.x + 17.5) / 35, (v.y + 6.7) / 13.4)
     onto_side(move(sheet, Matrix.Translation((0, -12.7, 0))), -12.5, -18.7, -math.pi / 2)
-    for i in range(6):
-        t = i / 5
-        cylinder("wire", 0.55, -17 + 7 * t, -15 + 7 * t, (27 + 1.8 * i, -14.5 + 1.2 * t), red if i % 2 == 0 else red, seg=12)
+    wire("wire", [(22, -14.4, -16.8), (26, -14.9, -16.2), (31, -14.6, -12.6), (36, -13.0, -9.6), (39, -9.5, -8.8)], 0.5, red)
+    wire("wire", [(22, -14.2, -17.6), (27, -14.6, -17.3), (32.5, -14.1, -13.8), (37, -12.2, -10.6), (39, -8.5, -9.4)], 0.5, black)
     box("speaker", (17, 1.2, 11), (9.5, 16.2, -12.7), black, 0.4)
     for x in (-30.5, 30.5):
         for y in (-12.3, 12.3):

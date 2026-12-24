@@ -275,7 +275,7 @@
     <string name="radio_power_low">Low</string>
     <string name="radio_power_mid">Medium</string>
     <string name="radio_power_high">High</string>
-    <string name="radio_limits">Only use this for devices that belong to you. The T-Embed sends for one second at most, and only where the EU allows it without a licence.</string>
+    <string name="radio_limits">Only use this for devices that belong to you. The T-Embed sends for four seconds at most, and only where the EU allows it without a licence.</string>
     <string name="radio_name">Name, such as desk lamp on</string>
     <string name="radio_record_title">Which button?</string>
     <string name="radio_record_how">Pick the frequency printed on your remote, most use 433.92 MHz. Then hold the remote close to the T-Embed and press the button twice.</string>
@@ -408,4 +408,13 @@
     </plurals>
     <string name="battery_volt">%1$.2f V</string>
     <string name="ir_learn_built_in">Record a remote with the built-in receiver</string>
+    <string name="about_title">About</string>
+    <string name="about_version">EspUtils %1$s</string>
+    <string name="about_offline">Works offline. The app has no internet access and collects nothing.</string>
+    <string name="about_parts">Made with</string>
+    <string name="about_app">This app</string>
+    <string name="about_filament">Draws the 3D models</string>
+    <string name="about_android">Android libraries</string>
+    <string name="about_font">Font</string>
+    <string name="about_codes">Infrared codes</string>
 </resources>

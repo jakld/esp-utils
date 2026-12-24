@@ -77,6 +77,20 @@ def turned(name, profile, at=(0, 0), material=None, seg=96):
     return loft(name, [(circle(max(r, 0.01), seg, at), z) for r, z in profile], material)
 
 
+def wire(name, points, r, material=None):
+    """A cable through the points, softly bent."""
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions, curve.bevel_depth, curve.bevel_resolution, curve.resolution_u = "3D", r, 3, 8
+    line = curve.splines.new("BEZIER")
+    line.bezier_points.add(len(points) - 1)
+    for point, at in zip(line.bezier_points, points): point.co, point.handle_left_type, point.handle_right_type = at, "AUTO", "AUTO"
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(obj)
+    return link(name, mesh, material)
+
+
 def text(name, body, size, at, material, depth=0.05, rotate=0.0, align="CENTER"):
     curve = bpy.data.curves.new(name, "FONT")
     curve.font = bpy.data.fonts.load(FONT, check_existing=True)

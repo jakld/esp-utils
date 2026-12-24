@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.1.0
+
+A second device: the LilyGO T-Embed CC1101 Plus. Swipe the model on the start screen to switch between the two, both can be connected at once.
+
+- T-Embed CC1101 Plus, with its own firmware:
+  - Infrared, light, keyboard and mouse as on the AtomS3, learning without an extra receiver
+  - Radio remotes at 433 and 868 MHz: record, save, send, import `.sub` files
+  - NFC: read tags, write links, texts and Wi-Fi access to your own, act as a tag
+  - Spectrum of 2.4 GHz, 433 and 868 MHz, and Wi-Fi networks nearby
+  - Sound level, recording to the memory card, tones, WAV files, find the device
+  - Files on the memory card
+  - Display with clock and your own text, favourites on the knob, battery
+- Both devices are now shown as detailed 3D models, on every Android version. The T-Embed glows from the inside, its display shows what the real one shows
+- Effects for the light ring
+- About page with version and licences
+
+### Update
+
+Install the new app over the old one. Remotes and texts stay. An AtomS3 with firmware 2.0.0 keeps working and needs no update.
+
+For the T-Embed, flash `EspUtils-firmware-t-embed-cc1101-2.1.0.bin`. This replaces the firmware on it, for example Bruce. The [README](https://github.com/jakld/esp-utils#set-up-the-device) shows how.
+
+### Good to know
+
+- Radio only sends where the EU allows it without a licence. Changing codes, as used by cars and garages, are recognised but not sent.
+- The app is larger because of the 3D engine.
+
 ## 2.0.0
 
 The AtomS3 is now controlled over Bluetooth and can be plugged in anywhere. New: it can be the keyboard and mouse of the computer it is plugged into.

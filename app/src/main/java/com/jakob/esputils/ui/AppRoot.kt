@@ -34,6 +34,7 @@ import com.jakob.esputils.R
 import com.jakob.esputils.device.DeviceState
 import com.jakob.esputils.device.LinkState
 import com.jakob.esputils.feature.features
+import com.jakob.esputils.ui.about.AboutScreen
 import com.jakob.esputils.ui.home.HomeScreen
 import com.jakob.esputils.ui.stage.Backdrop
 import com.jakob.esputils.ui.stage.DevicePresence
@@ -52,6 +53,7 @@ import com.jakob.esputils.ui.theme.LocalMotion
 import kotlinx.coroutines.flow.merge
 
 private const val HOME = "home"
+private const val ABOUT = "about"
 
 @Composable
 fun AppRoot(app: AppContainer) {
@@ -76,7 +78,7 @@ fun AppRoot(app: AppContainer) {
         val entry by nav.currentBackStackEntryAsState()
         val route = entry?.destination?.route ?: HOME
         val open = features.firstOrNull { route.substringBefore('/') == it.route }
-        val scene = open?.scene(device) ?: Scene.HOME
+        val scene = open?.scene(device) ?: if (route == ABOUT) Scene.HIDDEN else Scene.HOME
         LaunchedEffect(scene) { stage.scene = scene }
 
         Box(Modifier.fillMaxSize().background(Ink.background)) {
@@ -92,7 +94,8 @@ fun AppRoot(app: AppContainer) {
                         popEnterTransition = { fadeIn(tween(260, 60)) },
                         popExitTransition = { fadeOut(tween(180)) + scaleOut(tween(240), 0.94f, TransformOrigin(0.5f, 1f)) },
                     ) {
-                        composable(HOME) { if (app.loaded) HomeScreen(app, stage) { nav.navigate(it.route) } }
+                        composable(HOME) { if (app.loaded) HomeScreen(app, stage, { nav.navigate(ABOUT) }) { nav.navigate(it.route) } }
+                        composable(ABOUT) { AboutScreen { nav.popBackStack() } }
                         features.forEach { feature -> with(feature) { screens(nav, app) } }
                     }
                 }
