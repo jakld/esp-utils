@@ -14,11 +14,12 @@ A second device: the LilyGO T-Embed CC1101 Plus. Swipe the model on the start sc
   - Display with clock and your own text, favourites on the knob, battery
 - Both devices are now shown as detailed 3D models, on every Android version. The T-Embed glows from the inside, its display shows what the real one shows
 - Effects for the light ring
+- The app recognises your device by a key, so nobody nearby can imitate it to read what you type
 - About page with version and licences
 
 ### Update
 
-Install the new app over the old one. Remotes and texts stay. An AtomS3 with firmware 2.0.0 keeps working and needs no update.
+Install the new app over the old one. Remotes and texts stay. An AtomS3 with firmware 2.0.0 keeps working. Update it as well, so that the app can check that it is really yours: flash `EspUtils-firmware-atoms3-lite-2.1.0.bin`. This erases its settings and pairings, so remove “EspUtils” in the phone's Bluetooth settings and pair again.
 
 For the T-Embed, flash `EspUtils-firmware-t-embed-cc1101-2.1.0.bin`. This replaces the firmware on it, for example Bruce. The [README](https://github.com/jakld/esp-utils#set-up-the-device) shows how.
 

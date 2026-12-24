@@ -18,6 +18,20 @@ The advertisement carries manufacturer data for company `0xFFFF`: `E5`, then a b
 
 On the T-Embed, pairing opens with a press of the knob while it knows no phone, or in its menu (hold the side key), which can also forget all phones.
 
+## Identity
+
+An address and a name can be copied. So that the app does not type into a device that only pretends to be the user's, each device has a P-256 key pair. It is made when it is asked for the first time, and the private key never leaves the device. Capability: `auth`.
+
+After `info`, the app sends `{"t":"auth","id":1,"nonce":"…"}` with 32 random bytes in hex. The device answers `{"t":"auth","id":1,"key":"…","sig":"…"}`: the public key as an uncompressed point, and the DER signature (ECDSA with SHA-256) of the text `EspUtils device 1` followed by the 32 bytes, both in hex. Errors: `bad_nonce`, `storage`, `failed`.
+
+- The app remembers the first key it sees for each kind of device. Another key needs the user's consent. Until then the app sends nothing but `hello` and `auth`.
+- The answer only counts for the connection it came through.
+- The device answers bonded phones over an encrypted link only, so an impostor cannot have the real one answer for it.
+- Firmware 2.0.0 has no key. The app accepts that until it has seen a key for this kind of device, and says so before the keyboard is turned on.
+- Writing the firmware file to address `0x0` erases the key along with all settings. Uploading with PlatformIO keeps it.
+
+What this does not cover: somebody who is nearby and imitates the device during the very first connection, somebody who has the device in their hands (the key is not encrypted in flash), and another phone that is paired with it.
+
 ## Messages
 
 Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or `{"t":"err","id":1,"code":"bad_signal"}`.
@@ -27,6 +41,7 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `t` | Fields | Meaning |
 | --- | --- | --- |
 | `hello` | | Answered with `info` |
+| `auth` | `nonce` (64 hex digits) | Proves the [identity](#identity) of the device |
 | `led.set` | `mode` (`on`, `dip`, `flash`), `color` (`RRGGBB`), `bri` (0–255), all optional | Changes the LED, stored in flash 1.5 s after the last change |
 | `ir.arm` | `sig` | Selects what the physical button sends. If the signal is refused, nothing is armed |
 | `ir.disarm` | | Button sends nothing |
@@ -56,7 +71,7 @@ Every request may carry an `id`. The answer repeats it: `{"t":"ack","id":1}` or 
 | `hid.state` | `on`, `host` (a computer recognised the device and is awake), `caps` (its caps lock). Sent on every change |
 | `hid.typed` | `ok`: false if typing was stopped or the computer went away |
 
-`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`). New features add their own message prefix and capability. The [T-Embed](#t-embed-cc1101-plus) has more.
+`caps` lists what the firmware can do (`button`, `led`, `ir.tx`, `ir.learn`, `hid`, `auth`). New features add their own message prefix and capability. The [T-Embed](#t-embed-cc1101-plus) has more.
 
 ## T-Embed CC1101 Plus
 

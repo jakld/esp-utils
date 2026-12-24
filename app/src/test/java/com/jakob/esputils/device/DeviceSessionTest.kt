@@ -1,5 +1,6 @@
 package com.jakob.esputils.device
 
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -17,7 +18,7 @@ class DeviceSessionTest {
     @Test
     fun `is ready after the handshake and forgets the device when it is gone`() = runTest {
         val transport = FakeTransport()
-        val session = DeviceSession(transport, backgroundScope).apply { start() }
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope).apply { start() }
         runCurrent()
         assertEquals(DeviceState.Offline(LinkState.SEARCHING), session.state.value)
         transport.state.value = LinkState.OPEN
@@ -32,7 +33,7 @@ class DeviceSessionTest {
     @Test
     fun `says what is missing`() = runTest {
         val transport = FakeTransport()
-        val session = DeviceSession(transport, backgroundScope).apply { start() }
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope).apply { start() }
         listOf(LinkState.BLUETOOTH_OFF, LinkState.NEEDS_PERMISSION, LinkState.PRESS_BUTTON, LinkState.FORGOTTEN).forEach {
             transport.state.value = it
             runCurrent()
@@ -44,7 +45,7 @@ class DeviceSessionTest {
     fun `recognises another protocol version`() = runTest {
         for (version in listOf(1, 3)) {
             val transport = FakeTransport(protocol = version)
-            val session = DeviceSession(transport, backgroundScope).apply { start() }
+            val session = DeviceSession(transport, FakeKeys(), backgroundScope).apply { start() }
             runCurrent()
             transport.state.value = LinkState.OPEN
             advanceTimeBy(100)
@@ -55,7 +56,7 @@ class DeviceSessionTest {
     @Test
     fun `starts over when the device does not answer`() = runTest {
         val transport = FakeTransport(answers = false)
-        val session = DeviceSession(transport, backgroundScope).apply { start() }
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope).apply { start() }
         runCurrent()
         transport.state.value = LinkState.OPEN
         advanceTimeBy(10_000)
@@ -66,7 +67,7 @@ class DeviceSessionTest {
     @Test
     fun `requests report success, refusal and a lost connection`() = runTest {
         val transport = FakeTransport()
-        val session = DeviceSession(transport, backgroundScope).apply { start() }
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope).apply { start() }
         runCurrent()
         assertFalse("nothing connected", session.request(Wire.message("x")))
         transport.state.value = LinkState.OPEN
@@ -76,7 +77,7 @@ class DeviceSessionTest {
         assertFalse(session.request(Wire.message("x")))
 
         val mute = FakeTransport(answers = false)
-        val waiting = DeviceSession(mute, backgroundScope).apply { start() }
+        val waiting = DeviceSession(mute, FakeKeys(), backgroundScope).apply { start() }
         runCurrent()
         mute.state.value = LinkState.OPEN
         runCurrent()

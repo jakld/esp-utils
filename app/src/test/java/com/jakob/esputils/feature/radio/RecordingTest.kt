@@ -1,6 +1,7 @@
 package com.jakob.esputils.feature.radio
 
 import com.jakob.esputils.FakePreferences
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.LinkState
@@ -21,7 +22,7 @@ class RecordingTest {
     private val transport = FakeTransport()
 
     private fun TestScope.listening(): RadioController {
-        val session = DeviceSession(transport, backgroundScope)
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope)
         val library = RadioLibrary(folder.root.resolve("radio.json"), StandardTestDispatcher(testScheduler))
         return RadioController(session, library, FakePreferences.create(), backgroundScope).also {
             it.start()

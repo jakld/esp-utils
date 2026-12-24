@@ -1,6 +1,7 @@
 package com.jakob.esputils.feature.input
 
 import com.jakob.esputils.FakePreferences
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.LinkState
@@ -25,7 +26,7 @@ class InputControllerTest {
     private val transport = FakeTransport()
 
     private fun TestScope.controller(on: Boolean = true): InputController {
-        val session = DeviceSession(transport, backgroundScope)
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope)
         val input = InputController(session, FakePreferences.create(), backgroundScope)
         transport.hid = on
         input.start()

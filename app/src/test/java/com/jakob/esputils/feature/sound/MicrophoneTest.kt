@@ -1,5 +1,6 @@
 package com.jakob.esputils.feature.sound
 
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.LinkState
@@ -16,7 +17,7 @@ class MicrophoneTest {
     private val transport = FakeTransport()
 
     private fun TestScope.connected(): SoundController {
-        val session = DeviceSession(transport, backgroundScope)
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope)
         return SoundController(session, backgroundScope).also {
             it.start()
             session.start()

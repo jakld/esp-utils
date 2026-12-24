@@ -107,6 +107,10 @@ private fun Explanation(app: AppContainer, switching: Boolean?) {
         ) {
             Text(stringResource(title), Modifier.semantics { heading() }, style = Type.title, color = Ink.text, textAlign = TextAlign.Center)
             Text(stringResource(detail, app.device.kind.shortName), Modifier.padding(top = 8.dp), style = Type.body, color = Ink.muted, textAlign = TextAlign.Center)
+            if ((device as? DeviceState.Ready)?.verified == false) Text(
+                stringResource(R.string.input_unverified, app.device.kind.shortName), Modifier.padding(top = 12.dp),
+                style = Type.small, color = Ink.text, textAlign = TextAlign.Center,
+            )
         }
     }
 }

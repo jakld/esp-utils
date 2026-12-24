@@ -1,6 +1,7 @@
 package com.jakob.esputils.feature.led
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.data.AppPreferences
 import com.jakob.esputils.device.DeviceSession
@@ -27,7 +28,7 @@ class LedControllerTest {
     private fun TestScope.controller(): LedController {
         val io = CoroutineScope(backgroundScope.coroutineContext + StandardTestDispatcher(testScheduler))
         val prefs = AppPreferences(PreferenceDataStoreFactory.create(scope = io) { folder.root.resolve("led.preferences_pb") })
-        val session = DeviceSession(transport, backgroundScope)
+        val session = DeviceSession(transport, FakeKeys(), backgroundScope)
         return LedController(session, prefs, backgroundScope).also {
             it.start()
             session.start()

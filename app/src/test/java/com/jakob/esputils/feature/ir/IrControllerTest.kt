@@ -1,6 +1,7 @@
 package com.jakob.esputils.feature.ir
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.data.AppPreferences
 import com.jakob.esputils.device.DeviceSession
@@ -40,7 +41,7 @@ class IrControllerTest {
                 folder.root.resolve("${System.nanoTime()}.preferences_pb")
             },
         )
-        private val session = DeviceSession(transport, scope.backgroundScope)
+        private val session = DeviceSession(transport, FakeKeys(), scope.backgroundScope)
         val controller = IrController(session, library, prefs, scope.backgroundScope)
 
         fun start() {

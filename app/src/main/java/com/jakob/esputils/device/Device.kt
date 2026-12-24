@@ -22,7 +22,7 @@ class Device(
     settings: AppPreferences, files: File, scope: CoroutineScope,
 ) {
     private val prefs = settings.of(kind)
-    val session = DeviceSession(transport, scope)
+    val session = DeviceSession(transport, prefs, scope)
     val led = LedController(session, prefs, scope)
     val ir = IrController(session, remotes, prefs, scope)
     val input = InputController(session, prefs, scope)

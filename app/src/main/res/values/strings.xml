@@ -15,6 +15,11 @@
     <string name="home_allow">Allow access</string>
     <string name="home_firmware">Different firmware</string>
     <string name="home_firmware_detail">App and %1$s need the same version. Get the firmware at github.com/jakld/esp-utils.</string>
+    <string name="home_stranger">Is this yours?</string>
+    <string name="home_stranger_detail">This %1$s has a new key. Normal if you flashed or replaced it. If not, someone may be imitating yours.</string>
+    <string name="home_no_proof_detail">This %1$s cannot identify itself. If its firmware is old, update it. If not, someone may be imitating yours.</string>
+    <string name="home_trust">It is mine</string>
+    <string name="input_unverified">The app cannot check whether this really is your %1$s. Firmware 2.1 makes that possible.</string>
     <string name="home_retry">Try again</string>
     <string name="home_ready">Connected</string>
     <string name="home_ready_detail">%1$s, firmware %2$s</string>

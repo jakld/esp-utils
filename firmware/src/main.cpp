@@ -6,6 +6,7 @@
 #include "board.h"
 #include "extras.h"
 #include "hid.h"
+#include "identity.h"
 #include "ir_rx.h"
 #include "ir_signal.h"
 #include "ir_tx.h"
@@ -81,7 +82,7 @@ void sendInfo(int id) {
   static const uint32_t boot = esp_random();  // Tells the app that the chip restarted and forgot the armed signal.
   doc["boot"] = boot;
   // Features check these, so an app update can cope with older firmware.
-  for (const char *cap : {"button", "led", "ir.tx", "ir.learn", "hid"}) doc["caps"].add(cap);
+  for (const char *cap : {"button", "led", "ir.tx", "ir.learn", "hid", "auth"}) doc["caps"].add(cap);
   led::describe(doc["led"].to<JsonObject>());
   hid::describe(doc["hid"].to<JsonObject>());
   doc["armed"] = armed != nullptr;
@@ -120,7 +121,13 @@ void onMessage(JsonDocument &doc) {
   const char *error = nullptr;
 
   if (type == "hello") return sendInfo(id);
-  if (type == "led.set") {
+  if (type == "auth") {
+    JsonDocument reply;
+    reply["t"] = "auth";
+    if (id >= 0) reply["id"] = id;
+    error = identity::prove(doc.as<JsonObjectConst>(), reply.as<JsonObject>());
+    if (!error) return ble_link::send(reply);
+  } else if (type == "led.set") {
     error = led::apply(doc.as<JsonObjectConst>());
   } else if (type == "ir.arm") {
     // A refused signal also disarms: the button must never send something other than what the app shows.

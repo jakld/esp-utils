@@ -220,6 +220,7 @@ private data class Headline(val kind: DeviceKind, val state: DeviceState, val si
     fun texts(): Pair<Int, Int> = if (switching) R.string.input_switching to R.string.input_switching_detail else when (state) {
         is DeviceState.Ready -> R.string.home_ready to R.string.home_ready_detail
         DeviceState.WrongFirmware -> R.string.home_firmware to R.string.home_firmware_detail
+        is DeviceState.Unverified -> R.string.home_stranger to if (state.key != null) R.string.home_stranger_detail else R.string.home_no_proof_detail
         is DeviceState.Offline -> when (state.reason) {
             LinkState.BLUETOOTH_OFF -> R.string.home_bluetooth to R.string.home_bluetooth_detail
             LinkState.NEEDS_PERMISSION -> R.string.home_permission to R.string.home_permission_detail
@@ -257,6 +258,7 @@ private fun HelpButton(device: Device, state: DeviceState) {
     }
     val (label, action) = when (state) {
         DeviceState.WrongFirmware -> R.string.home_retry to device.session::retry
+        is DeviceState.Unverified -> R.string.home_retry to device.session::retry
         is DeviceState.Offline -> when (state.reason) {
             LinkState.NEEDS_PERMISSION -> R.string.home_allow to { permissions.launch(bluetoothPermissions) }
             LinkState.BLUETOOTH_OFF -> R.string.home_turn_on to { open(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) }
@@ -267,7 +269,10 @@ private fun HelpButton(device: Device, state: DeviceState) {
         }
         is DeviceState.Ready -> return
     }
-    QuietButton(stringResource(label), action, Modifier.padding(top = 12.dp))
+    Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(8.dp)) {
+        if (state is DeviceState.Unverified && state.key != null) QuietButton(stringResource(R.string.home_trust), device.session::trust)
+        QuietButton(stringResource(label), action)
+    }
 }
 
 @Composable

@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.jakob.esputils.device.DeviceKeys
 import com.jakob.esputils.device.DeviceKind
 import com.jakob.esputils.device.LedConfig
 import com.jakob.esputils.device.LedMode
@@ -21,7 +22,7 @@ import java.util.Locale
 val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 /** Small things to remember between starts. What differs between devices is kept for each of them. */
-class AppPreferences(private val store: DataStore<Preferences>, private val kind: DeviceKind = DeviceKind.ATOM_S3) {
+class AppPreferences(private val store: DataStore<Preferences>, private val kind: DeviceKind = DeviceKind.ATOM_S3) : DeviceKeys {
     fun of(kind: DeviceKind) = AppPreferences(store, kind)
 
     /** Names from the time of only one device stay valid. */
@@ -31,6 +32,7 @@ class AppPreferences(private val store: DataStore<Preferences>, private val kind
     private val ledBrightness = intPreferencesKey(name("led_brightness"))
     private val remote = stringPreferencesKey(name("selected_remote"))
     private val button = stringPreferencesKey(name("selected_button"))
+    private val deviceKeys = stringPreferencesKey(name("device_keys"))
 
     /** The device that was on the screen last. */
     suspend fun lastDevice(): DeviceKind = read()[LAST_DEVICE].let { saved -> DeviceKind.entries.firstOrNull { it.name == saved } ?: DeviceKind.ATOM_S3 }
@@ -78,7 +80,19 @@ class AppPreferences(private val store: DataStore<Preferences>, private val kind
 
     suspend fun saveLayout(layout: KeyboardLayout) = edit { it[LAYOUT] = layout.name }
 
-    // Nothing in here is worth a crash: a full or broken storage only means that defaults come back.
+    // Unlike the rest, a storage that cannot be read must not look like an empty one: that would trust anybody.
+    override suspend fun known(): Set<String>? = try {
+        store.data.first()[deviceKeys].orEmpty().split(',').filter { it.isNotEmpty() }.toSet()
+    } catch (_: IOException) {
+        null
+    }
+
+    override suspend fun remember(key: String) = edit {
+        val others = it[deviceKeys].orEmpty().split(',').filter { other -> other.isNotEmpty() && other != key }
+        it[deviceKeys] = (others.takeLast(MAX_KEYS - 1) + key).joinToString(",")
+    }
+
+    // Nothing else in here is worth a crash: a full or broken storage only means that defaults come back.
     private suspend fun read(): Preferences = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }.first()
 
     private suspend fun edit(change: (MutablePreferences) -> Unit) {
@@ -89,6 +103,7 @@ class AppPreferences(private val store: DataStore<Preferences>, private val kind
     }
 
     private companion object {
+        const val MAX_KEYS = 8
         val LAYOUT = stringPreferencesKey("keyboard_layout")
         val LAST_DEVICE = stringPreferencesKey("last_device")
         val RADIO = stringPreferencesKey("selected_radio")

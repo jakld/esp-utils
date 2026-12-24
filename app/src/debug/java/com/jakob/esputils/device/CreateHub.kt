@@ -25,6 +25,7 @@ private class BridgeHub : DeviceHub {
 private class BridgeTransport(private val name: String) : DeviceTransport {
     override val state = MutableStateFlow(LinkState.SEARCHING)
     override val lines = MutableSharedFlow<String>(extraBufferCapacity = 256)
+    override val connection = MutableStateFlow(0)
     private val writer = Executors.newSingleThreadExecutor()
 
     @Volatile
@@ -38,7 +39,10 @@ private class BridgeTransport(private val name: String) : DeviceTransport {
                     server.accept().use { socket ->
                         output = socket.outputStream
                         socket.inputStream.bufferedReader().forEachLine { line ->
-                            if (line.startsWith("#")) state.value = LinkState.valueOf(line.drop(1)) else lines.tryEmit(line)
+                            if (line.startsWith("#")) {
+                                if (line == "#OPEN") connection.value++
+                                state.value = LinkState.valueOf(line.drop(1))
+                            } else lines.tryEmit(line)
                         }
                     }
                 } catch (_: IOException) {
@@ -52,8 +56,9 @@ private class BridgeTransport(private val name: String) : DeviceTransport {
     override fun retry() = Unit
     override fun reconnect() = Unit
 
-    override fun send(line: String) {
+    override fun send(line: String, connection: Int) {
         writer.execute {
+            if (connection != this.connection.value) return@execute
             try {
                 output?.write((line + "\n").toByteArray())
             } catch (_: IOException) {

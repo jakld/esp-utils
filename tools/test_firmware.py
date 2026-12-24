@@ -59,6 +59,25 @@ def close(a, b, tol=90):
 
 TEST = {"hz": 38000, "frames": [{"once": nec(0x5A, 0xC3), "rep": [9000, 2250, 560, 96190]}]}
 
+def prove(name):
+    """The device's key, if it signs what it is asked to."""
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    nonce, asked = os.urandom(32), time.time()
+    r, _ = call("auth", 5, nonce=nonce.hex())
+    took = time.time() - asked
+    try:
+        key = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), bytes.fromhex(r["key"]))
+        key.verify(bytes.fromhex(r["sig"]), b"EspUtils device 1" + nonce, ec.ECDSA(hashes.SHA256()))
+    except (InvalidSignature, KeyError, TypeError, ValueError) as e:
+        check(name, False, f"{type(e).__name__} {r}")
+        return None
+    check(name, took < 2, f"took {took:.1f} s")
+    print(f"     answer after {took * 1000:.0f} ms")
+    return r["key"], r["sig"]
+
+
 def set_role(on):
     r, _ = call("hid.mode", on=on)
     d.close()
@@ -100,6 +119,15 @@ if not d.connect(): sys.exit(f"No connection: {getattr(d, 'error', '')}. Pair wi
 info, _ = call("hello")
 check("hello", bool(info) and info["t"] == "info" and info["proto"] == 2 and "ir.tx" in info["caps"], info)
 saved_led = info["led"]
+
+# The app recognises the device by its key.
+check("has an identity", "auth" in info["caps"])
+first, second = prove("proves its identity"), prove("and again")
+if first and second:
+    check("same key, another signature", first[0] == second[0] and first[1] != second[1])
+for nonce in (None, "", "00" * 31, "00" * 33, "zz" * 32, "+1" * 32, 5):
+    r, _ = call("auth", nonce=nonce)
+    check(f"identity rejects {str(nonce)[:6]}", r and r.get("code") == "bad_nonce", r)
 
 for mode in ("dip", "flash", "on"):
     r, _ = call("led.set", mode=mode, color="FF6A3D", bri=40)
@@ -314,6 +342,8 @@ inp.close()
 for i in range(3):
     check(f"back to serial {i}", set_role(False))
     if i < 2: check(f"input again {i}", set_role(True))
+last = prove("identity after restarts")
+check("still the same key", first and last and first[0] == last[0])
 check("off at the end", (call("hello")[0] or {}).get("hid", {}).get("on") is False)
 d.disconnect()
 print("FAILED" if failed else "ALL OK", failed)

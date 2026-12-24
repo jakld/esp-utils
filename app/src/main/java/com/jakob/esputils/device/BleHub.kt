@@ -206,6 +206,8 @@ class BleHub(private val context: Context) : DeviceHub {
         override val state = MutableStateFlow(LinkState.SEARCHING)
         override val lines = MutableSharedFlow<String>(extraBufferCapacity = 256, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
+        override val connection = MutableStateFlow(0)
+
         private var link: Link? = null
         private var refusals = 0
 
@@ -229,9 +231,9 @@ class BleHub(private val context: Context) : DeviceHub {
             worker.post { close() }
         }
 
-        override fun send(line: String) {
+        override fun send(line: String, connection: Int) {
             val bytes = (line + "\n").toByteArray()
-            worker.post { link?.takeIf { it.open }?.send(bytes) }
+            worker.post { link?.takeIf { it.open && it.number == connection }?.send(bytes) }
         }
 
         fun forgive() {
@@ -314,6 +316,10 @@ class BleHub(private val context: Context) : DeviceHub {
 
         inner class Link(val device: BluetoothDevice, var paired: Boolean) : BluetoothGattCallback() {
             var open = false
+                private set
+
+            /** Zero until it is open. */
+            var number = 0
                 private set
             private var gatt: BluetoothGatt? = null
             private var connected = false
@@ -411,6 +417,8 @@ class BleHub(private val context: Context) : DeviceHub {
                 if (status != BluetoothGatt.GATT_SUCCESS) return fail()
                 worker.removeCallbacks(timeout)
                 open = true
+                number = connection.value + 1
+                connection.value = number
                 state.value = LinkState.OPEN
                 update()  // Maybe another one is still missing.
             }

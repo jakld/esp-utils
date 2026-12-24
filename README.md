@@ -67,6 +67,8 @@ The devices can type on your computer, so they only listen to paired phones over
 
 If the phone goes out of range, all keys are released. Whoever pairs within the 60 seconds has access, so watch that it is your phone.
 
+The app also checks the device: it remembers its key and only sends to a device that proves to have it. After writing the firmware file again, the device has a new key. The app then asks whether it is yours.
+
 Up to Android 11, the system only lets apps search for Bluetooth devices with location access. EspUtils does not use your location.
 
 ## Set up the device
@@ -120,7 +122,7 @@ Add a section to `CHANGELOG.md` and push a tag such as `v1.2.3`. GitHub Actions 
 ./gradlew test lint
 ```
 
-The firmware is tested on the real device, plugged into a Linux computer with Bluetooth (needs `python3-dbus` and `python3-serial`, and access to `/dev/input`). Flash the `dry-run` environment first: its IR LED stays dark, and the test may open pairing over USB. The input of the device is caught, so nothing is typed on the desktop. For the T-Embed, flash `t-embed-dry-run`, set `KIND=t-embed`, and run `tools/test_t_embed.py` as well:
+The firmware is tested on the real device, plugged into a Linux computer with Bluetooth (needs `python3-dbus`, `python3-serial` and `python3-cryptography`, and access to `/dev/input`). Flash the `dry-run` environment first: its IR LED stays dark, and the test may open pairing over USB. The input of the device is caught, so nothing is typed on the desktop. For the T-Embed, flash `t-embed-dry-run`, set `KIND=t-embed`, and run `tools/test_t_embed.py` as well:
 
 ```bash
 cd firmware && pio run -e dry-run -t upload && cd .. && python3 tools/test_firmware.py

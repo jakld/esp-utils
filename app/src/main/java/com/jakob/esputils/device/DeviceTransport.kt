@@ -42,12 +42,15 @@ interface DeviceTransport {
     val state: StateFlow<LinkState>
     val lines: Flow<String>
 
+    /** A number for the open connection, another one for each. Set before [state] says [LinkState.OPEN]. */
+    val connection: StateFlow<Int>
+
     /** Tries again now, e.g. after a refused pairing. */
     fun retry()
 
     /** Ends a connection that does not answer and starts over. */
     fun reconnect()
 
-    /** Queued, sent in order, dropped while not [LinkState.OPEN]. */
-    fun send(line: String)
+    /** Queued, sent in order, dropped if [connection] is no longer the open one. */
+    fun send(line: String, connection: Int)
 }

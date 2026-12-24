@@ -1,5 +1,6 @@
 package com.jakob.esputils.feature.panel
 
+import com.jakob.esputils.FakeKeys
 import com.jakob.esputils.FakeTransport
 import com.jakob.esputils.device.DeviceSession
 import com.jakob.esputils.device.LinkState
@@ -25,7 +26,7 @@ class PanelControllerTest {
         private val io = StandardTestDispatcher(scope.testScheduler)
         val radio = RadioLibrary(folder.root.resolve("radio.json"), io)
         private val remotes = RemoteLibrary(folder.root.resolve("remotes"), io)
-        private val session = DeviceSession(transport, scope.backgroundScope)
+        private val session = DeviceSession(transport, FakeKeys(), scope.backgroundScope)
         val panel = PanelController(session, remotes, radio, folder.root.resolve("favourites.json"), scope.backgroundScope, io)
 
         suspend fun load() {
