@@ -51,6 +51,7 @@ std::vector<uint32_t> clean(size_t count) {
     add(true, buffer[i].duration0);
     add(false, buffer[i].duration1);
   }
+  if (out.size() % 2 == 0 && !out.empty()) out.pop_back();  // The pause up to a flash after the signal.
   return out;
 }
 
